@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: U4 Build and Test (next; U4 Code Generation approved 2026-11-28T12:28:31Z)
+- **Current Stage**: U4 Build and Test (complete, approved 2026-11-28T13:32:37Z)
 - **Session Scope**: U2 Import and Timeline, one stage per session started by the main chat (this session: NFR Requirements only). Earlier: Inception complete; U1 Foundation complete.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
@@ -71,13 +71,13 @@
 - [x] Code Generation - COMPLETED (approved by owner 2026-11-27T22:05:41Z "Continue to Next Stage"; 22/22 plan steps; 386 passed, 4 deselected; coverage 97%; summary aidlc-docs/construction/u3-note-organizer/code/code-summary.md)
 - [x] Build and Test - COMPLETED (approved by owner 2026-11-27T22:14:22Z "批准，进入 U4"; 2026-11-27T22:15Z: build OK; 386 passed, ci 38 passed; P.5 max 146 ms pass; real-model batches 111.7 s (10 notes) and 140.9 s (8 notes, over the 120 s target, under the 240 s limit); browser integration 9/9 PASS; accuracy smoke check category 89%, stop 89% on 18 notes; findings: tip quality, 8/10 rating dropped, focus lost after review swap, results need a click; 5 files in aidlc-docs/construction/build-and-test/u3-note-organizer/)
 
-#### U4 Daily Journal (in progress; owner Zarif Karim, reviewer Edwin Chen)
+#### U4 Daily Journal (complete; owner Zarif Karim, reviewer Edwin Chen)
 - [x] Functional Design - COMPLETE (approved 2026-11-27T23:01:12Z; plan aidlc-docs/construction/plans/u4-daily-journal-functional-design-plan.md, all 24 answers A; artifacts in aidlc-docs/construction/u4-daily-journal/functional-design/)
 - [x] NFR Requirements - COMPLETED (approved by owner 2026-11-28T00:12:25Z "Continue to Next Stage"; plan aidlc-docs/construction/plans/u4-daily-journal-nfr-requirements-plan.md, all 14 answers A at 2026-11-28T00:08:56Z: app pre-fetch step 0, thinking off, journal per-call 300 s and job min(300 s x calls, 1800 s), target <=120 s (<=5 stops) / <=300 s (~10 stops) with 90 s stretch, chunks <=6 stops or <=4,000 note chars + summary call, per-run known ids for generated paragraphs, manual smoke check, no max_tokens, all-or-nothing, P-8 chunk property, no new dependency; 2 artifacts written 2026-11-28T00:11Z in aidlc-docs/construction/u4-daily-journal/nfr-requirements/)
 - [-] NFR Design - SKIP (owner Q14 A, 2026-11-28T00:08:56Z; implementation notes N-1..N-9 in nfr-requirements.md §9)
 - [-] Infrastructure Design - SKIP
 - [x] Code Generation - COMPLETED (approved by owner 2026-11-28T12:28:31Z "Continue to Next Stage"; Codex allowed as implementer by owner, 2026-11-27T22:28:36Z; Part 1 plan written 2026-11-28T00:16:31Z, aidlc-docs/construction/plans/u4-daily-journal-code-generation-plan.md, 22 steps, D-1..D-14; plan approved 2026-11-28T00:18:55Z "Approve, start Part 2"; Part 2 in progress: step 7 prompts + D-14 organizer.md done in main checkout; Codex C1 done 2026-11-28T00:45:58Z in worktree ../trip-journal-agent-wt/u4-backend (branch codex/u4-backend, uncommitted), Codex reports 413 passed, cov 98%, ruff + mypy clean; D-15 added (>50 stops/day known limit); C1 reviewed (Codex read-only review of save step, D-16 fixes) and applied to main working tree after owner OK; C2 frontend by Codex in ../trip-journal-agent-wt/u4-frontend, reviewed by Claude (R1 fresh read, R2 escaping verified; 3 fixes, 2 tests), applied to main 2026-11-28T03:37:31Z on owner "应用到 main"; 2026-11-28: 427 passed, 4 deselected, cov 98%, ci property 42 passed, ruff/format/mypy clean, browser checks pass; Part 2 done, 22/22 steps ticked, code summary in aidlc-docs/construction/u4-daily-journal/code/code-summary.md; nothing committed)
-- [ ] Build and Test - EXECUTE
+- [x] Build and Test - COMPLETED (approved by owner 2026-11-28T13:32:37Z "批准，继续"; 2026-11-28T13:19:35Z: build OK; 427 passed, 1 test-only ResourceWarning traced to tests/api/test_jobs_api.py:29 (app built without lifespan); ci property 42 passed; browser integration 10/11 PASS, J10 reload during a job accepted by owner as known limitation; P.7 pass warm (first page request 422 ms); P.4 over target on CPU-bound laptop: 171.2 s / 142.0 s minimal day, 709.8 s 14-stop day, chunk 2 283 s near the 300 s per-call limit; G.3 minimal 6 unsupported, 06-14 17 unsupported, about 13 invented details, stop:302 empty; JR-CI1 category 89% stop 89% same as U3; nothing fixed, nothing committed; 5 files in aidlc-docs/construction/build-and-test/u4-daily-journal/)
 
 #### Stage plan for all units (from execution-plan.md)
 - [ ] Functional Design - EXECUTE
@@ -93,6 +93,6 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U4 Daily Journal (owner Zarif Karim, reviewer Edwin Chen)
-- **Current Stage**: U4 Build and Test (next; handed off to a fresh session)
-- **Next Step**: U4 Build and Test per construction/build-and-test.md; items carried from aidlc-docs/construction/u4-daily-journal/code/code-summary.md; owner commits C1 + C2 when ready
+- **Current Stage**: U4 Build and Test (complete, approved 2026-11-28T13:32:37Z)
+- **Next Step**: the next unit (main chat decides); optional: one-line fix for the test-only ResourceWarning; owner commits C1 + C2 and the Build and Test files when ready
 - **Status**: C1 and C2 integrated in main working tree (uncommitted); worktrees u4-backend and u4-frontend kept until owner OKs removal

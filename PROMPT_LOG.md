@@ -420,3 +420,19 @@
 **Update (C2 frontend, 2026-11-28):** Codex exec built the frontend batch C2 in its own worktree: journal page, editor, citation panel, trace, day-page badge, `journal.js`, test ids, organizer prompt tests, CI2 focus hook, API and page tests (425 passed). Claude reviewed the diff: the finished-job poll fragment re-reads the journal (`JobView.fresh_context`), and only `sentence.text_html` is marked safe. Claude fixed three things: the draft swap no longer pulls focus out of an open editor, the caret goes to the end, and the textarea is full width. Claude added two tests and took browser screenshots. Owner prompt: "应用到 main". The C2 patch was applied to main's working tree (not committed). Code summary written; plan 22/22 ticked.
 **Code:** ADDED `trip_journal/pages/journal.py`, `pages/static/journal.js`, `pages/templates/journal/page.html`, `_partials/{citation_panel,journal_body,journal_count,journal_editor,journal_paragraph,journal_trace}.html`, `tests/api/test_journal_{api,pages}.py`; CHANGED `api/deps.py`, `main.py`, `pages/{render,settings}.py`, `pages/static/app.css`, `journal/{result,status}.html`, `_partials/{day_stops,error,job_progress,note_item,stop_item}.html`, `days/day.html`, `services/journal.py`, `api/journal.py`, `tests/api/test_{organizer,trip}_pages.py`, `tests/unit/test_organizer_{parse,prompt}.py`. Docs: ADDED `aidlc-docs/construction/u4-daily-journal/code/code-summary.md`; CHANGED plan, `aidlc-state.md`, `audit.md`.
 **Tests:** `.venv\Scripts\python.exe -m pytest -q --cov=trip_journal` 427 passed, 4 deselected, coverage 98%; `HYPOTHESIS_PROFILE=ci` property 42 passed; ruff, format, mypy strict clean.
+
+## 37. Build and Test for U4 Daily Journal
+
+**Date:** 2026-11-28
+
+**Prompt:**
+> (new session started by the main chat) Run AI-DLC Build and Test for U4 Daily Journal: gates, find the one pytest warning, browser checks of journal.js, the manual real-model items (G.3 quality, P.4 and P.7 speed, U3 18-note re-run), write the 5 build-and-test files, update state, audit and this log, then ask for approval.
+
+Owner answers during the run: "可以，全部跑 (Recommended)" (real-model runs) and "接受，记为已知限制 (Recommended)" (reload during a running job).
+
+**Answer:** Build and all automated gates pass. The pytest warning is a test-only leak: `tests/api/test_jobs_api.py:29` builds the app without its lifespan, so its SQLite connection is never closed. Browser checks of journal.js pass (draft swap keeps a dirty editor, keepalive save on hidden tab, focus moves, citation panel and Escape); reload during a job shows no progress (accepted as a known limitation). Real-model journal jobs miss the P.4 targets on this laptop (model 61% on CPU): 171.2 s and 142.0 s for the 4-stop day, 709.8 s for a 14-stop day, one chunk 17 s under the per-call limit. P.7 page / edit / citation times pass. Quality: 6 unsupported sentences on the minimal day, 17 plus invented details on the synthetic 14-stop day, one slot empty. U3 18-note re-run: same 89% / 89% as U3 after the U4 organizer prompt change.
+
+**Code:** none changed. Docs: ADDED `aidlc-docs/construction/build-and-test/u4-daily-journal/` (build-and-test-summary.md, build-instructions.md, unit-test-instructions.md, integration-test-instructions.md, performance-test-instructions.md); CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** 427 passed, 4 deselected, 1 warning, coverage 98%; ci property 42 passed; ruff / format / mypy --strict clean; browser 10 of 11 pass (1 accepted limitation).
+
+**Update (approval, 2026-11-28T13:32:37Z):** Owner: "批准，继续". U4 Build and Test complete; the test-only warning fix was not applied.

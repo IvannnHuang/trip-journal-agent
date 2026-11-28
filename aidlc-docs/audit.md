@@ -1538,3 +1538,35 @@ Try again"
 **Context**: CONSTRUCTION - U4 Code Generation approved; next U4 Build and Test
 
 ---
+
+## U4 Build and Test - Start
+**Timestamp**: 2026-11-28T12:30:00Z
+**User Input**: "(task from the parent main chat) Run the AI-DLC stage Build and Test for U4 Daily Journal: gates with .venv python, find the pytest warning, browser checks of journal.js (FD §5), manual real-model items (G.3, P.4, P.7, U3 18-note re-run) after asking the owner, serve on TRIP_JOURNAL_PORT=8791, write the 5 files, update state, audit and PROMPT_LOG #37, then ask for approval."
+**AI Response**: "Ran gates; traced the warning; asked the owner before the first real-model run and about the reload-during-job behaviour."
+**Context**: CONSTRUCTION - U4 Build and Test started (approximate start time; the task message came from another session)
+
+---
+
+## U4 Build and Test - Owner Answers (real-model run, reload behaviour)
+**Timestamp**: 2026-11-28T12:33:40Z
+**User Input**: "可以，全部跑 (Recommended)" (real-model runs) and "接受，记为已知限制 (Recommended)" (reload during a running job)
+**AI Response**: "Ran all real-model items on port 8791; recorded the reload behaviour as known limitation J10."
+**Context**: CONSTRUCTION - U4 Build and Test; owner decisions
+
+---
+
+## U4 Build and Test - Completion
+**Timestamp**: 2026-11-28T13:19:57Z
+**User Input**: "(none since the answers above)"
+**AI Response**: "Build OK; 427 passed + 1 test-only ResourceWarning (tests/api/test_jobs_api.py:29, app built without lifespan, not fixed); ci property 42 passed; browser integration 10/11 PASS, J10 accepted limitation; P.7 pass warm; P.4 over target (171.2 s, 142.0 s, 709.8 s; chunk 283 s near the 300 s limit) on a CPU-bound laptop; G.3: 6 and 17 unsupported sentences, about 1 and 13 invented details, stop:302 empty on 06-14; JR-CI1 89% / 89% same as U3; Ollama CUDA crash and auto-upgrade during the run. Nothing fixed, nothing committed. 5 files in aidlc-docs/construction/build-and-test/u4-daily-journal/. Asked: 'Build and test instructions complete. Ready to proceed to Operations stage?'"
+**Context**: CONSTRUCTION - U4 Build and Test complete; awaiting owner approval
+
+---
+
+## U4 Build and Test - Approval
+**Timestamp**: 2026-11-28T13:32:37Z
+**User Input**: "批准，继续"
+**AI Response**: "U4 Build and Test marked complete in aidlc-state.md; U4 Daily Journal complete. ResourceWarning fix not applied (owner approved without it). Reported back to the main chat; nothing committed."
+**Context**: CONSTRUCTION - U4 Build and Test approved; U4 complete
+
+---
