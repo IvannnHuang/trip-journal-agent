@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import UTC, datetime  # CHANGED [PROMPT #42]: chat progress clock.
 from typing import Any
 
 from fastapi import Request
@@ -51,6 +51,10 @@ templates.env.filters["compact_json"] = lambda value: json.dumps(
 )
 templates.env.filters["local_time"] = lambda value: (
     datetime.fromisoformat(value).astimezone().strftime("%Y-%m-%d %H:%M %Z")
+)
+# ADDED [PROMPT #42]: compute elapsed time on each progress poll.
+templates.env.filters["elapsed_seconds"] = lambda value: max(
+    0, int((datetime.now(UTC) - datetime.fromisoformat(value)).total_seconds())
 )
 
 

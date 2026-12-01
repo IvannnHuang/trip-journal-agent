@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 
 from trip_journal.agent.llm import LLMClient, OllamaClient
 from trip_journal.agent.prompts import PromptLibrary
+from trip_journal.api import chat as chat_api  # ADDED [PROMPT #42]
 from trip_journal.api import days as days_api
 from trip_journal.api import jobs as jobs_api
 from trip_journal.api import journal as journal_api  # ADDED [PROMPT #36]: journal endpoints.
@@ -28,12 +29,14 @@ from trip_journal.config import DEFAULT_DB_PATH, ENV_DB_PATH, HOST, PACKAGE_DIR,
 from trip_journal.data.db import connect, init_schema
 from trip_journal.data.repositories import Repositories
 from trip_journal.logs import kv, setup_logging
+from trip_journal.pages import chat as chat_pages  # ADDED [PROMPT #42]
 from trip_journal.pages import days as days_pages
 from trip_journal.pages import journal as journal_pages  # ADDED [PROMPT #36]
 from trip_journal.pages import notes as notes_pages  # ADDED [PROMPT #25]
 from trip_journal.pages import settings as settings_pages
 from trip_journal.pages import trips as trips_pages
 from trip_journal.places.lookup import PlaceLookup
+from trip_journal.services.chat import ChatService
 from trip_journal.services.imports import ImportService
 from trip_journal.services.jobs import JobRunner
 from trip_journal.services.journal import JournalService  # ADDED [PROMPT #36]: journal jobs.
@@ -74,6 +77,7 @@ def create_app(
         repos, runner, settings, trips, factory, PromptLibrary(), journal_places
     )
     state = AppState(
+        chat=ChatService(repos, runner, settings, trips, factory, PromptLibrary(), journal_places),
         journal=journal,
         conn=conn,
         repos=repos,
@@ -96,6 +100,7 @@ def create_app(
     state.job_views[ORGANIZE_JOB_KIND] = JobView("organizer/summary.html", retry_url=None)
 
     # ADDED [PROMPT #36]: render finished journal jobs.
+    state.job_views["chat"] = JobView("chat/answer.html")  # ADDED [PROMPT #42]
     state.job_views["journal"] = JobView(
         "journal/result.html", fresh_context=journal_pages.finished
     )
@@ -112,6 +117,8 @@ def create_app(
     app = FastAPI(title="Trip Journal Agent", lifespan=lifespan)
     app.state.trip = state
     app.mount("/static", StaticFiles(directory=PACKAGE_DIR / "pages" / "static"), name="static")
+    app.include_router(chat_api.router)
+    app.include_router(chat_pages.router)  # ADDED [PROMPT #42]: Ask page.
     app.include_router(settings_api.router)
     app.include_router(jobs_api.router)
     app.include_router(settings_pages.router)

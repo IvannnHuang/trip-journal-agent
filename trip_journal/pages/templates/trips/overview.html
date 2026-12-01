@@ -4,6 +4,8 @@
 {% block title %}{{ trip.title }}{% endblock %}
 {% block content %}
 <h1 data-testid="overview-title">{{ trip.title }}</h1>
+{# ADDED [PROMPT #42]: trip Q&A. #}
+<a href="/trips/{{ trip.trip_id }}/ask" data-testid="ask-link">Ask about this trip</a>
 <p class="help" data-testid="overview-counts">
   {% if trip.first_date %}<time datetime="{{ trip.first_date }}">{{ trip.first_date }}</time> to <time datetime="{{ trip.last_date }}">{{ trip.last_date }}</time> · {% endif %}
   {{ trip.stop_count }} stops · {{ trip.note_count }} notes · {{ trip.photo_count }} photos

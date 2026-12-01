@@ -58,6 +58,60 @@ def journal_outputs(draw: st.DrawFn) -> str:
     return "\n".join(f"## {h}\n{draw(journal_texts)} [note:1]" for h in headings)
 
 
+# ADDED [PROMPT #42]: boundary-biased histories, grounding cases, ratings and capped records.
+@st.composite
+def chat_histories(draw: st.DrawFn, valid: bool = True) -> list[dict[str, str]]:
+    length = 2 * draw(st.integers(0, 12)) if valid else draw(st.integers(0, 25))
+    turns = []
+    for i in range(length):
+        role = (
+            ("assistant" if i % 2 else "user")
+            if valid
+            else draw(st.sampled_from(["user", "assistant", "system"]))
+        )
+        n = draw(st.sampled_from([1, 599, 600, 601, 2000]) if valid else st.integers(0, 2100))
+        turns.append({"role": role, "content": draw(st.sampled_from(["a", "旅", "…"])) * n})
+    return turns
+
+
+chat_answer_parts = st.lists(
+    st.sampled_from(
+        [
+            "Found [note:1].",
+            "Found [stop:2].",
+            "No citation.",
+            "That is not in your records.",
+            "That is  not in your records.",
+            "That is not in your records",
+            "that is not in your records.",
+        ]
+    ),
+    min_size=1,
+    max_size=12,
+)
+rating_value = st.one_of(st.none(), st.integers(1, 5))
+chat_rating_rows = st.lists(
+    st.tuples(
+        st.sampled_from(["accepted", "edited", "pending", "rejected"]),
+        rating_value,
+        rating_value,
+        st.booleans(),
+        st.integers(-2, 2),
+    ),
+    max_size=25,
+)
+chat_tool_items = st.lists(
+    st.fixed_dictionaries(
+        {
+            "text": st.tuples(
+                st.sampled_from(["a", "旅", "<", "\n", '"']), st.integers(0, 3100)
+            ).map(lambda pair: pair[0] * pair[1])
+        }
+    ),
+    max_size=15,
+)
+
+
 KINDS = ("stop", "note", "photo")
 
 citations = st.builds(Citation, st.sampled_from(KINDS), st.integers(min_value=1, max_value=10_000))

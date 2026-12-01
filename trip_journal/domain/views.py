@@ -108,6 +108,16 @@ class SentenceView(_View):
     supported: bool
 
 
+# ADDED [PROMPT #42]: completed chat exchange.
+class AnswerView(_View):
+    question: str
+    text: str
+    sentences: list[SentenceView]
+    unsupported_count: int
+    trace: list[ToolCallRecord]
+    history_ok: bool
+
+
 class ParagraphView(Paragraph):
     heading: str
     sentences: list[SentenceView]

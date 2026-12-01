@@ -89,3 +89,7 @@ button.cite { padding: .1em .4em; color: #174e69; background: #edf5f8; border: 1
 .removed { margin-block: .5rem; }
 /* ADDED [PROMPT #36]: review fix, full-width journal editor. */
 [data-journal-editor] textarea { width: 100%; box-sizing: border-box; }
+/* ADDED [PROMPT #42]: conversation turns and their visible grounding marks. */
+#conversation { overflow-wrap: anywhere; }
+.chat-question { font-weight: 600; white-space: pre-wrap; margin-block: 1.5rem .25rem; }
+#conversation mark.unsupported { padding-inline: .15em; }

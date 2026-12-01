@@ -32,7 +32,7 @@ class Recorder:
     async def create(self, **kwargs: Any) -> Any:
         self.kwargs.append(kwargs)
         message = SimpleNamespace(content='{"suggestions": []}', tool_calls=None)
-        return SimpleNamespace(choices=[SimpleNamespace(message=message)])
+        return SimpleNamespace(choices=[SimpleNamespace(message=message, finish_reason="length")])
 
 
 @pytest.fixture
@@ -61,6 +61,14 @@ async def test_organizer_call_sends_schema_effort_and_timeout(
     assert sent["reasoning_effort"] == "none"
     assert sent["timeout"] == ORGANIZER_CALL_TIMEOUT_S  # D-3: past the SDK's 120 s default
     assert "tools" not in sent
+
+
+# ADDED [PROMPT #42]: record the SDK keyword and completion reason without a network call.
+async def test_chat_token_limit(recorded: tuple[OllamaClient, Recorder]) -> None:
+    client, recorder = recorded
+    reply = await client.chat([], max_tokens=512)
+    assert recorder.kwargs[0]["max_tokens"] == 512
+    assert reply.finish_reason == "length"
 
 
 async def test_sdk_timeout_is_call_timeout() -> None:

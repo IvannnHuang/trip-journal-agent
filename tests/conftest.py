@@ -27,6 +27,7 @@ from trip_journal.main import create_app
 from trip_journal.places.lookup import PlaceLookup
 
 # ADDED [PROMPT #36]: offline journal fixtures.
+from trip_journal.services.chat import ChatService  # ADDED [PROMPT #42]
 from trip_journal.services.journal import JournalService
 from trip_journal.services.settings import SettingsService
 
@@ -173,3 +174,28 @@ def journal_service(
         PromptLibrary(),
         PlaceLookup(lambda: False, repos.place_cache, http),
     )
+
+
+# ADDED [PROMPT #42]: three local days, four review states and an independent trip.
+@pytest.fixture
+def chat_trip(seed: Seed, repos: Repositories, conn: sqlite3.Connection) -> Seed:
+    note = repos.notes.add(seed.trip_id, "n4", "private note", "2026-06-03T12:00:00Z", 0)
+    seed.notes.append(note)
+    for note_id, status in zip(
+        seed.notes, ["accepted", "edited", "pending", "rejected"], strict=True
+    ):
+        conn.execute(
+            """INSERT INTO note_suggestions
+            (trip_id,note_id,status,s_category,s_dish,s_rating,s_stop_id,f_category,f_dish,f_rating,
+             prompt_version,model_name,created_at)
+             VALUES(?,?,?,'other','original',3,?,'food','cake',5,'v','fake','now')""",
+            (seed.trip_id, note_id, status, seed.stops[0]),
+        )
+    conn.commit()
+    return seed
+
+
+@pytest.fixture
+def chat_service(journal_service: JournalService) -> ChatService:
+    s = journal_service
+    return ChatService(s.repos, s.jobs, s.settings, s.trips, s.llm_factory, s.prompts, s.places)

@@ -14,6 +14,7 @@ from fastapi import Request
 from trip_journal.agent.llm import LLMClient
 from trip_journal.data.repositories import Repositories
 from trip_journal.places.lookup import PlaceLookup
+from trip_journal.services.chat import ChatService  # ADDED [PROMPT #42]
 from trip_journal.services.imports import ImportService
 from trip_journal.services.jobs import JobRunner, JobStatus
 from trip_journal.services.journal import JournalService  # ADDED [PROMPT #36]: journal service.
@@ -44,6 +45,7 @@ class AppState:
     trips: TripService
     imports: ImportService
     # ADDED [PROMPT #25]: U3 organizer (IC-5) and the per-run LLM client factory (D-1).
+    chat: ChatService  # ADDED [PROMPT #42]
     journal: JournalService  # ADDED [PROMPT #36]: daily journal operations.
     organizer: OrganizerService
     llm_factory: Callable[[Settings], LLMClient]

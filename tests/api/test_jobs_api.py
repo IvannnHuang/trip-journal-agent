@@ -42,9 +42,13 @@ async def test_finished_jobs_via_api_and_fragment(http: httpx.AsyncClient) -> No
     await runner.wait(failed)
 
     transport = httpx.ASGITransport(app=app)
-    async with httpx.AsyncClient(transport=transport, base_url="http://test") as web:
-        body = (await web.get(f"/api/jobs/{done}")).json()
-        assert body["state"] == "done" and body["result"] == {"text": "hello"}
-        html = (await web.get(f"/jobs/{failed}/fragment")).text
-        assert 'data-state="failed"' in html and 'data-testid="trace-row"' in html
-        assert "search_notes" in html
+    try:
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as web:
+            body = (await web.get(f"/api/jobs/{done}")).json()
+            assert body["state"] == "done" and body["result"] == {"text": "hello"}
+            html = (await web.get(f"/jobs/{failed}/fragment")).text
+            assert 'data-state="failed"' in html and 'data-testid="trace-row"' in html
+            assert "search_notes" in html
+    finally:
+        # CHANGED [PROMPT #38]: no lifespan ran, so close the SQLite connection (ResourceWarning).
+        app.state.trip.conn.close()

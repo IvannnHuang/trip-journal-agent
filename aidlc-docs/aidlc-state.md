@@ -5,8 +5,8 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: U4 Build and Test (complete, approved 2026-11-28T13:32:37Z)
-- **Session Scope**: U2 Import and Timeline, one stage per session started by the main chat (this session: NFR Requirements only). Earlier: Inception complete; U1 Foundation complete.
+- **Current Stage**: U5 Code Generation Part 2 (plan approved 2026-11-28T14:59:13Z; not started)
+- **Session Scope**: U5 Trip Q&A, one stage per session started by the main chat (FD and NFR Requirements done 2026-11-28; next Code Generation). Earlier: Inception complete; U1-U4 complete.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
 ## Workspace State
@@ -79,6 +79,14 @@
 - [x] Code Generation - COMPLETED (approved by owner 2026-11-28T12:28:31Z "Continue to Next Stage"; Codex allowed as implementer by owner, 2026-11-27T22:28:36Z; Part 1 plan written 2026-11-28T00:16:31Z, aidlc-docs/construction/plans/u4-daily-journal-code-generation-plan.md, 22 steps, D-1..D-14; plan approved 2026-11-28T00:18:55Z "Approve, start Part 2"; Part 2 in progress: step 7 prompts + D-14 organizer.md done in main checkout; Codex C1 done 2026-11-28T00:45:58Z in worktree ../trip-journal-agent-wt/u4-backend (branch codex/u4-backend, uncommitted), Codex reports 413 passed, cov 98%, ruff + mypy clean; D-15 added (>50 stops/day known limit); C1 reviewed (Codex read-only review of save step, D-16 fixes) and applied to main working tree after owner OK; C2 frontend by Codex in ../trip-journal-agent-wt/u4-frontend, reviewed by Claude (R1 fresh read, R2 escaping verified; 3 fixes, 2 tests), applied to main 2026-11-28T03:37:31Z on owner "应用到 main"; 2026-11-28: 427 passed, 4 deselected, cov 98%, ci property 42 passed, ruff/format/mypy clean, browser checks pass; Part 2 done, 22/22 steps ticked, code summary in aidlc-docs/construction/u4-daily-journal/code/code-summary.md; nothing committed)
 - [x] Build and Test - COMPLETED (approved by owner 2026-11-28T13:32:37Z "批准，继续"; 2026-11-28T13:19:35Z: build OK; 427 passed, 1 test-only ResourceWarning traced to tests/api/test_jobs_api.py:29 (app built without lifespan); ci property 42 passed; browser integration 10/11 PASS, J10 reload during a job accepted by owner as known limitation; P.7 pass warm (first page request 422 ms); P.4 over target on CPU-bound laptop: 171.2 s / 142.0 s minimal day, 709.8 s 14-stop day, chunk 2 283 s near the 300 s per-call limit; G.3 minimal 6 unsupported, 06-14 17 unsupported, about 13 invented details, stop:302 empty; JR-CI1 category 89% stop 89% same as U3; nothing fixed, nothing committed; 5 files in aidlc-docs/construction/build-and-test/u4-daily-journal/)
 
+#### U5 Trip Q&A (in progress; owner Ivan Huang, reviewer Zarif Karim)
+- [x] Functional Design - COMPLETED (approved by owner 2026-11-28T14:03:26Z "批准，进入 NFR"; plan aidlc-docs/construction/plans/u5-trip-qa-functional-design-plan.md, all 23 answers A at 2026-11-28T14:00:48Z; 4 artifacts written 2026-11-28T14:02:21Z in aidlc-docs/construction/u5-trip-qa/functional-design/; interface changes IC-1..IC-6)
+- [x] NFR Requirements - COMPLETED (approved by owner 2026-11-28T14:40:48Z "批准，继续"; plan aidlc-docs/construction/plans/u5-trip-qa-nfr-requirements-plan.md, all 12 answers A at 2026-11-28T14:38:48Z: chat per-call 240 s, job 600 s; target <=180 s one-tool / <=300 s any, US-14 30 s stretch (known limit on CPU); thinking off; max_tokens 512 (IC-7); tool results capped 3,000 chars, WARNING over 12,000 prompt chars; elapsed seconds in progress; chat.end count-only log line; manual smoke check; U1 PBT profiles P-1..P-5; no new dependency; 2 artifacts written 2026-11-28T14:40:03Z in aidlc-docs/construction/u5-trip-qa/nfr-requirements/)
+- [-] NFR Design - SKIP (owner Q12 A, 2026-11-28T14:38:48Z; implementation notes N-1..N-8 in nfr-requirements.md §9)
+- [-] Infrastructure Design - SKIP
+- [ ] Code Generation - IN PROGRESS (Part 1 plan written 2026-11-28T14:56:19Z: aidlc-docs/construction/plans/u5-trip-qa-code-generation-plan.md, 17 steps, D-1..D-12, Codex C1 backend / C2 frontend; approved by owner 2026-11-28T14:59:13Z "Approve plan"; Part 2 not started)
+- [ ] Build and Test
+
 #### Stage plan for all units (from execution-plan.md)
 - [ ] Functional Design - EXECUTE
 - [ ] NFR Requirements - EXECUTE
@@ -92,7 +100,7 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Unit**: U4 Daily Journal (owner Zarif Karim, reviewer Edwin Chen)
-- **Current Stage**: U4 Build and Test (complete, approved 2026-11-28T13:32:37Z)
-- **Next Step**: the next unit (main chat decides); optional: one-line fix for the test-only ResourceWarning; owner commits C1 + C2 and the Build and Test files when ready
-- **Status**: C1 and C2 integrated in main working tree (uncommitted); worktrees u4-backend and u4-frontend kept until owner OKs removal
+- **Current Unit**: U5 Trip Q&A (owner Ivan Huang, reviewer Zarif Karim)
+- **Current Stage**: U5 Code Generation Part 2 (plan approved 2026-11-28T14:59:13Z; not started)
+- **Next Step**: U5 Code Generation Part 2 (step 5 prompt by Claude, Codex C1 then C2) in a fresh session
+- **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

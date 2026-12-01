@@ -1,0 +1,5 @@
+{# ADDED [PROMPT #42]: failed exchange, omitted from follow-up history. #}
+<div data-testid="answer-failed" data-history-ok="false">
+  <p class="error-text">{{ job.error.message }} {{ job.error.action }}</p>
+  {% with chat_trace=true, calls=job.trace %}{% include "_partials/journal_trace.html" %}{% endwith %}
+</div>

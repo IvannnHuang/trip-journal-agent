@@ -17,7 +17,7 @@ from trip_journal.agent.loop import (  # ADDED [PROMPT #36]: legacy trace valida
 from trip_journal.agent.tools import ToolContext, default_registry
 from trip_journal.data.repositories import Repositories
 from trip_journal.domain.grounding import Citation
-from trip_journal.services.errors import ModelCallError
+from trip_journal.services.errors import AgentOutputCutError, ModelCallError
 
 
 @pytest.fixture
@@ -48,6 +48,22 @@ async def test_request_overrides(
         ToolCallRecord.model_validate_json('{"step":1,"name":"example","arguments":{}}').group
         is None
     )
+
+
+# ADDED [PROMPT #42]: token cap is opt-in; the trace survives a cut reply.
+@pytest.mark.parametrize("cap", [None, 512])
+async def test_length_reply(ctx: ToolContext, cap: int | None) -> None:
+    llm = FakeLLMClient(
+        [call("search_notes", '{"query":"lake"}'), LLMReply(content="cut", finish_reason="length")]
+    )
+    loop = AgentLoop(llm, default_registry(), max_tokens=cap)
+    if cap is None:
+        assert (await loop.run("s", [], ctx)).final_text == "cut"
+    else:
+        with pytest.raises(AgentOutputCutError) as err:
+            await loop.run("s", [], ctx)
+        assert [r.name for r in err.value.trace] == ["search_notes"]
+    assert llm.max_tokens == [cap, cap]
 
 
 def test_strip_think_and_trace_arguments() -> None:

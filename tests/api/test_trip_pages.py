@@ -34,6 +34,15 @@ def test_empty_trip_list(client: TestClient) -> None:
     assert 'data-testid="nav-active-trip-none"' in html
 
 
+# ADDED [PROMPT #42]: both trip entry points use the same Ask conversation.
+def test_ask_links(organizer_client: TestClient) -> None:
+    trip = import_sample(organizer_client)
+    for path in (f"/trips/{trip}", f"/trips/{trip}/days/2026-05-02"):
+        html = organizer_client.get(path).text
+        assert f'href="/trips/{trip}/ask" data-testid="ask-link">Ask about this trip</a>' in html
+        assert "/static/chat.js" not in html
+
+
 def test_import_redirects_to_overview(client: TestClient) -> None:
     reply = client.post(
         "/trips/import", files={"file": ("t.json", minimal_trip_bytes())}, follow_redirects=False

@@ -135,6 +135,24 @@ class SuggestionRepository:
         )
         return [SuggestionRow(**dict(r)) for r in rows]
 
+    # ADDED [PROMPT #42]: filter and order by the reviewed values in a single query.
+    def list_rated(self, trip_id: int, min_rating: int, limit: int) -> list[sqlite3.Row]:
+        return self.conn.execute(
+            """
+            SELECT s.note_id, n.text,
+                strftime('%Y-%m-%dT%H:%M:%S', n.time_utc,
+                         printf('%+d minutes', n.utc_offset_minutes)) AS time_local,
+                CASE s.status WHEN 'edited' THEN f_stop_id ELSE s_stop_id END AS stop_id,
+                CASE s.status WHEN 'edited' THEN f_dish ELSE s_dish END AS dish,
+                CASE s.status WHEN 'edited' THEN f_category ELSE s_category END AS category,
+                CASE s.status WHEN 'edited' THEN f_rating ELSE s_rating END AS rating
+            FROM note_suggestions s JOIN notes n ON n.id = s.note_id AND n.trip_id = s.trip_id
+            WHERE s.trip_id = ? AND s.status IN ('accepted', 'edited') AND rating >= ?
+            ORDER BY rating DESC, time_local, s.note_id LIMIT ?
+        """,
+            (trip_id, min_rating, limit),
+        ).fetchall()
+
     def list_for_day(self, trip_id: int, day: str) -> list[SuggestionRow]:
         rows = self.conn.execute(
             "SELECT s.* FROM note_suggestions s JOIN notes n ON n.id = s.note_id"

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trip-journal-u5",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:TRIP_JOURNAL_PORT='8791'; $env:TRIP_JOURNAL_DB=\"$env:TEMP\\bt-u5.db\"; Remove-Item $env:TRIP_JOURNAL_DB -ErrorAction SilentlyContinue; .venv\\Scripts\\python.exe -m trip_journal.main"],
+      "port": 8791
+    }
+  ]
+}

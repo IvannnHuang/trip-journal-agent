@@ -5,6 +5,8 @@
 {% block content %}
 <p class="help"><a href="/trips/{{ day.trip_id }}" data-testid="day-trip-link">{{ day.trip_title }}</a></p>
 <h1 data-testid="day-heading">{{ day.heading }}</h1>
+{# ADDED [PROMPT #42]: day entry point for trip Q&A. #}
+<a href="/trips/{{ day.trip_id }}/ask" data-testid="ask-link">Ask about this trip</a>
 {# ADDED [PROMPT #36]: JR-UI4 journal entry and saved state. #}
 <a href="/trips/{{ day.trip_id }}/days/{{ day.local_date }}/journal" data-testid="journal-link">Journal <span class="tag">{{ "drafted" if day.journal_exists else "not written" }}</span></a>
 

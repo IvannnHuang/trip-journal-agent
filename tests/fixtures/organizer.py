@@ -63,10 +63,13 @@ class LabellingLLM(FakeLLMClient):
         response_format: dict[str, Any] | None = None,
         reasoning_effort: str | None = None,
         timeout_s: float | None = None,
+        max_tokens: int | None = None,  # CHANGED [PROMPT #42]: match the shared fake.
     ) -> LLMReply:
         labels = _NOTE_LABEL.findall(str(messages[-1]["content"]))
         self._script.append(organizer_reply(*labels, category=self.category))
-        return await super().chat(messages, tools, response_format, reasoning_effort, timeout_s)
+        return await super().chat(
+            messages, tools, response_format, reasoning_effort, timeout_s, max_tokens
+        )
 
 
 def make_app_client(http: httpx.AsyncClient, llm: FakeLLMClient) -> Iterator[TestClient]:

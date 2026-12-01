@@ -28,6 +28,7 @@ class ToolCall(BaseModel):
 class LLMReply(BaseModel):
     content: str | None
     tool_calls: list[ToolCall] = []
+    finish_reason: str | None = None  # ADDED [PROMPT #42]
 
 
 class ModelStatus(BaseModel):
@@ -50,6 +51,7 @@ class LLMClient(Protocol):
         response_format: dict[str, Any] | None = None,
         reasoning_effort: str | None = None,
         timeout_s: float | None = None,
+        max_tokens: int | None = None,  # ADDED [PROMPT #42]
     ) -> LLMReply: ...
 
     async def status(self) -> ModelStatus: ...
@@ -113,6 +115,7 @@ class OllamaClient:
         response_format: dict[str, Any] | None = None,
         reasoning_effort: str | None = None,
         timeout_s: float | None = None,
+        max_tokens: int | None = None,  # ADDED [PROMPT #42]
     ) -> LLMReply:
         kwargs: dict[str, Any] = {"model": self.model, "messages": messages}
         if tools:
@@ -124,6 +127,8 @@ class OllamaClient:
             kwargs["reasoning_effort"] = reasoning_effort
         if timeout_s is not None:
             kwargs["timeout"] = timeout_s  # per request; overrides the client's 120 s backstop
+        if max_tokens is not None:
+            kwargs["max_tokens"] = max_tokens
         completion = await self._client.chat.completions.create(**kwargs)
         message = completion.choices[0].message
         calls = [
@@ -131,7 +136,11 @@ class OllamaClient:
             for c in (message.tool_calls or [])
             if getattr(c, "function", None) is not None
         ]
-        return LLMReply(content=message.content, tool_calls=calls)
+        return LLMReply(
+            content=message.content,
+            tool_calls=calls,
+            finish_reason=completion.choices[0].finish_reason,
+        )
 
     async def status(self) -> ModelStatus:
         if self._http is not None:
@@ -156,6 +165,7 @@ class FakeLLMClient:
         # ADDED [PROMPT #25]: what each call asked for (U3 N-1..N-3 tests).
         self.response_formats: list[dict[str, Any] | None] = []
         self.reasoning_efforts: list[str | None] = []
+        self.max_tokens: list[int | None] = []
         self.timeouts: list[float | None] = []
         self._status = status_value or ModelStatus(
             reachable=True, model_installed=True, model_name="fake", base_url="http://localhost/v1"
@@ -168,11 +178,13 @@ class FakeLLMClient:
         response_format: dict[str, Any] | None = None,
         reasoning_effort: str | None = None,
         timeout_s: float | None = None,
+        max_tokens: int | None = None,  # ADDED [PROMPT #42]
     ) -> LLMReply:
         self.calls.append([dict(m) for m in messages])
         self.tools_seen.append(tools)
         self.response_formats.append(response_format)
         self.reasoning_efforts.append(reasoning_effort)
+        self.max_tokens.append(max_tokens)
         self.timeouts.append(timeout_s)
         if self.delay_s:
             await asyncio.sleep(self.delay_s)

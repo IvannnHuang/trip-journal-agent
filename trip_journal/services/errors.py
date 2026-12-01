@@ -59,6 +59,23 @@ class AgentStepLimitError(AppError):
         self.trace = trace or []
 
 
+# ADDED [PROMPT #42]: chat output and request validation errors.
+class ChatIncompleteError(AgentStepLimitError):
+    pass
+
+
+class AgentOutputCutError(ChatIncompleteError):
+    pass
+
+
+class BadQuestionError(AppError):
+    http_status = 422
+
+
+class BadHistoryError(AppError):
+    http_status = 422
+
+
 class ModelCallError(AppError):
     def __init__(self, reason: str, trace: list[Any] | None = None) -> None:
         super().__init__(f"model call {reason}")
@@ -215,6 +232,20 @@ def to_user_facing(exc: BaseException) -> UserFacingError:
             code="model_busy",
             message="Another request is still running.",
             action="Wait for it to finish, then try again.",
+        )
+    if isinstance(exc, ChatIncompleteError):
+        return _failed(
+            "step_limit", "The agent could not finish.", "Try a narrower question.", exc.trace
+        )
+    if isinstance(exc, BadQuestionError):
+        return UserFacingError(
+            code="bad_question", message="Ask a question of 1-500 characters.", action=""
+        )
+    if isinstance(exc, BadHistoryError):
+        return UserFacingError(
+            code="bad_history",
+            message="Invalid conversation history.",
+            action="Clear the conversation and try again.",
         )
     if isinstance(exc, AgentStepLimitError):
         return _failed(

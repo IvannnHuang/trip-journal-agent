@@ -1,0 +1,14 @@
+{# ADDED [PROMPT #42]: job result and page-local history exchange. #}
+{% set answer = job.result %}
+<article data-history-ok="{{ answer.history_ok | lower }}" data-question="{{ answer.question }}" data-answer="{{ answer.text }}">
+  <p class="chat-question">{{ answer.question }}</p>
+  <div data-testid="answer">
+    <p>{% for sentence in answer.sentences %}
+      {% if not sentence.supported %}<mark class="unsupported" data-testid="answer-unsupported">{% endif %}
+      {{ sentence.text_html | safe }}
+      {% if not sentence.supported %} (unsupported)</mark>{% endif %}
+    {% endfor %}</p>
+    {% if answer.unsupported_count %}<p>{{ answer.unsupported_count }} unsupported sentences</p>{% endif %}
+    {% with chat_trace=true, calls=answer.trace %}{% include "_partials/journal_trace.html" %}{% endwith %}
+  </div>
+</article>

@@ -436,3 +436,72 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 **Tests:** 427 passed, 4 deselected, 1 warning, coverage 98%; ci property 42 passed; ruff / format / mypy --strict clean; browser 10 of 11 pass (1 accepted limitation).
 
 **Update (approval, 2026-11-28T13:32:37Z):** Owner: "批准，继续". U4 Build and Test complete; the test-only warning fix was not applied.
+
+## 38. Fix the test warning, remove worktrees, hand over to U5
+
+**Date:** 2026-11-28
+
+**Prompt:**
+> fix warning then delete worktree, last generate prompt to handover to new chat for U5
+
+**Answer:** `test_finished_jobs_via_api_and_fragment` built the app without its lifespan, so its SQLite connection was never closed (ResourceWarning). The test now closes `app.state.trip.conn` in a `finally` block. Both Codex worktrees were unregistered and the branches `codex/u4-backend` and `codex/u4-frontend` deleted; the owner removed the leftover folders as admin. A handover prompt for U5 Trip Q&A was written for a new main chat.
+
+**Code:** CHANGED `tests/api/test_jobs_api.py` (`CHANGED [PROMPT #38]`). Docs: CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** `pytest -q` 427 passed, 4 deselected, no warnings; the file alone passes with `-W error::ResourceWarning`; ruff, format, mypy --strict clean.
+
+## 39. U5 Trip Q&A: Functional Design plan
+
+**Date:** 2026-11-28
+
+**Prompt:**
+> Start CONSTRUCTION for U5 Trip Q&A (US-14, US-15, US-16), beginning with Functional Design. First step: workspace check, then Functional Design plan with questions.
+
+**Answer:** Workspace check done (U1-U4 complete). Two gaps found in the U1 tools: nothing maps "day 3" to a date, and no tool returns the U3 ratings that US-14 Scenario 3 needs. Wrote the U5 Functional Design plan with steps A1-A7 and 23 multiple-choice questions (history, step budget, grounding scope, exemption, ratings tool, page layout, tests). Stopped at weekly usage 93%.
+
+**Code:** none. Docs: ADDED `aidlc-docs/construction/plans/u5-trip-qa-functional-design-plan.md`; CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** none run (docs only).
+
+**Update (answers and artifacts, 2026-11-28):** Owner: "全部选 A". Claude wrote the four U5 Functional Design files: no new table, a step-0 day list so "day 3" maps to a date, a chat-only `list_rated_notes` tool for reviewed ratings, page-held history (last 6 messages to the model), grounding known ids = this run + still-valid history ids, exact "That is not in your records." exemption, a dedicated Ask page, 20 rules, 4 properties. Awaiting approval.
+**Docs:** ADDED `aidlc-docs/construction/u5-trip-qa/functional-design/{domain-entities,business-logic-model,business-rules,frontend-components}.md`; CHANGED plan, `aidlc-state.md`, `audit.md`.
+**Update (approval, 2026-11-28T14:03:26Z):** Owner: "批准，进入 NFR". U5 Functional Design complete; NFR Requirements handed to a fresh session.
+
+## 40. U5 Trip Q&A: NFR Requirements plan
+
+**Date:** 2026-11-28
+
+**Prompt:**
+> Run AI-DLC NFR Requirements for U5 Trip Q&A only: write the plan with multiple-choice questions (A recommended), wait for answers, then write the 2 artifacts.
+
+**Answer:** Claude read the U5 Functional Design and the U4 speed results (about 2.9 tokens/s, mostly CPU). Its estimate: a typical question needs 2 model calls and about 90-210 s, so the US-14 target of 30 s is not reachable on this laptop. Wrote the NFR plan with 12 questions: chat time limits, two-level speed target, thinking off, `max_tokens`, a tool-result size cap for the 4,096-token context, elapsed time in progress, count-only log line, manual smoke check, property tests, no new dependency, skip NFR Design.
+
+**Code:** none. Docs: ADDED `aidlc-docs/construction/plans/u5-trip-qa-nfr-requirements-plan.md`; CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** none run (docs only).
+
+**Update (answers and artifacts, 2026-11-28):** Owner: "全部选 A". Claude wrote `nfr-requirements.md` and `tech-stack-decisions.md`: chat limits 240 s per call / 600 s per job, speed target ≤ 180 s (one tool) / ≤ 300 s with US-14's 30 s as a stretch goal, thinking off, `max_tokens=512` (new IC-7), 3,000-char tool-result cap, elapsed seconds in progress, count-only `chat.end` log line, property P-5, NFR Design skipped. Awaiting approval.
+**Docs:** ADDED `aidlc-docs/construction/u5-trip-qa/nfr-requirements/{nfr-requirements,tech-stack-decisions}.md`; CHANGED plan, `aidlc-state.md`, `audit.md`.
+**Update (approval, 2026-11-28T14:40:48Z):** Owner: "批准，继续". U5 NFR Requirements complete; NFR Design skipped; Code Generation goes to a fresh session.
+
+## 41. U5 Trip Q&A: Code Generation plan (Part 1)
+
+**Date:** 2026-11-28
+
+**Prompt:**
+> Write the AI-DLC Code Generation Part 1 plan for U5 Trip Q&A only (backend and frontend batches like U4, each step naming files, tests and the rule it covers), then stop for approval.
+
+**Answer:** Claude read the U5 design and requirement files, the U4 plan and the current agent code (no chat code exists yet). Wrote a 17-step plan with 12 decisions. Main ones: `max_tokens` and `finish_reason` added to the model client, and the agent loop fails a cut reply only when `max_tokens` is set; a chat-only tool wrapper caps each tool result at 3,000 characters and counts only the items actually sent as known sources; new ratings tool `list_rated_notes`; the day index and history trimming are pure functions with property tests; Claude writes `chat.md`; Codex implements C1 (backend) and C2 (Ask page). No database change.
+
+**Code:** none. Docs: ADDED `aidlc-docs/construction/plans/u5-trip-qa-code-generation-plan.md`; CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** none run (docs only). Awaiting owner approval.
+**Update (approval, 2026-11-28T14:59:13Z):** Owner: "Approve plan". Part 1 complete; Part 2 goes to a fresh session.
+
+## 42. U5 Trip Q&A: Code Generation Part 2 (chat prompt, Codex C1 backend)
+
+**Date:** 2026-11-28
+
+**Prompt:**
+> Run U5 Code Generation Part 2 from the approved plan: Claude writes the chat prompt, Codex implements the backend (C1) and then the Ask page (C2) in its own worktree, Claude reviews each diff before it is applied.
+
+**Answer:** Claude wrote `chat.md`: one trip only, the day list maps "day N" to a date and is never cited, usually one tool call (which tool for a day, a thing, ratings, stop details), English answers of 1-4 sentences with every sentence cited, names quoted as written, earlier answers reusable, and the exact sentence "That is not in your records." for missing facts, also after a partial answer; two worked examples. Codex C1 was dispatched in worktree `codex/u5-backend`.
+
+**Code:** ADDED `trip_journal/agent/prompts/chat.md` (`ADDED [PROMPT #42]`). Docs: CHANGED plan (step 5 ticked), `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** pending C1.

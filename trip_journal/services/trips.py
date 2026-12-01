@@ -93,6 +93,10 @@ class TripService:
         active = self.get_active_trip_id()
         return [self._summary(t, active) for t in self.repos.trips.list()]
 
+    # ADDED [PROMPT #42]: share timeline days without selecting an active trip.
+    def list_days(self, trip_id: int) -> list[DaySummary]:
+        return self._summary(self._trip(trip_id), None).days
+
     def get_summary(self, trip_id: int) -> TripSummary:
         trip = self._trip(trip_id)
         return self._summary(trip, self.get_active_trip_id())

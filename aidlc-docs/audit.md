@@ -1570,3 +1570,152 @@ Try again"
 **Context**: CONSTRUCTION - U4 Build and Test approved; U4 complete
 
 ---
+
+## Post-U4 cleanup and U5 handover
+**Timestamp**: 2026-11-28T13:56:44Z
+**User Input**: "fix warning then delete worktree, last generate prompt to handover to new chat for U5"
+**AI Response**: "Fixed the test-only ResourceWarning in tests/api/test_jobs_api.py (close the SQLite connection in a finally block; full suite 427 passed, 4 deselected, no warnings). Unregistered both Codex worktrees (git worktree prune) and deleted branches codex/u4-backend and codex/u4-frontend; leftover directories needed an admin takeown, which the owner ran. Gave the owner a commit block and a handover prompt for U5 Trip Q&A in a new main chat. Nothing committed."
+**Context**: CONSTRUCTION - after U4 complete; handover to U5
+
+---
+
+## Owner update
+**Timestamp**: 2026-11-28T13:56:44Z
+**User Input**: "worktree deleted"
+**AI Response**: "Recorded: leftover worktree directories removed by the owner."
+**Context**: CONSTRUCTION - post-U4 cleanup
+
+---
+
+## U5 Trip Q&A - Session start and Functional Design plan
+**Timestamp**: 2026-11-28T13:59:58Z
+**User Input**: "Model: Opus, effort medium.
+Project: D:\documents\web\classes\INFO5940\trip-journal-agent (AI-DLC; follow CLAUDE.md workflow).
+Goal: start CONSTRUCTION for U5 Trip Q&A (owner Ivan Huang; US-14 ask, US-15 follow-up, US-16 \"records have no answer\"), beginning with Functional Design.
+Read first: aidlc-docs/aidlc-state.md; U5 rows in aidlc-docs/inception/application-design/unit-of-work-story-map.md and unit-of-work-dependency.md; aidlc-docs/construction/u4-daily-journal/code/code-summary.md (reuse: trace fragment, citation panel, JobView/fresh_context, per-run grounding, AgentLoop reasoning_effort/request_timeout_s).
+Dependencies: hard on U1 (AgentLoop, tools, grounding, JobRunner); soft on U2, U3 (ratings).
+Lessons from U4: laptop runs the model mostly on CPU (~3 tok/s); keep Q&A calls short; 300 s per-call limit had little margin.
+Constraints: Codex is the default implementer (codex skill, own worktree); use .venv\Scripts\python.exe (no uv); TRIP_JOURNAL_PORT=8791 (8765 is taken); FakeLLMClient in tests; audit.md append-only with date -u; PROMPT_LOG entries; no commits unless asked; leave scripts/model_spike.py and spike_results* untouched; weekly usage ~86%.
+First step: workspace check, then Functional Design plan with questions."
+**AI Response**: "Workspace check: U1-U4 complete, U5 not started, resuming CONSTRUCTION. Found two gaps: no tool maps a day number to a date, and no tool returns U3 ratings (note_suggestions). Wrote aidlc-docs/construction/plans/u5-trip-qa-functional-design-plan.md with steps A1-A7 and 23 questions (option A recommended). Weekly usage at 93%, so the session stops here until the owner answers."
+**Context**: CONSTRUCTION - U5 Functional Design, plan created; awaiting answers
+
+---
+
+## U5 Functional Design - Answers
+**Timestamp**: 2026-11-28T14:00:48Z
+**User Input**: "全部选 A"
+**AI Response**: "Recorded A for all 23 questions in the U5 FD plan; generating the 4 Functional Design artifacts."
+**Context**: CONSTRUCTION - U5 Functional Design, answers collected (no ambiguity)
+
+---
+
+## U5 Functional Design - Artifacts
+**Timestamp**: 2026-11-28T14:02:21Z
+**User Input**: "(none since the answers above)"
+**AI Response**: "Wrote domain-entities.md, business-logic-model.md, business-rules.md and frontend-components.md in aidlc-docs/construction/u5-trip-qa/functional-design/: no new table; ChatRequest, TripDayIndex step-0 pre-fetch, chat-only tool list_rated_notes (accepted/edited only), AnswerView with history_ok; rules CR-1..CR-20, properties P-1..P-4, interface changes IC-1..IC-6; Ask page /trips/{id}/ask with page-held history. Plan steps A1-A7 ticked. Presented the standard 2-option completion message."
+**Context**: CONSTRUCTION - U5 Functional Design complete; awaiting owner approval
+
+---
+
+## U5 Functional Design - Approval
+**Timestamp**: 2026-11-28T14:03:26Z
+**User Input**: "批准，进入 NFR"
+**AI Response**: "U5 Functional Design marked complete in aidlc-state.md. Context at 79% and weekly usage 93%, so NFR Requirements is handed to a fresh session."
+**Context**: CONSTRUCTION - U5 Functional Design approved; next NFR Requirements
+
+---
+
+## U5 NFR Requirements - Start and plan
+**Timestamp**: 2026-11-28T14:05:47Z
+**User Input**: "(task from the main chat) Model: Opus, effort medium. Run AI-DLC NFR Requirements for U5 Trip Q&A only. Load .aidlc-rule-details/construction/nfr-requirements.md, write aidlc-docs/construction/plans/u5-trip-qa-nfr-requirements-plan.md with steps and multiple-choice questions (option A recommended, [Answer]: tags), then stop and wait for the owner's answers. After answers: write the 2 artifacts in aidlc-docs/construction/u5-trip-qa/nfr-requirements/, present the standard 2-option completion message. Questions to cover: per-call timeout and job timeout for chat (4 steps max), the US-14 <= 30 s target vs measured CPU speed (~3 tok/s; U4 calls 140-280 s) - targets vs known limit, thinking off confirm, max_tokens, prompt size budget, PBT profiles for P-1..P-4, log lines (no question text), whether NFR Design is skipped."
+**AI Response**: "Read the U5 FD, U4 NFR plan and U4 build-and-test speed numbers. No new model probe (weekly usage 93%); per-question time estimated from U4 measurements (typical 2-call question about 90-210 s, so US-14 30 s is not reachable on this laptop). Wrote the NFR plan with 12 questions: chat limits (240 s / 600 s), speed target levels, thinking off, max_tokens 512 (new IC-7), 3,000-char tool-result cap and prompt-size warning, elapsed seconds in progress, non-model speed targets, chat.end count-only log line, manual smoke check, PBT profiles P-1..P-5, no new dependency, skip NFR Design. Waiting for answers."
+**Context**: CONSTRUCTION - U5 NFR Requirements, plan created; awaiting answers
+
+---
+
+## U5 NFR Requirements - Answers
+**Timestamp**: 2026-11-28T14:38:48Z
+**User Input**: "全部选 A"
+**AI Response**: "Recorded A for all 12 questions in the U5 NFR plan (no ambiguity; P-5 applies because Q5 = A); writing nfr-requirements.md and tech-stack-decisions.md."
+**Context**: CONSTRUCTION - U5 NFR Requirements, answers collected
+
+---
+
+## U5 NFR Requirements - Artifacts
+**Timestamp**: 2026-11-28T14:40:03Z
+**User Input**: "(none since the answers above)"
+**AI Response**: "Wrote nfr-requirements.md (P.1-P.7, C.1-C.4, S, R, SP, U/L, M, T.1-T.6, notes N-1..N-8, FD/U1 changes incl. IC-7 and sharpened CR-20, extension compliance) and tech-stack-decisions.md in aidlc-docs/construction/u5-trip-qa/nfr-requirements/. NFR Design marked SKIP (Q12 A). Presented the standard 2-option completion message."
+**Context**: CONSTRUCTION - U5 NFR Requirements complete; awaiting owner approval
+
+---
+
+## U5 NFR Requirements - Approval
+**Timestamp**: 2026-11-28T14:40:48Z
+**User Input**: "批准，继续"
+**AI Response**: "U5 NFR Requirements marked complete in aidlc-state.md (NFR Design skipped). This session's scope was NFR Requirements only, so U5 Code Generation is handed back to the main chat for a fresh session."
+**Context**: CONSTRUCTION - U5 NFR Requirements approved; next Code Generation
+
+---
+
+## U5 Code Generation - Part 1 Plan
+**Timestamp**: 2026-11-28T14:56:19Z
+**User Input**: "(task from the main chat) Model: Opus, effort medium. Project: D:\documents\web\classes\INFO5940\trip-journal-agent (AI-DLC; follow CLAUDE.md workflow). Goal: U5 Trip Q&A Code Generation, Part 1 plan ONLY (owner Ivan Huang; US-14/15/16). Load `.aidlc-rule-details/construction/code-generation.md`, write `aidlc-docs/construction/plans/u5-trip-qa-code-generation-plan.md` with checkbox steps (backend chunk and frontend chunk like U4, each step naming files, tests and the FD/NFR rule it covers), present it, then STOP and wait for the owner's approval. Do not implement anything in this session. Read first: `aidlc-docs/aidlc-state.md`; `aidlc-docs/construction/u5-trip-qa/functional-design/` (4 files, IC-1..IC-6); `aidlc-docs/construction/u5-trip-qa/nfr-requirements/` (IC-7, notes N-1..N-8); `aidlc-docs/construction/u4-daily-journal/code/code-summary.md` and the U4 code generation plan in `aidlc-docs/construction/plans/` (reuse pattern and format). Decisions: FD all A (page /trips/{id}/ask, history in page only, step-0 day index, chat-only list_rated_notes, 4 steps, thinking off); NFR all A (240 s call / 600 s job, max_tokens 512, 30 s is a known limit on CPU); NFR Design skipped. Constraints: implementation later goes to Codex in its own worktree (codex skill), so make steps self-contained for dispatch; `.venv\Scripts\python.exe`; TRIP_JOURNAL_PORT=8791; FakeLLMClient in tests; PBT Partial (PBT-02/03/07/08/09 blocking); audit.md append-only with `date -u` and full raw user input; PROMPT_LOG entry; update aidlc-state.md; no commits; leave `scripts/model_spike.py` and `spike_results*` untouched. Usage: weekly is at 95%. Keep reads targeted (no wide fan-out, no subagents). If weekly reaches ~98%, stop at a clean step and report. Chat with the owner in Chinese. Done = plan file written, state/audit/PROMPT_LOG updated, plan presented for approval, report back."
+**AI Response**: "Read the code-generation rules, U5 FD (4 files) and NFR (2 files), the U4 plan and code summary, and the U1 LLMClient / AgentLoop / ToolRegistry / JobView signatures. No chat code exists yet. Wrote the U5 code generation plan: 17 steps in sections A-F, decisions D-1..D-12 (IC-7 max_tokens + finish_reason with AgentOutputCutError only when max_tokens is set; chat-only CappedRegistry for the 3,000-char cap with known ids from kept items; list_rated_notes + SuggestionRepository.list_rated; pure day index and trim_history; chat.md by Claude; chat.end count-only line; chat.js for page-held history), Codex batches C1 backend (steps 1-4, 6-8, 12, 13, 15) and C2 frontend (9-11, 14), story, rule and PBT mapping. No schema change. Presented the plan; waiting for owner approval."
+**Context**: CONSTRUCTION - U5 Code Generation Part 1 (planning); approval prompt logged, awaiting owner approval
+
+---
+
+## U5 Code Generation - Part 1 Approval
+**Timestamp**: 2026-11-28T14:59:13Z
+**User Input**: "Approve plan"
+**AI Response**: "Recorded approval in the U5 code generation plan and aidlc-state.md (Code Generation Part 1 complete). This session's scope was Part 1 only, so Part 2 (step 5 chat.md by Claude, then Codex C1 backend and C2 frontend) is handed back to the main chat for a fresh session."
+**Context**: CONSTRUCTION - U5 Code Generation Part 1 approved; next Part 2
+
+---
+
+## U5 Code Generation - Part 2 Start
+**Timestamp**: 2026-11-28T22:10:31Z
+**User Input**: "Model: Opus, effort medium.
+Project: D:\documents\web\classes\INFO5940\trip-journal-agent (AI-DLC; follow CLAUDE.md workflow).
+Goal: U5 Trip Q&A Code Generation Part 2, following the approved plan aidlc-docs/construction/plans/u5-trip-qa-code-generation-plan.md (17 steps, D-1..D-12; approved 2026-11-28T14:59:13Z).
+Read first: aidlc-docs/aidlc-state.md; that plan; aidlc-docs/construction/u5-trip-qa/ (functional-design, nfr-requirements); aidlc-docs/construction/u4-daily-journal/code/code-summary.md (reuse pattern).
+Order: step 5 chat.md prompt by Claude in the main checkout; then Codex C1 backend in its own worktree (codex skill), Claude reviews, apply to main after owner OK; then Codex C2 frontend the same way; tick plan checkboxes as steps finish.
+Constraints: .venv\Scripts\python.exe; TRIP_JOURNAL_PORT=8791; FakeLLMClient in tests; PBT Partial (PBT-02/03/07/08/09 blocking); audit.md append-only with date -u; PROMPT_LOG entries; no commits unless asked; leave scripts/model_spike.py and spike_results* untouched; check usage first.
+First step: check usage, then write chat.md (step 5)." / follow-up after usage warning (weekly 98%): "continue as far as you can, ignore usage"
+**AI Response**: "Checked usage (weekly 98%, owner said ignore). Wrote trip_journal/agent/prompts/chat.md (step 5, FD §6 rules, two worked examples) and ticked step 5. Created worktree ../trip-journal-agent-wt/u5-backend (branch codex/u5-backend from 3be6d74, approved inputs staged) and dispatched Codex C1 (steps 1-4, 6-8, 12, 13, 15)."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2; step 5 done, C1 dispatched
+
+---
+
+## U5 Code Generation - C1 Review and Apply
+**Timestamp**: 2026-11-28T23:07:26Z
+**User Input**: "应用并继续 C2"
+**AI Response**: "Codex C1 (steps 1-4, 6-8, 12, 13, 15) reviewed by Claude: no blocking findings; re-ran in the worktree on the project venv (Python 3.13): 469 passed, ruff / format / mypy --strict clean. chat.md day-list example aligned with render_day_index and weekday mention removed. Applied the C1 patch (25 files) to main after owner OK, ticked the C1 plan steps, and started C2 (steps 9-11, 14) in a new worktree."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2; C1 applied, C2 dispatched
+
+---
+
+## U5 Code Generation - C2 Cancel Deviation
+**Timestamp**: 2026-11-28T23:10:35Z
+**User Input**: "推迟 Cancel (Recommended)" (answer to: U5-NFR-U.1 requires keeping the U1 Cancel button on the Ask progress fragment, but U1 never implemented job cancellation; how should C2 handle it?)
+**AI Response**: "Codex C2 stopped because no job cancellation exists in U1 (no JobRunner cancel, no cancel endpoint, no button). Owner chose to defer Cancel: C2 builds no cancel feature; recorded as a deviation from U5-NFR-U.1 and plan steps 10 / 14 (job still bounded by the 600 s timeout; Ask disabled while running). C2 re-dispatched. Main checkout after the C1 apply: 469 passed."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2; C2 deviation recorded
+
+---
+
+## Code Generation - U5 Trip Q&A - C2 Fallback to Claude
+**Timestamp**: 2026-11-28T23:45:48Z
+**User Input**: "改用 Claude 继续"
+**AI Response**: "Codex hit its 5-hour usage limit (reset 22:10 local) during the C2 re-run and left partial edits in worktree u5-frontend. Owner chose to continue on Claude: a Sonnet subagent finishes C2 (steps 9, 10, 11, 14) in the same worktree with the same brief (c2-brief.md), reviewing the partial Codex edits first. Claude reviews the result before any apply to main."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2, C2 implementer fallback (Codex limit)
+
+---
+
+## U5 Code Generation - Progress Check (session resume)
+**Timestamp**: 2026-12-01T18:46:19Z
+**User Input**: "check folder progress, then generate commit message for user to submit changes, then continue doing U5 (gpt 5hr token usage reached, reset 6:20pm)." / "how long will u5 takes to be complete"
+**AI Response**: "Checked state: C1 and C2 are in the main working tree, plus Codex review fixes tagged [PROMPT #43] (Ask page history limits, polling retries, chat lookup_place offline-only for stops in the trip, tool log names only registered tools, check_u5_model.py); u5-handoff.bundle is an older C1-only checkpoint. Verified in main: 483 passed, 4 deselected, coverage 98% (U5 modules 95-99%), ruff / format / mypy --strict clean. Gaps: plan steps 9-11 and 14 not ticked; no audit / PROMPT_LOG entry yet for the C2 apply or #43. Estimated ~2 h left (finish Code Generation, Build and Test, real-model smoke check). Gave the owner a checkpoint commit block; Codex not needed for the remaining steps."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2; checkpoint before steps 16-17
+
+---

@@ -1,0 +1,6 @@
+{# ADDED [PROMPT #42]: inline form feedback keeps the submitted question. #}
+<div data-code="{{ error.code }}" data-question="{{ question }}">
+  {% if error.code == "model_unavailable" %}
+    {% with banner=error %}{% include "_partials/model_banner.html" %}{% endwith %}
+  {% else %}<p class="error-text">{{ error.message }} {{ error.action }}</p>{% endif %}
+</div>

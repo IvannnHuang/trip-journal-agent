@@ -20,7 +20,7 @@ from trip_journal.agent.tools import ToolContext, ToolError, ToolRegistry
 from trip_journal.config import MAX_AGENT_STEPS, MAX_RAW_ARGUMENTS_CHARS, MODEL_CALL_TIMEOUT_S
 from trip_journal.domain.grounding import Citation
 from trip_journal.logs import kv
-from trip_journal.services.errors import ModelCallError
+from trip_journal.services.errors import AgentOutputCutError, ModelCallError
 
 log = logging.getLogger(__name__)
 
@@ -86,6 +86,7 @@ class AgentLoop:
         # ADDED [PROMPT #36]: optional per-request journal settings.
         reasoning_effort: str | None = None,
         request_timeout_s: float | None = None,
+        max_tokens: int | None = None,  # ADDED [PROMPT #42]
     ) -> None:
         self.llm = llm
         self.registry = registry
@@ -94,17 +95,25 @@ class AgentLoop:
         # ADDED [PROMPT #36]: leave SDK defaults in effect for other agents.
         self.reasoning_effort = reasoning_effort
         self.request_timeout_s = request_timeout_s
+        self.max_tokens = max_tokens
 
     async def _call(self, messages: list[dict[str, Any]], trace: list[ToolCallRecord]) -> LLMReply:
         try:
             async with asyncio.timeout(self.call_timeout_s):
                 # CHANGED [PROMPT #36]: forward request overrides.
-                return await self.llm.chat(
+                overrides: dict[str, Any] = {}
+                if self.max_tokens is not None:
+                    overrides["max_tokens"] = self.max_tokens
+                reply = await self.llm.chat(
                     messages,
                     tools=self.registry.schemas(),
                     reasoning_effort=self.reasoning_effort,
                     timeout_s=self.request_timeout_s,
+                    **overrides,
                 )
+                if self.max_tokens is not None and reply.finish_reason == "length":
+                    raise AgentOutputCutError(list(trace))
+                return reply
         except (TimeoutError, openai.APITimeoutError) as exc:
             raise ModelCallError("timeout", list(trace)) from exc
         except openai.APIError as exc:
@@ -117,12 +126,14 @@ class AgentLoop:
         context: ToolContext,
         on_step: StepCallback | None = None,
         on_tool_call: ToolCallCallback | None = None,
+        before_call: Callable[[list[dict[str, Any]]], None] | None = None,  # ADDED [PROMPT #42]
     ) -> AgentResult:
         history: list[dict[str, Any]] = [{"role": "system", "content": system_prompt}, *messages]
         trace: list[ToolCallRecord] = []
         for step in range(1, self.max_steps + 1):
             _safe(on_step, f"step {step}: asking the model")
             started = time.monotonic()
+            _safe(before_call, history)
             reply = await self._call(history, trace)
             log.info(
                 kv(
@@ -184,7 +195,8 @@ class AgentLoop:
                     kv(
                         "tool.call",
                         step=step,
-                        tool=call.name[:50],
+                        # CHANGED [PROMPT #43]: log only registered names or a fixed label.
+                        tool=call.name if call.name in self.registry.names else "unknown",
                         ids=len(outcome.returned_ids),
                         error=outcome.error.kind if outcome.error else "-",
                     )

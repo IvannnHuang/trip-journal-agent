@@ -105,8 +105,15 @@ class PlaceLookup:
         self._user_agent = user_agent
         self._limiter = limiter or RateLimiter(min_interval_s)
 
+    # CHANGED [PROMPT #43]: chat may read existing names without fetching or writing cache entries.
     async def lookup(
-        self, lat: float, lon: float, imported_name: str | None = None, stop_id: int | None = None
+        self,
+        lat: float,
+        lon: float,
+        imported_name: str | None = None,
+        stop_id: int | None = None,
+        *,
+        allow_online: bool = True,
     ) -> PlaceName:
         if imported_name:
             log.info(kv("place.lookup", source="import"))
@@ -119,6 +126,8 @@ class PlaceLookup:
         if cached is not None:
             log.info(kv("place.lookup", source="cache"))
             return PlaceName(name=cached, source="cache", stop_id=stop_id)
+        if not allow_online:
+            return PlaceName(name=None, source="none", stop_id=stop_id)
         name = await self._fetch(lat_key, lon_key)
         if name is None:
             return PlaceName(name=None, source="none", stop_id=stop_id)

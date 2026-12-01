@@ -1,0 +1,24 @@
+{# ADDED [PROMPT #42]: trip Q&A, with a single shared citation panel. #}
+{% extends "base.html" %}
+{% block title %}Ask about this trip · {{ trip.title }}{% endblock %}
+{% block content %}
+<a href="/trips/{{ trip.trip_id }}">Back to {{ trip.title }}</a>
+<h1>Ask about this trip</h1>
+<div id="conversation" data-testid="conversation" aria-live="polite"></div>
+<div id="cite-panel-chat"></div>
+<div id="ask-job"></div>
+<form id="ask-form" data-testid="ask-form" method="post" hx-post="/trips/{{ trip.trip_id }}/ask"
+      hx-target="#ask-job" aria-busy="false" autocomplete="off" novalidate>
+  <div class="field"><label for="ask-question">Question</label>
+    <textarea id="ask-question" name="question" data-testid="ask-question" maxlength="500"
+              rows="3" cols="40" aria-describedby="ask-error"></textarea>
+    <div id="ask-error" aria-live="polite"></div>
+  </div>
+  {# CHANGED [PROMPT #43]: derive browser history limits from the request contract. #}
+  <input type="hidden" name="history" value="[]" data-max-messages="{{ history_messages }}"
+         data-max-message-chars="{{ history_message_chars }}">
+  <button type="submit" data-testid="ask-submit">Ask</button>
+  <button type="button" class="secondary" data-testid="ask-clear">Clear conversation</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="/static/chat.js" defer></script>{% endblock %}
