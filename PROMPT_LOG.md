@@ -567,3 +567,15 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 **Code:** CHANGED `trip_journal/agent/tools.py` (`fold`, `stop_name_hits`, `search_notes`, tool description); ADDED test `test_search_notes_matches_stop_names` in `tests/agent/test_tools.py`. Tagged `[PROMPT #47]`.
 **Tests:** 496 passed, 4 deselected; ruff, format, mypy --strict clean; `scripts.check_u5_model` 6/6 correct, 0 unsupported; museum follow-up 2 API runs, 0 unsupported, embellished.
 **Update (approval, 2026-12-01T19:53:46Z):** Owner kept B ("保留 B") and approved U5 Build and Test ("接受，批准"); the museum embellishment is a known limit. U5 complete.
+
+## 48. Partner handoff for U6, cleanup and UI upgrade
+
+**Date:** 2026-12-01
+
+**Prompt:**
+> 写交接文档 (write the handoff document for the partner taking over U6, the cleanup and the UI / graphic upgrade).
+
+**Answer:** Wrote `docs/HANDOFF-U6.md`: project state (U1-U5 complete, latest commit `cad34e9`), U6 scope and targets from `unit-of-work.md` and US-21 to US-24, the two U5 carry-overs (finding 5 reload resume in `chat.js`; museum follow-up embellishment as a known limit, caused by id-only grounding), cleanup items, UI upgrade notes (Jinja + htmx, no JS build, keep tests green), run / test / real-model commands, and the AI-DLC workflow rules.
+
+**Code:** none (docs only). ADDED `docs/HANDOFF-U6.md`.
+**Tests:** not run (docs only).
