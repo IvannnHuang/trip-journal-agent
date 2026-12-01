@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import logging
+import unicodedata
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -20,7 +21,13 @@ from trip_journal.config import (
     MAX_TOOL_RECORDS,
     TRUNCATION_SUFFIX,
 )
-from trip_journal.data.repositories import NoteRow, Repositories, local_iso, to_local
+from trip_journal.data.repositories import (
+    NoteRow,
+    Repositories,
+    local_iso,
+    split_terms,
+    to_local,
+)
 from trip_journal.domain.grounding import Citation
 from trip_journal.logs import kv
 from trip_journal.places.lookup import PlaceLookup, PlaceName, cache_key
@@ -316,12 +323,41 @@ async def find_photos(args: FindPhotosArgs, ctx: ToolContext) -> list[PhotoView]
     ]
 
 
+# ADDED [PROMPT #47]: finding 2, place names live on stops, not in the note text.
+STOP_NAME_MIN_TERM_CHARS = 3
+
+
+def fold(text: str) -> str:
+    """Casefold and drop accents, so "cafe" matches "Café"."""
+    decomposed = unicodedata.normalize("NFKD", text.casefold())
+    return "".join(c for c in decomposed if not unicodedata.combining(c))
+
+
+def stop_name_hits(ctx: ToolContext, query: str) -> list[NoteRow]:
+    """Notes of stops whose name contains any query term of 3+ characters."""
+    terms = [fold(t) for t in split_terms(query) if len(t) >= STOP_NAME_MIN_TERM_CHARS]
+    if not terms:
+        return []
+    return [
+        note
+        for stop in ctx.repos.stops.list_for_trip(ctx.trip_id)
+        if stop.name and any(t in fold(stop.name) for t in terms)
+        for note in ctx.repos.notes.list_for_stop(ctx.trip_id, stop.id)
+    ]
+
+
 async def search_notes(args: SearchNotesArgs, ctx: ToolContext) -> list[NoteView]:
     try:
         rows = ctx.repos.notes.search(ctx.trip_id, args.query, args.limit)
     except ValueError as exc:
         raise ToolArgumentError(str(exc)) from exc
-    return [_note_view(r, NoteHit) for r in rows]
+    # CHANGED [PROMPT #47]: text matches first, then notes of stops whose name matches.
+    seen = {r.id for r in rows}
+    for note in stop_name_hits(ctx, args.query):
+        if note.id not in seen:
+            rows.append(note)
+            seen.add(note.id)
+    return [_note_view(r, NoteHit) for r in rows[: args.limit]]
 
 
 async def lookup_place(args: LookupPlaceArgs, ctx: ToolContext) -> PlaceName:
@@ -360,7 +396,8 @@ def default_registry() -> ToolRegistry:
         "search_notes",
         SearchNotesArgs,
         search_notes,
-        "Search all notes of the active trip for words (any language).",
+        "Search all notes of the active trip for words (any language); "
+        "also returns notes of stops whose name matches a word.",
     )
     registry.register(
         "lookup_place",

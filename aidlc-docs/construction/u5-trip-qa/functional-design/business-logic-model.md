@@ -61,6 +61,7 @@ Model calls `list_rated_notes(min_rating=1, limit=10)`; the answer names the top
 - You answer questions about one trip, only from tool results and the day list.
 - Day list maps "day N" to a date; use dates in tool calls.
 - Plan: usually one tool step, then answer. Prefer `list_day_stops` for a day, `search_notes` for a thing, `list_rated_notes` for ratings, `get_stop_notes` for details.
+- `search_notes` (CHANGED B&T #47): note-text matches first, then notes of stops whose name contains a query word of 3+ characters (case and accents ignored), same trip, capped at `limit`; place names live on stops.
 - Answer in English, 1-4 short sentences, every sentence cited; names quoted as written.
 - Earlier answers may be reused; their citations stay valid.
 - Missing facts: write exactly `That is not in your records.`; never guess; no general knowledge, no other trips.

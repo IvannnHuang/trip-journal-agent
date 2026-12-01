@@ -13,7 +13,8 @@ def test_question_returns_answer_view(organizer_client: TestClient) -> None:
     trip = import_sample_trip(client)
     state: AppState = client.app.state.trip  # type: ignore[attr-defined]
     answer = "That is not in your records."
-    state.chat.llm_factory = lambda _: FakeLLMClient([LLMReply(content=answer)])
+    # CHANGED [PROMPT #46]: a no-tool exemption is re-asked once, so script it twice.
+    state.chat.llm_factory = lambda _: FakeLLMClient([LLMReply(content=answer)] * 2)
     reply = client.post(f"/api/trips/{trip}/chat", json={"question": " Where? "})
     assert reply.status_code == 202 and reply.json()["kind"] == "chat"
     job = wait_job(client, reply.json()["job_id"])

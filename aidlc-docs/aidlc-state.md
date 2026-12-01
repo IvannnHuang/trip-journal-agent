@@ -102,5 +102,5 @@
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U5 Trip Q&A (owner Ivan Huang, reviewer Zarif Karim)
 - **Current Stage**: U5 Build and Test - awaiting owner approval (done 2026-12-01T19:29:18Z)
-- **Next Step**: owner approves U5 Build and Test and decides on findings 1-5 (build-and-test-summary.md); then U6
+- **Next Step**: fix rounds #46 (findings 1, 3, 4) and #47 (finding 2) done; owner decides on the museum embellishment and approves U5 Build and Test; then U6
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

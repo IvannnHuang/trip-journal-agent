@@ -92,6 +92,44 @@ async def test_search_notes_and_blank_query(ctx: ToolContext, seed: Seed) -> Non
     assert (await run(ctx, "search_notes", '{"query": "   "}'))[2] == "invalid_arguments"
 
 
+# ADDED [PROMPT #47]: finding 2, a place name that is only on the stop still finds its notes.
+async def test_search_notes_matches_stop_names(
+    ctx: ToolContext, repos: Repositories, seed: Seed
+) -> None:
+    data, ids, err = await run(ctx, "search_notes", '{"query": "bled"}')
+    assert err is None and ids == [Citation("note", seed.notes[0])]
+    cafe = repos.stops.add(
+        seed.trip_id,
+        "s9",
+        "Café A Brasileira",
+        "2026-06-03T07:00:00Z",
+        "2026-06-03T08:00:00Z",
+        120,
+        38.71,
+        -9.14,
+    )
+    nata = repos.notes.add(seed.trip_id, "n9", "Pastel de nata", "2026-06-03T07:10:00Z", 120, cafe)
+    other = repos.stops.add(
+        seed.other_trip_id,
+        "o9",
+        "Bled Harbour",
+        "2026-07-01T07:00:00Z",
+        "2026-07-01T08:00:00Z",
+        0,
+        1.0,
+        1.0,
+    )
+    repos.notes.add(seed.other_trip_id, "o9n", "Boat", "2026-07-01T07:10:00Z", 0, other)
+    for query in ("café", "CAFE", "the cafe"):
+        ids = (await run(ctx, "search_notes", f'{{"query": "{query}"}}'))[1]
+        assert ids == [Citation("note", nata)], query
+    # Text matches come first; other trips' stops never leak; the limit still holds.
+    ids = (await run(ctx, "search_notes", '{"query": "bled lake"}'))[1]
+    assert ids == [Citation("note", seed.notes[0])]
+    data = (await run(ctx, "search_notes", '{"query": "cake bled", "limit": 1}'))[0]
+    assert data["total"] == 1
+
+
 async def test_lookup_place_uses_imported_name(ctx: ToolContext, seed: Seed) -> None:
     data, ids, err = await run(ctx, "lookup_place", '{"lat": 46.36251, "lon": 14.09379}')
     assert data["record"]["name"] == "Lake Bled" and data["record"]["source"] == "import"

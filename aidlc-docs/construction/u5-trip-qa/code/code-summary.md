@@ -25,6 +25,8 @@ D-1..D-12 implemented as in the plan. Deviations and additions:
 | F-1 (#44) | Real model answered a day question with no tool and invented places. Fix: prompt rule "for a new question, always call a tool first" + `needs_lookup` re-ask once (`RETRY_NOTE`) when a no-tool reply has no citations or cites ids not in history, using only the steps left. Exact exemption sentence is never re-asked |
 | Count text (#44) | "1 unsupported sentence" (singular) on Ask and journal pages; FD said "N unsupported sentences" |
 | Spacing (#44) | `#ask-form` top margin 1.5rem |
+| B&T fix (#46) | `chat.md` v3 (place names via stops, ratings only from `list_rated_notes`, no unsupported facts, no exemption after a full answer); `needs_lookup` now also re-asks a no-tool exemption sentence once (replaces the F-1 rule "exemption is never re-asked") |
+| B&T fix (#47) | `search_notes` also returns notes of stops whose name contains a query word (3+ characters, case and accents ignored), after the text matches, capped at `limit` (finding 2) |
 
 ## Tests
 | Check | Result (main working tree, 2026-12-01) |

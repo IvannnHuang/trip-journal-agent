@@ -37,3 +37,31 @@ Date: 2026-12-01. Laptop: Windows 11, Python 3.13.14 (`.venv`), Ollama 0.40.19 w
 ## Overall
 - Build: success. Automated tests: pass, no warnings. Speed: P.3 pass, much faster than the NFR estimate.
 - Grounding by citation works (0 unsupported in 9 real answers), but answer quality is uneven: 2 under-answers and 1 invented rating in 9 real answers. Open items: the quality findings above (owner decides now or in U6), the reload limitation, the 503 timing.
+
+## Fix round (#46, 2026-12-01T19:48:31Z; owner chose findings 1 and 3)
+| Change | Detail |
+|---|---|
+| Prompt `chat.md` v3 | place names via stops when `search_notes` is empty; rating only from `list_rated_notes`; never state a fact the cited record does not say; no exemption sentence after a full answer |
+| `needs_lookup` | a no-tool answer that is exactly the exemption sentence is re-asked once; a second one is kept |
+
+| Check | Result |
+|---|---|
+| Automated | 495 passed, 4 deselected; ruff, format, mypy --strict clean |
+| `scripts.check_u5_model` | 6 / 6 done, 0 unsupported; day 92.9 s (`list_day_stops`); ratings correct, **no extra exemption** (finding 4 fixed here); missing and other-trip: tool first, then exemption |
+| Café search + follow-up | still "not in your records"; the follow-up now calls `search_notes` first (finding 3 fixed); the miss itself is finding 2 (U6) |
+| Browser museum follow-up | `get_stop_notes(3)` -> n4, n5; **no invented rating** (finding 1 rating part fixed); but the answer paraphrases n4 with added words ("informative and visually stunning"), cites n5, and still adds the exemption sentence. Grounding by id cannot catch this |
+
+Remaining: finding 1 is reduced, not gone (embellishment and a wrong citation on one of two notes); finding 2 and finding 5 stay for U6.
+
+## Fix round (#47, 2026-12-01T19:49:47Z; owner chose A+B+C, B added here)
+| Change | Detail |
+|---|---|
+| `search_notes` (finding 2) | text matches first, then notes of stops whose name contains any query word of 3+ characters (casefold, accents ignored), same trip only, capped at `limit` |
+
+| Check | Result |
+|---|---|
+| Automated | **496 passed**, 4 deselected; ruff, format, mypy --strict clean (new test `test_search_notes_matches_stop_names`) |
+| `scripts.check_u5_model` | **6 / 6 correct**, 0 unsupported: day 73.2 s; café search 65.0 s "pastel de nata and a bica ... [note:1] ... 2.80 EUR [note:2]"; follow-up 28.6 s "2.80 EUR [note:2]"; ratings 57.2 s, no extra exemption; missing 15.1 s and other-trip 15.8 s exemption after `search_notes`. Times were slowed by a parallel model run in another session |
+| Museum follow-up (API, 2 runs, 36 s / 48 s) | `get_stop_notes` each time; no invented rating; still embellishes ("fascinating, with an extensive collection", "fascinating history") and adds the exemption sentence. n5 is Portuguese (gift shop, two small tiles, 12 EUR) |
+
+Remaining: finding 2 fixed; finding 1 reduced to embellishment (prompt limit of the 8B model, grounding by id cannot catch it); finding 5 stays for U6.

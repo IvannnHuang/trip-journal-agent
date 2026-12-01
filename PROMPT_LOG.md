@@ -542,3 +542,27 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** none. CHANGED `.claude/launch.json` (added `trip-journal-u5-bt` on port 8793, because 8791 was held by another app process). Docs: ADDED `aidlc-docs/construction/build-and-test/u5-trip-qa/` (5 files); CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
 **Tests:** 493 passed, 4 deselected; real-model smoke check 6/6 done; browser A1, A2 pass, A3 known limitation, A4 quality fail.
+
+## 46. U5 Trip Q&A: Build and Test fix round (findings 1 and 3)
+
+**Date:** 2026-12-01
+
+**Prompt:**
+> 现在修 1 和 3 (fix Build and Test findings 1 and 3 now: invented rating, bundled with the prompt rules for place names, ratings and the extra exemption sentence; and re-ask once when a no-tool answer is exactly the exemption sentence).
+
+**Answer:** Prompt `chat.md` v3 adds three rules: place names live on stops, so fall back to `list_day_stops` / `get_stop_notes` when `search_notes` finds nothing; give a rating only when `list_rated_notes` returned it and never state a fact the cited record does not say; do not add the exemption sentence after a full answer. `needs_lookup` no longer exempts the bare exemption sentence, so a no-tool "That is not in your records." is re-asked once (a second one is kept). Real model qwen3:8b: no invented rating any more, ratings answer has no extra exemption, the café follow-up now calls a tool first. Still open: the café search still misses (needs finding 2, `search_notes` on stop names), and the museum follow-up paraphrases n4 with added words ("informative and visually stunning"), cites n5 and still adds the exemption sentence. Prompt rules alone do not fully stop an 8B model from embellishing.
+
+**Code:** CHANGED `trip_journal/agent/prompts/chat.md` (v3), `trip_journal/agent/chat.py` (`needs_lookup`). Tests: CHANGED `tests/unit/test_chat_agent.py` (exemption re-ask cases), `tests/unit/test_chat_prompt.py` (new rule asserts), `tests/api/test_chat_api.py` (script two replies). All tagged `[PROMPT #46]`.
+**Tests:** 495 passed, 4 deselected; ruff, format, mypy --strict clean; `scripts.check_u5_model` 6/6 done, 0 unsupported; browser day-1 + museum follow-up done, 0 unsupported.
+
+## 47. U5 Trip Q&A: search_notes also matches stop names (finding 2)
+
+**Date:** 2026-12-01
+
+**Prompt:**
+> 按推荐 A+B+C (A prompt rules, B `search_notes` also matches stop names, C re-ask a no-tool exemption; A and C were already done as #46, so this entry adds B).
+
+**Answer:** Place names are stored on stops, so "What did we have at the café?" found nothing in the note text. `search_notes` now returns the text matches first, then the notes of this trip's stops whose name contains any query word of 3+ characters, ignoring case and accents ("cafe" finds "Café A Brasileira"), still capped at `limit`. Real model qwen3:8b: all 6 smoke cases correct with 0 unsupported; the café question now answers pastel de nata and a bica, 2.80 EUR, and its follow-up answers 2.80 EUR. The museum follow-up no longer invents a rating, but still adds words the notes do not say and the exemption sentence (prompt limit of the 8B model).
+
+**Code:** CHANGED `trip_journal/agent/tools.py` (`fold`, `stop_name_hits`, `search_notes`, tool description); ADDED test `test_search_notes_matches_stop_names` in `tests/agent/test_tools.py`. Tagged `[PROMPT #47]`.
+**Tests:** 496 passed, 4 deselected; ruff, format, mypy --strict clean; `scripts.check_u5_model` 6/6 correct, 0 unsupported; museum follow-up 2 API runs, 0 unsupported, embellished.

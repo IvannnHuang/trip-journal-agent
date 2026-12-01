@@ -1814,3 +1814,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U5 Build and Test, fix round #45
 
 ---
+
+## U5 Build and Test - Fix Round (#46)
+**Timestamp**: 2026-12-01T19:48:31Z
+**User Input**: (none new; acting on "现在修 1 和 3")
+**AI Response**: "Applied PROMPT #46 (fix number #46, because #45 is the Build and Test entry): chat.md v3 (place names via stops, ratings only from list_rated_notes, no fact the cited record does not say, no exemption after a full answer) and needs_lookup re-asks a no-tool exemption once. 495 passed; ruff, format, mypy clean. Real model: check_u5_model 6/6 done, 0 unsupported; invented rating gone; ratings answer without extra exemption; café follow-up now uses a tool. Still open: café search miss (finding 2, U6), museum follow-up embellishes n4 ('informative and visually stunning'), cites n5 and adds the exemption sentence. Asked owner whether to accept as a known limit or try one more prompt round."
+**Context**: U5 Build and Test, fix round; awaiting owner decision and Build and Test approval
+
+---
+
+## U5 Build and Test - Fix Round (#47, finding 2)
+**Timestamp**: 2026-12-01T19:49:47Z
+**User Input**: "按推荐 A+B+C"
+**AI Response**: "Owner chose A (prompt rules), B (search_notes also matches stop names) and C (re-ask a no-tool exemption). A and C were already applied as #46 in the main session; this side session added B as #47: search_notes returns text matches first, then notes of stops whose name contains a query word of 3+ characters (casefolded, accents ignored), capped at the limit. 496 passed; ruff, format, mypy clean. Real model: check_u5_model 6/6 correct, 0 unsupported (cafe search now answers pastel de nata and bica, 2.80 EUR; follow-up 2.80 EUR). Museum follow-up (2 runs): no invented rating, but still embellishes (e.g. 'fascinating history') and adds the exemption sentence."
+**Context**: U5 Build and Test, fix round #47; awaiting owner decision on the museum embellishment and Build and Test approval
+
+---
