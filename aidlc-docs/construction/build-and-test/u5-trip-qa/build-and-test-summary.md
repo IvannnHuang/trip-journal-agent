@@ -65,3 +65,5 @@ Remaining: finding 1 is reduced, not gone (embellishment and a wrong citation on
 | Museum follow-up (API, 2 runs, 36 s / 48 s) | `get_stop_notes` each time; no invented rating; still embellishes ("fascinating, with an extensive collection", "fascinating history") and adds the exemption sentence. n5 is Portuguese (gift shop, two small tiles, 12 EUR) |
 
 Remaining: finding 2 fixed; finding 1 reduced to embellishment (prompt limit of the 8B model, grounding by id cannot catch it); finding 5 stays for U6.
+
+**Approval (2026-12-01T19:53:46Z)**: owner "接受，批准". Museum follow-up embellishment accepted as a known limit; finding 5 (reload resume) carried to U6. U5 Build and Test complete.

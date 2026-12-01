@@ -1830,3 +1830,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U5 Build and Test, fix round #47; awaiting owner decision on the museum embellishment and Build and Test approval
 
 ---
+
+## U5 Build and Test - Finding 2 Decision
+**Timestamp**: 2026-12-01T19:52:35Z
+**User Input**: "保留 B"
+**AI Response**: "Owner keeps fix #47 (search_notes also matches stop names) now instead of deferring finding 2 to U6. Main session informed."
+**Context**: U5 Build and Test, fix round #47 kept; awaiting decision on the museum embellishment and Build and Test approval
+
+---
+
+## U5 Build and Test - Approval
+**Timestamp**: 2026-12-01T19:53:46Z
+**User Input**: "接受，批准"
+**AI Response**: "Owner accepts the museum follow-up embellishment as a known limit (8B model; grounding checks cited ids, not sentence content) and approves U5 Build and Test. aidlc-state updated: U5 Build and Test COMPLETED, next step U6. Reload during a job (finding 5) carried to U6."
+**Context**: U5 Build and Test approved; U5 complete
+
+---

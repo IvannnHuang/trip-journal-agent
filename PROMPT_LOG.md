@@ -566,3 +566,4 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** CHANGED `trip_journal/agent/tools.py` (`fold`, `stop_name_hits`, `search_notes`, tool description); ADDED test `test_search_notes_matches_stop_names` in `tests/agent/test_tools.py`. Tagged `[PROMPT #47]`.
 **Tests:** 496 passed, 4 deselected; ruff, format, mypy --strict clean; `scripts.check_u5_model` 6/6 correct, 0 unsupported; museum follow-up 2 API runs, 0 unsupported, embellished.
+**Update (approval, 2026-12-01T19:53:46Z):** Owner kept B ("保留 B") and approved U5 Build and Test ("接受，批准"); the museum embellishment is a known limit. U5 complete.
