@@ -11,6 +11,7 @@ from trip_journal.agent.llm import LLMClient, ToolCall
 from trip_journal.agent.loop import AgentLoop, ToolCallRecord, trace_arguments
 from trip_journal.agent.prompts import PromptLibrary
 from trip_journal.agent.tools import ToolContext
+from trip_journal.config import NOT_IN_RECORDS
 from trip_journal.domain.grounding import Citation, extract_citations
 from trip_journal.domain.views import DaySummary
 from trip_journal.services.errors import AgentOutputCutError, ChatIncompleteError, ModelCallError
@@ -106,6 +107,26 @@ def history_citations(history: Sequence[ChatTurn]) -> set[Citation]:
     return {cid for t in history if t.role == "assistant" for cid in extract_citations(t.content)}
 
 
+# ADDED [PROMPT #44]: F-1, re-ask once when the model answers a new question without a lookup.
+RETRY_NOTE = (
+    "You answered without calling a tool, so the answer cannot be checked. "
+    "Call the right tool for this question now, then answer again with citations "
+    f"from its results, or reply exactly: {NOT_IN_RECORDS}"
+)
+
+
+def needs_lookup(text: str, trace: Sequence[ToolCallRecord], history_ids: set[Citation]) -> bool:
+    """True when no tool ran and the answer is not fully backed by earlier answers.
+
+    CHANGED [PROMPT #46]: the exemption sentence alone is re-asked too when no tool ran,
+    so the model has to look before it says a fact is not in the records.
+    """
+    if any(row.group != "prefetch" for row in trace):
+        return False
+    cited = set(extract_citations(text))
+    return not cited or not cited <= history_ids
+
+
 class ChatAnswer(BaseModel):
     text: str
     trace: list[ToolCallRecord]
@@ -170,20 +191,36 @@ class ChatAgent:
             request_timeout_s=config.CHAT_CALL_TIMEOUT_S,
             max_tokens=config.CHAT_MAX_TOKENS,
         )
+        history_ids = history_citations(turns) & context.repos.trips.known_citation_ids(
+            context.trip_id
+        )
         try:
             result = await loop.run(
                 prompt, messages, context, on_tool_call=record, before_call=before_call
             )
+            # CHANGED [PROMPT #44]: F-1, one re-ask with the remaining steps.
+            remaining = config.CHAT_MAX_STEPS - self.steps
+            if (
+                result.final_text
+                and remaining > 0
+                and needs_lookup(result.final_text, trace, history_ids)
+            ):
+                log.info("chat.retry reason=no_tool")
+                messages += [
+                    {"role": "assistant", "content": result.final_text},
+                    {"role": "user", "content": RETRY_NOTE},
+                ]
+                loop.max_steps = remaining
+                result = await loop.run(
+                    prompt, messages, context, on_tool_call=record, before_call=before_call
+                )
         except (ModelCallError, AgentOutputCutError) as exc:
             exc.trace = list(trace)
             raise
         # AgentLoop already applies strip_think to the final reply.
         if result.stopped_reason == "step_limit" or not result.final_text:
             raise ChatIncompleteError(list(trace))
-        known = {cid for row in trace for cid in row.returned_ids}
-        known.update(
-            history_citations(turns) & context.repos.trips.known_citation_ids(context.trip_id)
-        )
+        known = {cid for row in trace for cid in row.returned_ids} | history_ids
         return ChatAnswer(
             text=result.final_text,
             trace=trace,

@@ -100,7 +100,8 @@ async def test_job_budget_and_private_log(
 
 async def test_precheck_order(http: httpx.AsyncClient) -> None:
     # Observe the public codes while a different job kind holds the shared slot.
-    good = FakeLLMClient([LLMReply(content="done")])
+    # CHANGED [PROMPT #44]: second reply for the F-1 re-ask.
+    good = FakeLLMClient([LLMReply(content="done"), LLMReply(content="done")])
     down = FakeLLMClient(
         [],
         status_value=ModelStatus(

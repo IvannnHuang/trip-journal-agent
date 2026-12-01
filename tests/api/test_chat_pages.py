@@ -73,7 +73,7 @@ def test_answer_progress_followup_and_escaping(organizer_client: TestClient) -> 
     assert fake.calls[-1][-3:-1] == history
     html = client.get(job[1]).text
     assert 'data-testid="answer-unsupported"' in html and "(unsupported)" in html
-    assert "1 unsupported sentences" in html
+    assert "1 unsupported sentence<" in html
     reload = client.get(url).text
     assert 'name="history" value="[]"' in reload and raw not in reload and answer not in reload
 
@@ -100,7 +100,10 @@ def test_immediate_answer_keeps_full_text(
     trip = import_sample_trip(client)
     state: AppState = client.app.state.trip  # type: ignore[attr-defined]
     answer = "Some text " + "\U0001f30d" * CHAT_MAX_MESSAGE_CHARS + "."
-    state.chat.llm_factory = lambda _: FakeLLMClient([LLMReply(content=answer)])
+    # CHANGED [PROMPT #44]: second reply for the F-1 re-ask.
+    state.chat.llm_factory = lambda _: FakeLLMClient(
+        [LLMReply(content=answer), LLMReply(content=answer)]
+    )
     start_question = state.chat.start_question
 
     async def start_and_finish(trip_id: int, request: ChatRequest) -> JobRef:

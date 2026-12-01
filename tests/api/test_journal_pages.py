@@ -82,7 +82,7 @@ def test_written_removed_trace_and_escaping(organizer_client: TestClient) -> Non
         and '<mark class="unsupported" id="first-unsupported">' in html
     )
     assert (
-        'class="visually-hidden">unsupported</span>' in html and "1 unsupported sentences" in html
+        'class="visually-hidden">unsupported</span>' in html and "1 unsupported sentence<" in html
     )
     assert "edited by you" in html and "Not written yet" in html
     assert 'aria-controls="cite-panel-summary"' in html and 'aria-expanded="false"' in html

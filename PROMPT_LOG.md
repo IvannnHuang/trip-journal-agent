@@ -505,3 +505,40 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** ADDED `trip_journal/agent/prompts/chat.md` (`ADDED [PROMPT #42]`). Docs: CHANGED plan (step 5 ticked), `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
 **Tests:** pending C1.
+
+## 43. U5 Trip Q&A: Codex C2 Ask page and review fixes
+
+**Date:** 2026-11-30
+
+**Prompt:**
+> Implement C2 (Ask page) from the approved plan, then fix the review findings on C1 and C2 before they are applied to main.
+
+**Answer:** Codex built the Ask page (route, answer / failed fragments, `chat.js` with citation buttons and a collapsed trace) and fixed the review findings: browser history limits derived from the request contract, polling that keeps going through short failures without sending the question again, a terminal error that keeps the draft, an answer view even when the job finishes before the first poll, chat `lookup_place` limited to stops in this trip and never going online, and tool log lines that only name registered tools. Added `scripts/check_u5_model.py`, a repeatable real-model check on throwaway sample data.
+
+**Code:** ADDED `scripts/check_u5_model.py`; CHANGED `trip_journal/pages/chat.py`, `trip_journal/pages/static/chat.js`, `trip_journal/pages/templates/chat/page.html`, `trip_journal/agent/chat_tools.py`, `trip_journal/agent/loop.py`, `trip_journal/places/lookup.py`, tests (all tagged `[PROMPT #43]`).
+**Tests:** 483 passed, 4 deselected, coverage 98%; ruff, format and mypy --strict clean.
+
+## 44. U5 Trip Q&A: tool-first fix (F-1), singular count text, form spacing
+
+**Date:** 2026-12-01
+
+**Prompt:**
+> Browser check found the real model answering "Where did we go on day 1?" without a tool and inventing places. Owner chose option B: "B 代码兜底 (Recommended)", then "应用，journal 页也一起改".
+
+**Answer:** Two-part fix. The prompt now says to call a tool before answering any new question, because the day list only maps day numbers to dates. In code, `needs_lookup` checks a reply that used no tool. If the reply's citations are empty or not all from earlier answers, and it is not the exact "not in your records" sentence, the agent asks once more with `RETRY_NOTE`, using only the steps left. Count text now says "1 unsupported sentence" on both the Ask page and the journal page. Added space above the Ask form.
+
+**Code:** CHANGED `trip_journal/agent/chat.py` (`RETRY_NOTE`, `needs_lookup`, re-ask), `trip_journal/agent/prompts/chat.md` (chat v2), `trip_journal/pages/templates/chat/answer.html`, `trip_journal/pages/templates/_partials/journal_count.html`, `trip_journal/pages/static/app.css`; tests in `tests/unit/test_chat_agent.py`, `test_chat_service.py`, `tests/api/test_chat_pages.py`, `test_journal_pages.py` (tagged `[PROMPT #44]`).
+**Tests:** targeted chat tests passed. In the browser with the real model, the same question now calls `list_day_stops` first, cites the 4 real stops, and has 0 unsupported sentences (84 s).
+**Update (approval, 2026-12-01T19:18:23Z):** Owner: "批准，继续". U5 Code Generation complete; Build and Test goes to a fresh session.
+
+## 45. U5 Trip Q&A: Build and Test
+
+**Date:** 2026-12-01
+
+**Prompt:**
+> Run AI-DLC Build and Test for unit U5 Trip Q&A only: full suite and lint in the background, real-model smoke check `scripts.check_u5_model`, browser checks (reload while a chat job runs; was the museum note text really empty or did the model under-answer?), then the 5 Build and Test files. Fix nothing without the owner's OK.
+
+**Answer:** Build and tests are clean: 493 passed, no warnings, coverage 98%; ruff, format and mypy --strict pass. With the real model, all 9 answers finished with 0 unsupported sentences and well within the time target (3-78 s against 180 s). Quality is uneven. "What did we have at the café?" got "not in your records", because `search_notes` only searches note text and "café" is only in the stop name; its follow-up repeated the miss without a tool. The museum follow-up was **not** an empty-note case: `get_stop_notes` returned two notes, but the model invented "You rated ... 5" (there are no ratings in that database), and grounding accepted it because the cited note id is real. Reloading during a job loses the conversation and progress (same as U4's accepted limit). Findings and possible fixes are listed for the owner; nothing was fixed.
+
+**Code:** none. CHANGED `.claude/launch.json` (added `trip-journal-u5-bt` on port 8793, because 8791 was held by another app process). Docs: ADDED `aidlc-docs/construction/build-and-test/u5-trip-qa/` (5 files); CHANGED `aidlc-docs/aidlc-state.md`, `aidlc-docs/audit.md`, `PROMPT_LOG.md`.
+**Tests:** 493 passed, 4 deselected; real-model smoke check 6/6 done; browser A1, A2 pass, A3 known limitation, A4 quality fail.

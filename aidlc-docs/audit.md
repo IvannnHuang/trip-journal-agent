@@ -1719,3 +1719,98 @@ First step: check usage, then write chat.md (step 5)." / follow-up after usage w
 **Context**: CONSTRUCTION - U5 Code Generation Part 2; checkpoint before steps 16-17
 
 ---
+
+## U5 Code Generation - Step 16 Browser Check (first real-model question)
+**Timestamp**: 2026-12-01T18:48:48Z
+**User Input**: "(none; continuing the owner's earlier request to continue U5)"
+**AI Response**: "Started the app on 8791 (temp DB, sample trip, qwen3:8b, thinking off). Ask link, empty page, progress fragment with step text and elapsed seconds, disabled Ask while running, answer rendering, citation buttons, unsupported wrapper with visible '(unsupported)' text, unsupported note and collapsed trace all render. Finding F-1: for 'Where did we go on day 1?' the model called no tool (trace has only the step-0 trip_days row), invented two stops (Castelo de São Jorge, Miradouro de São Pedro; real stops are Café A Brasileira, Museu Nacional do Azulejo, Bairro Alto dinner) and cited stop:1 / stop:2 / note:1; grounding flagged the sentence unsupported (no known ids), so CR-10 worked but US-14 S1 fails on the real model. 68 s. Nits: '1 unsupported sentences' plural; no gap between trace and the Question label. Fix options presented to the owner; waiting for a decision."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2, step 16; owner decision pending on F-1
+
+---
+
+## U5 Code Generation - Language Rule
+**Timestamp**: 2026-12-01T18:52:49Z
+**User Input**: "please apply ai home rule in this chat, use chinese and ask me again"
+**AI Response**: "Switched chat to Chinese per the ai-home language rule; re-asked the F-1 fix decision (A prompt only / B code check, recommended / C tool_choice required / D known limit)."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2, step 16; owner decision pending on F-1
+
+---
+
+## U5 Code Generation - F-1 Decision
+**Timestamp**: 2026-12-01T18:54:04Z
+**User Input**: "B 代码兜底 (Recommended)"
+**AI Response**: "Owner chose option B for F-1 (chat.md hard rule + one re-ask in ChatAgent when step 1 answers with no tool call and is not the exemption sentence). Per the coursework rule, the code is explained and shown first; files are edited only after the owner says apply."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2, step 16; F-1 design chosen
+
+---
+
+## U5 Code Generation - F-1 Apply
+**Timestamp**: 2026-12-01T18:54:53Z
+**User Input**: "应用，journal 页也一起改"
+**AI Response**: "Applying F-1 option B (needs_lookup + one re-ask in ChatAgent, chat.md Plan rule), singular '1 unsupported sentence' on the Ask answer and the journal count, and a gap above the Ask form; then tests, lint, browser recheck."
+**Context**: CONSTRUCTION - U5 Code Generation Part 2, step 16; F-1 fix approved
+
+---
+
+## U5 Code Generation - Step 16 Recheck and Step 17 Completion
+**Timestamp**: 2026-12-01T19:02:47Z
+**User Input**: "(no new input; continues '应用，journal 页也一起改')"
+**AI Response**: "Full checks after #44: 493 passed, 4 deselected, cov 98%; ruff (1 import-order fix in tests/unit/test_chat_agent.py), format, mypy --strict clean. Real-model browser recheck on 8791: 'Where did we go on day 1?' called list_day_stops, cited 4 real stops, 0 unsupported (84 s); follow-up 'What did I think of the museum?' re-asked once (chat.retry reason=no_tool) then get_stop_notes, 0 unsupported (36 s); Clear empties the conversation. Plan steps 9-11, 14, 16, 17 ticked with deviations (Cancel deferred, singular count text, F-1 re-ask). PROMPT_LOG #43 and #44 added. Code summary written: aidlc-docs/construction/u5-trip-qa/code/code-summary.md. aidlc-state.md updated. Presenting the 2-option Code Generation completion message."
+**Context**: U5 Code Generation Part 2 complete, awaiting approval
+
+---
+
+## U5 Code Generation - Approval
+**Timestamp**: 2026-12-01T19:18:23Z
+**User Input**: "批准，继续"
+**AI Response**: "U5 Code Generation approved. State updated; Build and Test handed to a fresh session (this session was already compacted once, owner hand-off rule)."
+**Context**: U5 Code Generation complete; next U5 Build and Test
+
+---
+
+## U5 Build and Test - Start
+**Timestamp**: 2026-12-01T19:18:58Z
+**User Input**: "Background (from the session that started this one):
+Trip Journal Agent is a course project (INFO5940): FastAPI + htmx + Jinja, local Ollama qwen3:8b with thinking off, run under the AI-DLC workflow. U5 Trip Q&A is an Ask page where the agent answers questions about one trip using tools and [stop:N] / [note:N] citations; sentences without support are marked unsupported, and the exact sentence "That is not in your records." is exempt. Last session's fix F-1 (#44) makes the model call a tool before answering a new question: a prompt rule plus one code re-ask (`needs_lookup`, `RETRY_NOTE` in `trip_journal/agent/chat.py`). Current results: 493 passed, coverage 98%. The real-model browser recheck passed: day-1 answer 84 s with 0 unsupported; follow-up 36 s after one re-ask. The owner deferred the Cancel button. Codex is not needed. The owner runs commits themself.
+
+Task:
+Model: Opus, effort medium. Run AI-DLC **Build and Test** for unit U5 Trip Q&A only, in `D:\documents\web\classes\INFO5940\trip-journal-agent`. Code Generation is approved (2026-12-01T19:18:23Z); do not re-ask it.
+
+Read first: `aidlc-docs/aidlc-state.md`, `aidlc-docs/construction/u5-trip-qa/code/code-summary.md` (section "Carried to Build and Test"), `aidlc-docs/construction/u5-trip-qa/nfr-requirements/nfr-requirements.md`, the rule file `construction/build-and-test.md`. Mirror the U4 layout: `aidlc-docs/construction/build-and-test/u4-daily-journal/` (5 files).
+
+Steps:
+1. Build check plus the full suite, run in the background: pytest --cov, ruff, format, mypy --strict. The ci property run passed today (47 passed), so do not repeat it.
+2. Real-model smoke check: `.venv\Scripts\python.exe -m scripts.check_u5_model`, in the background because it is slow on CPU. Record grounding (unsupported counts, invented details) and speed P.1 / P.2 against ≤ 180 s for one tool and ≤ 300 s for any question.
+3. Browser checks on `TRIP_JOURNAL_PORT=8791` (`.claude/launch.json` config `trip-journal-u5`):
+   - reload while a chat job is running;
+   - the museum follow-up: was the note text really empty, or did the model under-answer?
+4. Write the 5 files in `aidlc-docs/construction/build-and-test/u5-trip-qa/`, update `aidlc-state.md`, and append to `audit.md` (append only, `date -u` timestamps, full raw input). Add a PROMPT_LOG entry #45.
+
+Constraints:
+- Fix nothing without the owner's OK; list findings.
+- Leave `scripts/model_spike.py` and `spike_results*` untouched.
+- No commit or push.
+- Chat in Chinese; aidlc docs in English.
+- End with the standard Build and Test approval question, plus a PowerShell 5.1 commit block (no Co-Authored-By line).
+
+Shared notes folder for this group of sessions (outside the repo; read siblings' notes there, leave hand-over notes or large findings there instead of pasting them into messages): C:\Users\qijin\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_70b30b9a-2af0-4f2f-b830-50f918be97c5"
+**AI Response**: "Started U5 Build and Test in a fresh session (task from the main chat)."
+**Context**: CONSTRUCTION - U5 Build and Test start
+
+---
+
+## U5 Build and Test - Completion
+**Timestamp**: 2026-12-01T19:29:18Z
+**User Input**: "(no new input; continues the task above)"
+**AI Response**: "Build OK: ruff, format (133 files), mypy --strict (125 files) clean; 493 passed, 4 deselected, 0 warnings, cov 98%. Real-model smoke check: 6/6 done, 0 unsupported, 0 invented, 2 under-answers (cafe search: search_notes covers note text only; its follow-up). P.3 pass (3.4-78.2 s). Browser on port 8793 (8791 held by PID 27952 from this project, left untouched; launch.json entry trip-journal-u5-bt added): reload during a job loses conversation and progress (as U4 J10), 429 message clear; museum follow-up: get_stop_notes returned 2 non-empty notes, model invented 'rated 5' (no ratings in DB) and added the exemption sentence, grounding marked it supported (id-based). P.7 page 77-84 ms warm (469 ms first), 422 3-4 ms, 429 38-41 ms warm (294 ms first); 503 not measured. Nothing fixed. 5 files in aidlc-docs/construction/build-and-test/u5-trip-qa/. Asking the Build and Test approval question."
+**Context**: CONSTRUCTION - U5 Build and Test complete, awaiting approval
+
+---
+
+## U5 Build and Test - Quality Fix Decision
+**Timestamp**: 2026-12-01T19:32:59Z
+**User Input**: "现在修 1 和 3"
+**AI Response**: "Owner chose to fix Build and Test findings 1 (invented rating; bundled with the prompt rules: place names fall back to stops, ratings only from list_rated_notes, no exemption sentence after a full answer) and 3 (re-ask also when a no-tool answer is the exemption sentence) now, before approving Build and Test. Findings 2 (search_notes on stop names) and 5 (reload resume) stay for U6."
+**Context**: U5 Build and Test, fix round #45
+
+---

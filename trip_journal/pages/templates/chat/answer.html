@@ -8,7 +8,8 @@
       {{ sentence.text_html | safe }}
       {% if not sentence.supported %} (unsupported)</mark>{% endif %}
     {% endfor %}</p>
-    {% if answer.unsupported_count %}<p>{{ answer.unsupported_count }} unsupported sentences</p>{% endif %}
+    {# CHANGED [PROMPT #44]: singular for one sentence. #}
+    {% if answer.unsupported_count %}<p>{{ answer.unsupported_count }} unsupported sentence{{ 's' if answer.unsupported_count != 1 }}</p>{% endif %}
     {% with chat_trace=true, calls=answer.trace %}{% include "_partials/journal_trace.html" %}{% endwith %}
   </div>
 </article>

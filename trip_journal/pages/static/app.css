@@ -92,4 +92,6 @@ button.cite { padding: .1em .4em; color: #174e69; background: #edf5f8; border: 1
 /* ADDED [PROMPT #42]: conversation turns and their visible grounding marks. */
 #conversation { overflow-wrap: anywhere; }
 .chat-question { font-weight: 600; white-space: pre-wrap; margin-block: 1.5rem .25rem; }
+/* ADDED [PROMPT #44]: gap between the conversation and the Ask form. */
+#ask-form { margin-top: 1.5rem; }
 #conversation mark.unsupported { padding-inline: .15em; }
