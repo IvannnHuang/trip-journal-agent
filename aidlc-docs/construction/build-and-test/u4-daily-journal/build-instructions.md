@@ -1,6 +1,6 @@
 # Build Instructions (U4 Daily Journal)
 
-**Stage**: Build and Test, unit U4. Measured 2026-11-28 on the team's Windows laptop (Python 3.13.14 in `.venv`, Ollama 0.40.18, auto-upgraded to 0.40.19 during the run, `qwen3:8b`). The U1-U3 build files in `../` still apply; this file lists only what U4 changes.
+**Stage**: Build and Test, unit U4. Measured 2026-11-28 on the team's Windows laptop (Python 3.13.14 in `.venv`, Ollama 0.40.18, auto-upgraded to 0.40.19 during the run, `qwen3:8b`). The U1-U3 build files (`../u1-foundation/` and the unit folders in `../`) still apply; this file lists only what U4 changes.
 
 ## What changed since U3
 - **No new dependency.** `uv sync --frozen` unchanged.

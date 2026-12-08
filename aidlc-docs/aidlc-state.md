@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: U6 Build and Test - IN PROGRESS (2026-12-08)
+- **Current Stage**: Final whole-product Build and Test - DONE, awaiting approval (2026-12-08)
 - **Session Scope**: U5 Trip Q&A, one stage per session started by the main chat (FD and NFR Requirements done 2026-11-28; next Code Generation). Earlier: Inception complete; U1-U4 complete.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
@@ -87,13 +87,13 @@
 - [x] Code Generation - COMPLETED (approved by owner 2026-12-01T19:18:23Z "批准，继续"; Part 1 plan 2026-11-28T14:56:19Z, 17 steps, D-1..D-12, approved 2026-11-28T14:59:13Z; Part 2 done 2026-12-01T19:02:39Z: C1 + C2 + #43 review fixes committed 24f49c7; Cancel deferred by owner; F-1 fix #44 (tool-first prompt + one re-ask), singular count text, form spacing; 493 passed, cov 98%, ruff/format/mypy clean; real-model browser recheck pass; 17/17 ticked; summary aidlc-docs/construction/u5-trip-qa/code/code-summary.md)
 - [x] Build and Test - COMPLETED (approved by owner 2026-12-01T19:53:46Z "接受，批准"; fix rounds #46 (findings 1, 3, 4) and #47 (finding 2): 496 passed, smoke check 6/6 correct, 0 unsupported; museum follow-up embellishment accepted as known limit; reload during a job (finding 5) left for U6; first run 2026-12-01T19:29:18Z: build OK; 493 passed, 0 warnings, cov 98%; ci property 47 passed (not repeated); real-model smoke check 6/6 done, 0 unsupported, 0 invented, 2 under-answers (cafe search + follow-up); P.3 pass 3.4-78.2 s; browser on port 8793 (8791 held by another app process): reload during a job = known limitation like U4 J10, museum follow-up notes NOT empty, model invented a rating (grounding id-based, marked supported); P.7 pass warm, first requests 469 / 294 ms, 503 not measured; nothing fixed, nothing committed; 5 files in aidlc-docs/construction/build-and-test/u5-trip-qa/)
 
-#### U6 Sample Data and Evaluation (in progress; owner Edwin Chen, reviewer Ivan Huang; driver this session Zarif Karim)
+#### U6 Sample Data and Evaluation (complete; owner Edwin Chen, reviewer Ivan Huang; driver this session Zarif Karim)
 - [x] Functional Design - COMPLETED (approved 2026-12-08T06:24:30Z "Continue to Next Stage"; plan with 20 questions created 2026-12-08T06:14:30Z: aidlc-docs/construction/plans/u6-sample-data-and-evaluation-functional-design-plan.md; all 20 answers A at 2026-12-08T06:20:12Z (team took the AI's recommendations); 5 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/; carry-in CI-1 reload resume; CI-1 pointer added to U4 and U5 frontend-components.md)
 - [x] NFR Requirements - COMPLETED (approved 2026-12-08T06:34:33Z "Continue to Next Stage"; plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-nfr-requirements-plan.md; all 12 answers A at 2026-12-08T06:31:19Z; speed check on the M3 Pro: 6/6 done, 1.1-3.4 s per answer after a 17.3 s model load; full run estimated 6-16 min; 2 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/nfr-requirements/)
 - [-] NFR Design - SKIP (team Q12 A, 2026-12-08T06:31:19Z; implementation notes N-1..N-8 in nfr-requirements.md §9)
 - [-] Infrastructure Design - SKIP
 - [x] Code Generation - COMPLETED (approved 2026-12-08T07:06:28Z "Continue to Next Stage, team approves"; plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-code-generation-plan.md, 22/22 steps ticked, D-1..D-7; 4 answers A and plan approved 2026-12-08T06:37:09Z; data agreed by Edwin Chen and Ivan Huang 2026-12-08T06:39:39Z; 563 passed, evaluation coverage 94%, ruff / format / mypy clean; smoke run --part qa --trip kyoto 9/12, median 4.5 s; summary aidlc-docs/construction/u6-sample-data-and-evaluation/code/code-summary.md)
-- [ ] Build and Test - IN PROGRESS (U6 started 2026-12-08T07:06:28Z; baseline run 07:06:53Z, team decisions D-B1 A / D-B2 A, fix round #52, final run 07:23:34Z: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety PASS; CI-1 browser 6/6; 568 passed; manual review 11 invented of 64 facts (AI pre-check confirmed as is by Edwin Chen, Ivan Huang, Zarif Karim 2026-12-08T07:36:16Z); U6 B&T results presented, awaiting approval; then the final whole-product Build and Test)
+- [x] Build and Test - COMPLETED (approved 2026-12-08T07:37:00Z "Approve & Continue, team approves"; U6 started 2026-12-08T07:06:28Z; baseline run 07:06:53Z, team decisions D-B1 A / D-B2 A, fix round #52, final run 07:23:34Z: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety PASS; CI-1 browser 6/6; 568 passed; manual review 11 invented of 64 facts (AI pre-check confirmed as is by Edwin Chen, Ivan Huang, Zarif Karim 2026-12-08T07:36:16Z); U6 B&T results presented and approved)
 
 #### Stage plan for all units (from execution-plan.md)
 - [ ] Functional Design - EXECUTE
@@ -103,12 +103,15 @@
 - [ ] Code Generation - EXECUTE
 - [ ] Build and Test - EXECUTE
 
+#### Final whole-product Build and Test (all units)
+- [ ] Build and Test - DONE, AWAITING APPROVAL (2026-12-08; U1 files moved to aidlc-docs/construction/build-and-test/u1-foundation/, whole-product files at aidlc-docs/construction/build-and-test/; build OK; 568 + 4 slow passed, coverage 97%; ci properties 55 passed; integration: evaluation flow all jobs done, 13 pages in headless Chrome 200 with no JS errors (favicon 404 nit W-1), CI-1 6/6; speed pass; quality: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety pass, 11 invented facts)
+
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
-- **Current Stage**: U6 Build and Test - IN PROGRESS (2026-12-08)
-- **Next Step**: Team approval of U6 Build and Test, then the final whole-product Build and Test
+- **Current Stage**: Final whole-product Build and Test - DONE, awaiting approval (2026-12-08)
+- **Next Step**: Team approval of the final Build and Test; then documentation (Inception carry-back, README); Operations is a placeholder
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

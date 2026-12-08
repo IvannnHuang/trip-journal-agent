@@ -2078,3 +2078,27 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Build and Test complete; awaiting approval
 
 ---
+
+## U6 Build and Test - Approval
+**Timestamp**: 2026-12-08T07:37:00Z
+**User Input**: "Approve & Continue, team approves"
+**AI Response**: "Recorded the team's approval of U6 Build and Test. U6 Sample Data and Evaluation complete. Starting the final whole-product Build and Test (all units U1-U6): clean build check, full test suite with coverage, slow tests, ci-profile property suite, lint and types, and the top-level build-and-test files."
+**Context**: U6 complete; final whole-product Build and Test started
+
+---
+
+## Final Build and Test (Whole Product) - Results
+**Timestamp**: 2026-12-08T07:42:45Z
+**User Input**: (none new; continuing "Approve & Continue, team approves")
+**Build Status**: Success (uv sync --frozen, uv lock --check; ruff, ruff format 194 files, mypy --strict 139 files clean)
+**Test Status**: Pass (568 passed + 4 slow passed, 0 warnings with ResourceWarning as error, coverage 97%; ci-profile properties 55 passed in 171.4 s; integration: U6 evaluation flow every job done, 13 pages in headless Chrome 200 with no JS exception (one /favicon.ico 404 console error, W-1 cosmetic), suggestion accept via page route 200, CI-1 6/6; journal and answer time pass)
+**Files Generated**:
+- aidlc-docs/construction/build-and-test/build-instructions.md
+- aidlc-docs/construction/build-and-test/unit-test-instructions.md
+- aidlc-docs/construction/build-and-test/integration-test-instructions.md
+- aidlc-docs/construction/build-and-test/performance-test-instructions.md
+- aidlc-docs/construction/build-and-test/build-and-test-summary.md
+**AI Response**: "Moved the U1 Build and Test files to aidlc-docs/construction/build-and-test/u1-foundation/ (git mv) so the top-level files describe the whole product; updated the U4-U6 build files that pointed at ../. Presented the Build and Test completion message: Request Changes / Approve & Continue."
+**Context**: Final whole-product Build and Test complete; awaiting approval
+
+---

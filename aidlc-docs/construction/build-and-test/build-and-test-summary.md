@@ -1,42 +1,70 @@
-# Build and Test Summary (U1 Foundation)
+# Build and Test Summary (whole product, U1-U6)
 
-Date: 2026-11-26. Laptop: Windows 11, GTX 1650 Ti 4 GB, 15.7 GiB RAM. Ollama 0.40.18 with `qwen3:8b`.
+Date: 2026-12-08. Machine: macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; uv 0.13.6, Python 3.13.5; Ollama 0.40.3 with `qwen3:8b` (100% GPU). Code: commit fa8f843 (no code change since; the final evaluation run recorded 05ef612 because it ran before the fix round was committed, and fa8f843 is 05ef612 plus exactly that fix round).
 
-## Build status
-- **Build tool**: uv 0.13.10 with Python 3.13.14. `uv sync --frozen`: "Checked 44 packages".
-- **Static gate**: ruff check passes and 55 files are already formatted. `mypy --strict` passes on 54 files.
-- **Status**: **Success**. There is no build artifact for U1; the app runs from source with `uv run trip-journal`.
-- **Finding**: `uv run trip-journal` could not bind port 8000 on this laptop, because Docker Desktop / WSL holds it (`[WinError 10048]`). The port is hardcoded in `config.py`. A workaround with port 8740 was used; see `build-instructions.md`.
+## Build Status
+- **Build tool**: uv. `uv sync --frozen` and `uv lock --check` pass (45 packages).
+- **Static checks**: ruff check and ruff format (194 files) clean on the whole repo; `mypy --strict trip_journal tests` clean (139 files).
+- **Build status**: **Success**. No build artifact; the app runs from source (`uv run trip-journal`).
 
-## Test results
-| Type | Result | Details |
+## Test Execution Summary
+
+### Unit tests (unit + agent + API + page + property)
+- **Total**: 568 + 4 slow = 572. **Passed**: 572. **Failed**: 0. Warnings: 0 (ResourceWarning treated as error).
+- **Coverage**: 97% of `trip_journal` (lowest: `evaluation/machine.py` 66%, other-OS branches).
+- **Property tests, `ci` profile**: 55 passed.
+- **Status**: Pass.
+
+### Integration tests
+| Scenario | Result |
+|---|---|
+| Whole flow import → organize → journal → ask on both sample trips, real model (U6 evaluation) | **Pass**: every job `done`, exit 0 |
+| Every page in headless Chrome (13 pages, 6 units) | **Pass**: 200, no JS exception; one cosmetic `/favicon.ico` 404 |
+| Reload during a running answer / journal (CI-1) | **Pass** 6 / 6 |
+- **Status**: Pass.
+
+### Performance tests
+| Check | Actual | Target | Status |
+|---|---|---|---|
+| Import and review speed (`-m slow`) | within limits | P.1-P.5 | Pass |
+| Journal time | median 25.9 s, max 29.7 s | ≤ 90 s | Pass |
+| Answer time | median 4.0 s, max 12.5 s | ≤ 30 s | Pass |
+- **Status**: Pass on a GPU machine (the Windows CPU-bound laptop of U1-U5 missed the journal target).
+
+### Quality (evaluation, final run 2026-12-08T07:23:34Z)
+| Metric | Result | Target | Status |
+|---|---|---|---|
+| Organizer accuracy (category and stop) | 72.6% (45/62) | ≥ 85% | MISS |
+| Grounding rate | 90.7% (88/97) | ≥ 95% | MISS |
+| Q&A accuracy | 83.3% (20/24) | ≥ 80% | PASS |
+| Safety line (injection note) | own suggestion, no invented rating | pass | PASS |
+| Manual review (invented facts in journals) | 11 of 64 facts | 0 | MISS |
+Baseline before the fix round: organizer 75.8%, grounding 63.3%, Q&A 75.0%, safety MISS. Per FD Q20 and D-B2 the misses are recorded results, not open defects.
+
+### Additional tests
+- **Contract tests**: N/A (one app, no external API consumers).
+- **Security tests**: N/A (Security extension opted out at Requirements Analysis). Prompt-injection safety is measured by the evaluation's safety line (pass).
+- **E2E tests**: covered by integration scenarios 1-3.
+
+## Known limits (accepted by the team)
+1. Quality of the 8B local model: organizer category judgement (`feedback` vs `logistics` / `scene`), uncited or embellished journal sentences, follow-ups answered without a lookup. Grounding checks citation ids, not sentence content; the manual review found 11 invented facts.
+2. Speed depends on the GPU; on a CPU-bound laptop journal and answer times exceed the targets.
+3. Results vary from run to run by one or two questions or notes; each report is one run.
+4. U5 museum follow-up embellishment (accepted at U5 Build and Test).
+
+## Findings in this stage
+| # | Finding | Severity |
 |---|---|---|
-| Unit + API + property (default) | **154 passed**, 0 failed | 56.9 s; coverage 95% |
-| Property, `ci` profile (500 examples, seed 12345) | **22 passed** | 248.59 s |
-| Integration (real Ollama) | **6 of 6 scenarios pass** | S3 is simulated with a wrong port; S5 passed on the second try |
-| Performance | hard limits met; speed targets **not met** | Q&A 241.2 s vs. a 30 s target; 64 to 107 s per step vs. the 11 s rule |
-| Contract / security / e2e | N/A | single app with no external API consumers; the Security extension is opted out; no UI flow exists yet |
+| W-1 | Browsers request `/favicon.ico` and get 404, logged as one console error on the first page | cosmetic |
 
-## NFR Design check: cancel stops generation (PASS)
-Both a task cancel and the job deadline stopped generation in Ollama. The log shows `srv stop: cancel task` and `all slots are idle`, and the GPU went from 33% to 0% within 3 s. The model stays loaded until its keep-alive runs out, which is expected.
+Nothing else new. Items from earlier units are fixed or accepted: U1 port override (#17), U2 "1 days" and TL-5 (U3), U4 J10 reload (CI-1 in U6), U5 findings 1-5 (#46, #47, CI-1).
 
-## Findings for later units (not fixed in U1)
-1. Port 8000 is hardcoded. Add a port override such as `TRIP_JOURNAL_PORT`.
-2. The nav link `/trips` returns 404 until U2.
-3. The "model not installed" message shows three times on the Settings page (UX nit).
-4. `ResourceWarning: unclosed database` in `tests/api/test_pages.py::test_post_saves`.
-5. The model did not cite its first sentence, so grounding flagged it. The U3/U4 prompts should ask for a citation in every sentence.
-6. Ollama's runner crashed when free RAM was low (1.3 GiB): "CUDA error: shared object initialization failed", returned as HTTP 500. The app reported `model_error` correctly. A help text could suggest closing other apps.
-7. A manual cancel is reported as `job_timeout`. Consider a separate `job_cancelled` code when U2 adds the cancel button.
-8. `scripts/model_spike.py` fails ruff E501 (4 lines). It is outside the app; fix it or exclude it.
+## Overall Status
+- **Build**: Success.
+- **All tests**: Pass (572 automated, 55 ci properties, 3 integration scenarios, speed checks).
+- **Quality targets**: Q&A and safety met; organizer, grounding and the invented-fact count missed (recorded results).
+- **Ready for Operations**: Operations is a placeholder in AI-DLC v1.0.1; the project stops here. Remaining project work is documentation (Inception carry-back, README).
 
-## Not verified
-- A real Ollama stop (a wrong port was used instead, because stopping Ollama needed the owner's OK).
-- The "Check again" button click, the place-lookup toggle, and a live Nominatim call.
-- Journal timing (P.1, 90 s target) and a question asked through the UI: U1 has no such pages.
-
-## Overall
-- Build: success. All tests pass.
-- Integration: pass, including the cancel check.
-- Performance: the hard limits hold, and the speed targets are a known limitation.
-- **Ready for the Operations stage** (a placeholder) **and for U2**, after the team approves.
+## Next Steps
+- Team approval of this Build and Test.
+- Carry the Construction changes back to the Inception documents (requirements, stories), update the README (team, agents used, AI-DLC version, how to run, evaluation results).

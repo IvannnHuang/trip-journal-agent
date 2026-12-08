@@ -1,66 +1,33 @@
-# Integration Test Instructions (U1 Foundation)
+# Integration Test Instructions (whole product, U1-U6)
 
-**Purpose**: check that U1's parts work together against the real local model server (Ollama 0.40.18, `qwen3:8b`), not mocks. Measured 2026-11-26 on the team laptop (GTX 1650 Ti 4 GB, 15.7 GiB RAM).
+**Purpose**: check that the six units work together with the real model: import (U2) → organize and review (U3) → journal (U4) → ask (U5), measured end to end by the evaluation (U6), plus every page in a real browser.
 
-U1 has no question or journal page and no cancel endpoint (those come in U2 to U4). So the agent path was driven by a scratch harness that wires the same classes the app uses. The harness is **not** in the repo.
+## Scenario 1: whole flow on the sample trips (U2 → U3 → U4 → U5, measured by U6)
+- **Setup**: Ollama running with `qwen3:8b`; nothing else.
+- **Steps**: `uv run python scripts/evaluate.py`. App A imports both trips and organizes them; app B imports them again, seeds the agreed labels as accepted suggestions, writes a journal for every day and asks 24 questions (follow-ups with history).
+- **Expected**: exit 0; every job `done`; metrics printed next to their targets.
+- **Result** (final run 2026-12-08T07:23:34Z): exit 0, 2 organizer jobs, 7 journal jobs and 24 answers all `done`, 0 failed jobs, 6 min 46 s. Metrics: organizer 72.6%, grounding 90.7%, Q&A 83.3% (pass), safety line pass, journal and answer times pass. Details: `u6-sample-data-and-evaluation/integration-test-instructions.md`.
 
-## Setup
-1. Start Ollama and pull the model: `ollama pull qwen3:8b`.
-2. Start the app (port 8000 was busy on the laptop, so port 8740 was used; see `build-instructions.md`):
-```powershell
-Set-Location D:\documents\web\classes\INFO5940\trip-journal-agent
-$env:TRIP_JOURNAL_DB = "$env:TEMP\bt.db"; uv run python -c "import uvicorn; from trip_journal.logs import setup_logging; from trip_journal.main import create_app; setup_logging(); uvicorn.run(create_app(), host='127.0.0.1', port=8740, log_config=None)"
-```
-3. Browse to `http://127.0.0.1:8740/` (redirects to `/settings`).
+## Scenario 2: every page in a real browser
+- **Setup**: `TRIP_JOURNAL_PORT=8797 TRIP_JOURNAL_DB=<temp file> uv run trip-journal`; both sample trips imported through `POST /api/trips`; Kyoto day 1 organized with the real model (2 batches, `done`); headless Chrome 158 driven over the DevTools protocol (scratch script, not committed). For each page: HTTP status, JavaScript exceptions, console errors and failed sub-resources.
+- **Result** (2026-12-08): **13 / 13 pages return 200 with no JavaScript exception and no failed script or style**:
 
-## Scenarios and results
+| Page | Unit |
+|---|---|
+| `/`, `/trips`, `/trips/{id}` (both trips), `/trips/{id}/delete` | U2 |
+| `/trips/{id}/days/{day}` (organized day with suggestions, plain day, Taipei day) | U2, U3 |
+| `/trips/{id}/days/{day}/journal` (both trips) | U4 |
+| `/trips/{id}/ask` (both trips) | U5 |
+| `/settings` | U1 |
 
-### S1. Settings page ↔ Ollama status probe (PASS)
-- **Steps**: open `/settings` with Ollama running and `qwen3:8b` installed.
-- **Expected**: model name, base URL, place-lookup checkbox, Save button, and a Model status panel with "Check again".
-- **Measured**: all shown; the log line is `status.check reachable=True installed=True model=qwen3:8b`.
+  One console error on the first page: the browser's automatic `/favicon.ico` request gets 404 (the app has no favicon). Cosmetic.
+- Accepting a suggestion through the page route (`POST /suggestions/{id}/accept`) returned 200 and the day page then shows its Undo button.
 
-### S2. Model not installed (PASS, UX nit)
-- **Steps**: save model `qwen3:14b` (not pulled).
-- **Measured**: "✔ Settings saved.", then the top banner "The model qwen3:14b is not installed in Ollama. Run ollama pull qwen3:14b, then try again.", an inline warning, and status "✖ No".
-- **Nit**: the same message shows three times (banner, inline, status panel).
+## Scenario 3: reload during a running job (CI-1, U4 + U5 + U6)
+Headless Chrome with the real model: 6 / 6 pass (resume an answer and a journal after reload, unknown job ends the poll, job older than 30 minutes dropped). Details: `u6-sample-data-and-evaluation/integration-test-instructions.md` §3.
 
-### S3. Ollama not running (PASS, simulated)
-- **Steps**: save base URL `http://localhost:11999/v1` (nothing listens there). Ollama itself was **not** stopped, because the owner had not approved it.
-- **Measured**: banner "The local model is not available. Ollama is not running at http://localhost:11999/v1. Start Ollama (open the Ollama app or run ollama serve), then try again."; reachable "✖ No".
-
-### S4. Non-local base URL rejected (PASS)
-- **Steps**: `PUT /api/settings` with `http://example.com:11434/v1`.
-- **Measured**: HTTP 422 `invalid_settings` with "Use a local address such as http://localhost:11434/v1."
-- Settings were then restored to `qwen3:8b` / `http://localhost:11434/v1`.
-
-### S5. JobRunner → AgentLoop → OllamaClient → tools → grounding (PASS, slow)
-- **Harness**: it seeds an in-memory DB with the trip "Japan test trip": stops Fushimi Inari, Nishiki Market (2026-06-02) and Osaka Castle, and notes 1 to 3. It asks "What did I eat in Kyoto on 2026-06-02, and where?" through `JobRunner` with the default 300 s limit, then runs `check_text` on the answer.
-- **Measured**: done in **241.2 s**, in 3 steps (107.4 s including the model load, then 69.3 s and 64.5 s).
-  - Tool calls: `list_day_stops(2026-06-02)`, then `get_stop_notes(1)`, then `get_stop_notes(2)`.
-  - The answer is correct: grilled octopus skewer and matcha soft serve at Nishiki Market, with the citation `[note:2]`.
-  - **Grounding**: sentence 1 has no citation, so it is flagged unsupported; sentence 2 is supported. The check works. The model does not cite every sentence, which matters for the U3/U4 prompts.
-- **First attempt failed** after 20.5 s with `model_error`:
-  - Ollama returned HTTP 500 because its runner (`llama-server.exe`) crashed with exit 0xc0000409, "CUDA error: shared object initialization failed". Only 1.3 GiB of system RAM was free at the time.
-  - The app mapped the error correctly and did not retry (`max_retries=0`).
-  - A rerun with 4.5 GiB free succeeded. This is an environment limit, not an app bug.
-
-### S6. Cancel / timeout stops generation in Ollama (PASS, both paths; NFR Design check)
-| Path | How | Job result | Ollama side |
-|---|---|---|---|
-| Task cancel | `task.cancel()` 20 s into a model call | `job_timeout` at 20.7 s | log: `500 \| 20.29s POST /v1/chat/completions`, `srv stop: cancel task`, `slot release ... n_tokens = 780`, `all slots are idle` |
-| Job deadline | `JobRunner(timeout_s=20)` | `job_timeout` at 20.0 s | log: `500 \| 19.67s`, `srv stop: cancel task`, `all slots are idle` |
-
-- **Load before the cancel**: GPU at 33% and runner CPU time growing by about 2.9 s every 3 s.
-- **Load 3 s after the cancel**: GPU at 0% and CPU growth of about 0.02 to 0.05 s every 3 s (idle).
-- `ollama ps` still lists `qwen3:8b` (6.0 GB, 61%/39% CPU/GPU) until its keep-alive runs out. The model stays loaded but stops generating, which is expected.
-- **Note**: a manual cancel is reported with the code `job_timeout`, by design in `JobRunner._run`. A separate `job_cancelled` code could be added when U2 adds the cancel button.
-
-## Not verified in this stage
-- Stopping Ollama for real (S3 used a wrong port instead).
-- Clicking the "Check again" button, and the place-lookup toggle.
-- A real Nominatim call (it is off by default; it is covered by mocked unit tests for the 5 s timeout, 1 request per second and the cache).
-- A question asked through the UI (U1 has no such page or endpoint).
+## Per-unit scenarios
+Each unit's own integration file holds its browser scenarios and real-model checks (U1 6/6, U2 8/8 after F-1, U3 9/9, U4 10/11 with J10 accepted and since fixed by CI-1, U5 smoke 6/6 after fixes #46-#47).
 
 ## Cleanup
-Stop the app with Ctrl+C. Delete the scratch DB. Ollama and its installed models were left unchanged.
+Stop the app and Chrome; delete the temp database and Chrome profile. The evaluation uses `:memory:` and leaves nothing behind except its results and review files.

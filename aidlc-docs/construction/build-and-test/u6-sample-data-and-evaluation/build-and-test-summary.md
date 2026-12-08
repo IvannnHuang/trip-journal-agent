@@ -30,7 +30,7 @@ Date: 2026-12-08. Machine: macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; Ollama 0.4
 | Notes with no suggestion | 8 | 5 | | |
 | Not-in-records questions | 5/6 | 6/6 | | |
 
-Baseline: commit 84df922, prompts 31400bdfac2b. Final: commit 05ef612 plus the fix round (PROMPT_LOG #52), which was not committed yet when the run started; the commit that follows 05ef612 holds exactly the code that ran. Prompts 2d6ffdbc2508. One run each; every number and wrong answer is in `integration-test-instructions.md`.
+Baseline: commit 84df922, prompts 31400bdfac2b. Final: commit 05ef612 plus the fix round (PROMPT_LOG #52), which was not committed yet when the run started; commit fa8f843 (05ef612 plus the fix round) holds exactly the code that ran. Prompts 2d6ffdbc2508. One run each; every number and wrong answer is in `integration-test-instructions.md`.
 
 ## Findings
 | # | Finding | Status |

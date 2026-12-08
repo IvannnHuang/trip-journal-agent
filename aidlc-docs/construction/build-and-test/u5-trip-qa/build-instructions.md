@@ -1,6 +1,6 @@
 # Build Instructions (U5 Trip Q&A)
 
-**Stage**: Build and Test, unit U5. Measured 2026-12-01 on the team's Windows laptop (Python 3.13.14 in `.venv`, Ollama 0.40.19, `qwen3:8b`). The U1-U4 build files in `../` still apply; this file lists only what U5 changes.
+**Stage**: Build and Test, unit U5. Measured 2026-12-01 on the team's Windows laptop (Python 3.13.14 in `.venv`, Ollama 0.40.19, `qwen3:8b`). The U1-U4 build files (`../u1-foundation/` and the unit folders in `../`) still apply; this file lists only what U5 changes.
 
 ## What changed since U4
 - **No new dependency.** `uv sync --frozen` unchanged.

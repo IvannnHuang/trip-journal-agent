@@ -1,6 +1,6 @@
 # Build Instructions (U6 Sample Data and Evaluation)
 
-**Stage**: Build and Test, unit U6. Measured 2026-12-08 on the team's MacBook (macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; Python via `uv`; Ollama 0.40.3 with `qwen3:8b` on the GPU). The U1-U5 build files in `../` still apply; this file lists only what U6 changes.
+**Stage**: Build and Test, unit U6. Measured 2026-12-08 on the team's MacBook (macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; Python via `uv`; Ollama 0.40.3 with `qwen3:8b` on the GPU). The U1-U5 build files (`../u1-foundation/` and the unit folders in `../`) still apply; this file lists only what U6 changes.
 
 ## What changed since U5
 - **No new dependency.** `uv sync --frozen` unchanged.
