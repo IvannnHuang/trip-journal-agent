@@ -1958,3 +1958,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 NFR Requirements, Steps 6-7; approval prompt presented
 
 ---
+
+## U6 NFR Requirements - Approval
+**Timestamp**: 2026-12-08T06:34:33Z
+**User Input**: "Continue to Next Stage, give recommended answers again"
+**AI Response**: "U6 NFR Requirements approved (committed by the driver as 1d13427); NFR Design skipped per Q12 A. Marked complete in aidlc-state.md. Starting U6 Code Generation Part 1."
+**Context**: U6 NFR Requirements complete; Code Generation Part 1 started
+
+---
+
+## U6 Code Generation - Part 1 Plan and Approval Prompt
+**Timestamp**: 2026-12-08T06:34:33Z
+**User Input**: (none new)
+**AI Response**: "Wrote aidlc-docs/construction/plans/u6-sample-data-and-evaluation-code-generation-plan.md: unit context, decisions D-1..D-7 (drive the app through its JSON API, one organize job per trip, warm-up through llm_factory with max_tokens=8, CI-1 storage keys from the page path, PROMPT_LOG continues at #49, a team review gate for the sample data after step 4, regex fact finder for review sheets), 22 steps in 5 sections (A sample data and evaluation set incl. the review gate, B trip_journal/evaluation/ package and scripts/evaluate.py, C CI-1 in chat.js and journal.js, D tests incl. property tests, E prompt log, code summary, checks and a short real-model smoke run), story traceability, and 4 questions before generation. Approval prompt: the team answers the 4 questions and approves the plan or requests changes."
+**Context**: U6 Code Generation Part 1, Steps 1-6; waiting for answers and plan approval
+
+---

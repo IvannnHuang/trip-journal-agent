@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: U6 NFR Requirements - AWAITING APPROVAL (2026-12-08)
+- **Current Stage**: U6 Code Generation Part 1 (plan) - IN PROGRESS (2026-12-08)
 - **Session Scope**: U5 Trip Q&A, one stage per session started by the main chat (FD and NFR Requirements done 2026-11-28; next Code Generation). Earlier: Inception complete; U1-U4 complete.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
@@ -89,10 +89,10 @@
 
 #### U6 Sample Data and Evaluation (in progress; owner Edwin Chen, reviewer Ivan Huang; driver this session Zarif Karim)
 - [x] Functional Design - COMPLETED (approved 2026-12-08T06:24:30Z "Continue to Next Stage"; plan with 20 questions created 2026-12-08T06:14:30Z: aidlc-docs/construction/plans/u6-sample-data-and-evaluation-functional-design-plan.md; all 20 answers A at 2026-12-08T06:20:12Z (team took the AI's recommendations); 5 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/; carry-in CI-1 reload resume; CI-1 pointer added to U4 and U5 frontend-components.md)
-- [ ] NFR Requirements - AWAITING APPROVAL (plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-nfr-requirements-plan.md; all 12 answers A at 2026-12-08T06:31:19Z; speed check on the M3 Pro: 6/6 done, 1.1-3.4 s per answer after a 17.3 s model load; full run estimated 6-16 min; 2 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/nfr-requirements/)
+- [x] NFR Requirements - COMPLETED (approved 2026-12-08T06:34:33Z "Continue to Next Stage"; plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-nfr-requirements-plan.md; all 12 answers A at 2026-12-08T06:31:19Z; speed check on the M3 Pro: 6/6 done, 1.1-3.4 s per answer after a 17.3 s model load; full run estimated 6-16 min; 2 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/nfr-requirements/)
 - [-] NFR Design - SKIP (team Q12 A, 2026-12-08T06:31:19Z; implementation notes N-1..N-8 in nfr-requirements.md §9)
 - [-] Infrastructure Design - SKIP
-- [ ] Code Generation - EXECUTE
+- [ ] Code Generation - PART 1 IN PROGRESS (plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-code-generation-plan.md, 22 steps, D-1..D-7, 4 questions before generation)
 - [ ] Build and Test - EXECUTE (U6, then the final whole-product Build and Test)
 
 #### Stage plan for all units (from execution-plan.md)
@@ -109,6 +109,6 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
-- **Current Stage**: U6 NFR Requirements - AWAITING APPROVAL (2026-12-08)
-- **Next Step**: team approves U6 NFR Requirements, then U6 Code Generation Part 1 (plan) (carry: museum embellishment known limit, finding 5 reload resume)
+- **Current Stage**: U6 Code Generation Part 1 (plan) - IN PROGRESS (2026-12-08)
+- **Next Step**: team answers the 4 code generation questions and approves the U6 code generation plan (carry: museum embellishment known limit, finding 5 reload resume)
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z
