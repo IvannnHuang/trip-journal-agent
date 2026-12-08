@@ -2142,3 +2142,11 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: Documentation carry-back reviewed and approved by the team
 
 ---
+
+## Repository Media - Explainer Video and Code Map
+**Timestamp**: 2026-12-08T08:12:03Z
+**User Input**: "here is a short clip that i want to push to the repo somehwere and a diagram i just dragged and dropped to the folder right now"
+**AI Response**: "Checked the three new files: two GitDiagram explainer clips of this repository (78 s landscape 1280x720 and 72 s vertical 1080x1920, with narration) and a GitDiagram code map (PNG 6173x8934) whose file names match the code. Moved them to docs/media/trip-journal-agent-explained.mp4, docs/media/trip-journal-agent-explained-vertical.mp4 and docs/images/architecture-diagram.png; linked the video under the README intro, embedded the code map before Install and run, and added media/ to the README repository layout. No application code changed."
+**Context**: Documentation after Construction; repository media added
+
+---
