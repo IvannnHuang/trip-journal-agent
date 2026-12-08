@@ -2062,3 +2062,11 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Build and Test; waiting for the manual review
 
 ---
+
+## U6 Build and Test - Manual Review Pre-check
+**Timestamp**: 2026-12-08T07:35:20Z
+**User Input**: "prefill the verdicts, team will confirm"
+**AI Response**: "Pre-filled every verdict in evaluation/manual_review/final-kyoto-20261208T072334Z.md (31 facts) and final-taipei-20261208T072334Z.md (33 facts) after comparing each fact with its cited records and the day's other records (ids mapped by re-importing the sample trips in run order). Every verdict, comment and count is marked 'AI pre-check'; a note at the top asks the reviewer to confirm or change them and sign. Suggested result: 11 invented (2 table facts: second Nishiki Market visit, museum 'opened at 10:00'; 9 in free text: no photos at Kyoto stop 2, 'left the hotel early', 'quiet spot with a view', 'left just after nine', 'arrived just before midnight' at a 22:00 stop, 'climbed' to the 89th floor, 'night market didn't close', street 'famous for its desserts', dish 芟圓 for 芋圓); impressions listed but not counted. Earlier fact counts 34 + 37 corrected to 31 + 33 (the summary table rows had been counted). Updated integration-test-instructions.md and build-and-test-summary.md."
+**Context**: U6 Build and Test; waiting for reviewers to confirm the pre-check
+
+---

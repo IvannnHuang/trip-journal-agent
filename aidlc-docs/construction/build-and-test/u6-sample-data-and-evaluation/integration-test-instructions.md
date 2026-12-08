@@ -64,8 +64,21 @@ Wrong answers in the final run:
 Fixed since the baseline: k-q12 (other-trip place now "not in your records"), t-q05 (Chinese queue time), t-q06 (lowest rating), t-q07 (both night markets).
 
 ## 2. Manual review (US-24, BR-M1..M4)
-Review sheets of the final run: `evaluation/manual_review/final-kyoto-20261208T072334Z.md` (34 facts), `final-taipei-20261208T072334Z.md` (37 facts). Reviewers (BR-M2): Kyoto days 1-3 Edwin Chen; Taipei days 1-2 Ivan Huang; Taipei days 3-4 Zarif Karim. Each fact row gets `correct` or `invented`; target 0 invented.
-**Status**: waiting for the reviewers (the baseline sheets `final-baseline-*` are kept blank, for the record only).
+Review sheets of the final run: `evaluation/manual_review/final-kyoto-20261208T072334Z.md` (31 facts), `final-taipei-20261208T072334Z.md` (33 facts). Reviewers (BR-M2): Kyoto days 1-3 Edwin Chen; Taipei days 1-2 Ivan Huang; Taipei days 3-4 Zarif Karim. Each fact row gets `correct` or `invented`; target 0 invented.
+**Status**: verdicts pre-filled by an AI pre-check (team decision, 2026-12-08), every one marked "AI pre-check"; waiting for each reviewer to confirm or change them. The baseline sheets `final-baseline-*` stay blank, for the record only.
+
+| Day | Reviewer | Facts | Invented in the table | Other invented facts | Invented (pre-check) |
+|---|---|---|---|---|---|
+| Kyoto 1 | Edwin Chen | 9 | 1 (second Nishiki Market visit) | 2 (no photos at stop 2; "left the hotel early") | 3 |
+| Kyoto 2 | Edwin Chen | 9 | 0 | 1 ("quiet spot with a view") | 1 |
+| Kyoto 3 | Edwin Chen | 13 | 0 | 0 | 0 |
+| Taipei 1 | Ivan Huang | 8 | 0 | 4 ("left just after nine", "arrived just before midnight" at a 22:00 stop, "climbed" to the 89th floor, "didn't close") | 4 |
+| Taipei 2 | Ivan Huang | 10 | 0 | 1 (street "famous for its desserts", general knowledge) | 1 |
+| Taipei 3 | Zarif Karim | 5 | 0 | 1 (dish written 芟圓, note says 芋圓) | 1 |
+| Taipei 4 | Zarif Karim | 10 | 1 (museum "opened at 10:00"; records give the arrival) | 0 | 1 |
+| **Total** | | **64** | **2** | **9** | **11** (target 0) |
+
+Only 2 of the 64 table facts (stop names, clock times, ratings) are invented; most invented content is in free text the table cannot catch (times written in words, actions, general knowledge). Impressions the notes do not give ("breathtaking", "a highlight of the trip") are listed in the sheets but not counted.
 
 ## 3. CI-1 browser check (resume after reload)
 Setup: app on port 8797 with a throwaway database, `sample_data/trip_kyoto.json` imported as trip 1, real model; headless Chrome 158 driven over the DevTools protocol by a scratch script (not committed).
