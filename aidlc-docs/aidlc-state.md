@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: U5 Build and Test - COMPLETED (approved 2026-12-01T19:53:46Z)
+- **Current Stage**: U6 Functional Design - IN PROGRESS (questions created 2026-12-08)
 - **Session Scope**: U5 Trip Q&A, one stage per session started by the main chat (FD and NFR Requirements done 2026-11-28; next Code Generation). Earlier: Inception complete; U1-U4 complete.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
@@ -47,7 +47,7 @@
 
 ### 🟢 CONSTRUCTION PHASE
 #### U1 Foundation (in progress; owner Zarif Karim, reviewer Ivan Huang)
-- [ ] Model spike (plan Q8 A): script written; qwen3:8b smoke test passed on the Windows laptop (6/6); first full run interrupted 2026-11-26T02:01Z (Ollama stopped, no JSON saved); script fixed to save after every run; rerun done on this laptop 2026-11-26T03:36Z (qwen3:8b 18/18, llama3.1:8b 12/18, qwen3:4b stopped after 3 runs); summary in aidlc-docs/construction/u1-foundation/model-spike-results.md; other laptops skipped by team decision (2026-11-26)
+- [x] Model spike (plan Q8 A) - COMPLETED (box ticked 2026-12-08: the results were recorded 2026-11-26 but the box was left unchecked): script written; qwen3:8b smoke test passed on the Windows laptop (6/6); first full run interrupted 2026-11-26T02:01Z (Ollama stopped, no JSON saved); script fixed to save after every run; rerun done on this laptop 2026-11-26T03:36Z (qwen3:8b 18/18, llama3.1:8b 12/18, qwen3:4b stopped after 3 runs); summary in aidlc-docs/construction/u1-foundation/model-spike-results.md; other laptops skipped by team decision (2026-11-26)
 - [x] Functional Design - COMPLETED (approved 2026-11-26T04:06:04Z; 26 answers all A; assumptions A-1..A-3 accepted; 4 artifacts in aidlc-docs/construction/u1-foundation/functional-design/)
 - [x] NFR Requirements - COMPLETED (approved 2026-11-26T05:05:00Z; 9 answers all A: default qwen3:8b thinking on; FD Q3 A rule kept, speed fail recorded as known limitation; NFR-1.1 kept as targets; job 5 min; per-call 120 s; Nominatim 5 s (A-3 confirmed); Hypothesis + ci profile; console logging; lower bounds + uv.lock); 2 artifacts in aidlc-docs/construction/u1-foundation/nfr-requirements/
 - [x] NFR Design - COMPLETED (approved 2026-11-26T05:50:00Z; 6 answers all A: asyncio.timeout(120) per call + SDK backstop, max_retries=0; sqlite3 direct in event loop; Nominatim lock held through request, 5 s request-only; Hypothesis deadline=None both profiles; plain-text key=value logs with job_id; uvicorn same format, access on); 2 artifacts in aidlc-docs/construction/u1-foundation/nfr-design/
@@ -87,6 +87,14 @@
 - [x] Code Generation - COMPLETED (approved by owner 2026-12-01T19:18:23Z "批准，继续"; Part 1 plan 2026-11-28T14:56:19Z, 17 steps, D-1..D-12, approved 2026-11-28T14:59:13Z; Part 2 done 2026-12-01T19:02:39Z: C1 + C2 + #43 review fixes committed 24f49c7; Cancel deferred by owner; F-1 fix #44 (tool-first prompt + one re-ask), singular count text, form spacing; 493 passed, cov 98%, ruff/format/mypy clean; real-model browser recheck pass; 17/17 ticked; summary aidlc-docs/construction/u5-trip-qa/code/code-summary.md)
 - [x] Build and Test - COMPLETED (approved by owner 2026-12-01T19:53:46Z "接受，批准"; fix rounds #46 (findings 1, 3, 4) and #47 (finding 2): 496 passed, smoke check 6/6 correct, 0 unsupported; museum follow-up embellishment accepted as known limit; reload during a job (finding 5) left for U6; first run 2026-12-01T19:29:18Z: build OK; 493 passed, 0 warnings, cov 98%; ci property 47 passed (not repeated); real-model smoke check 6/6 done, 0 unsupported, 0 invented, 2 under-answers (cafe search + follow-up); P.3 pass 3.4-78.2 s; browser on port 8793 (8791 held by another app process): reload during a job = known limitation like U4 J10, museum follow-up notes NOT empty, model invented a rating (grounding id-based, marked supported); P.7 pass warm, first requests 469 / 294 ms, 503 not measured; nothing fixed, nothing committed; 5 files in aidlc-docs/construction/build-and-test/u5-trip-qa/)
 
+#### U6 Sample Data and Evaluation (in progress; owner Edwin Chen, reviewer Ivan Huang; driver this session Zarif Karim)
+- [ ] Functional Design - IN PROGRESS (plan with 20 questions created 2026-12-08T06:14:30Z: aidlc-docs/construction/plans/u6-sample-data-and-evaluation-functional-design-plan.md; waiting for the team's answers)
+- [ ] NFR Requirements - EXECUTE
+- [-] NFR Design - EXPECTED SKIP (confirm at NFR Requirements)
+- [-] Infrastructure Design - SKIP
+- [ ] Code Generation - EXECUTE
+- [ ] Build and Test - EXECUTE (U6, then the final whole-product Build and Test)
+
 #### Stage plan for all units (from execution-plan.md)
 - [ ] Functional Design - EXECUTE
 - [ ] NFR Requirements - EXECUTE
@@ -100,7 +108,7 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Unit**: U5 Trip Q&A (owner Ivan Huang, reviewer Zarif Karim)
-- **Current Stage**: U5 Build and Test - COMPLETED (approved 2026-12-01T19:53:46Z)
-- **Next Step**: U5 complete; start U6 (carry: museum embellishment known limit, finding 5 reload resume)
+- **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
+- **Current Stage**: U6 Functional Design - IN PROGRESS (questions created 2026-12-08)
+- **Next Step**: team answers the 20 questions in the U6 functional design plan (carry: museum embellishment known limit, finding 5 reload resume)
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

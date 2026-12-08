@@ -1854,3 +1854,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: Handoff after U5 complete; no stage change
 
 ---
+
+## Session Resume (U6 start)
+**Timestamp**: 2026-12-08T06:13:37Z
+**User Input**: "Go to aidlc-state.md and resume from the first unchecked item lets try to complte as much of the project as possible, keep doing check ins with me along the way, makign sure to commit little by little"
+**AI Response**: "Read aidlc-state.md. The first unchecked item was the U1 model spike, whose results were already recorded on 2026-11-26 (aidlc-docs/construction/u1-foundation/model-spike-results.md) with the other laptops skipped by team decision; the box had been left unchecked, so it was ticked with a note. U1-U5 are complete; the next stage is U6 Sample Data and Evaluation, Functional Design. Loaded the common rules, the Property-Based Testing rules (Partial mode), functional-design.md, the U6 unit definition, US-21..US-24, FR-11, C24 / C25, docs/import-format.md, docs/HANDOFF-U6.md and the organizer, journal and chat code U6 will call. Driver this session: Zarif Karim (U6 owner Edwin Chen, reviewer Ivan Huang). Will commit after each step."
+**Context**: CONSTRUCTION, resume; aidlc-state corrected (model spike box), U6 section added
+
+---
+
+## U6 Functional Design - Plan and Questions
+**Timestamp**: 2026-12-08T06:14:30Z
+**User Input**: (none new; continuing the resume request above)
+**AI Response**: "Created aidlc-docs/construction/plans/u6-sample-data-and-evaluation-functional-design-plan.md with 7 design steps (A1-A7) and 20 questions: cities and size of the two sample trips, who drafts the labels (the coding agent, reviewed and agreed by the team, never the model under test), how notes are linked to stops so stop accuracy measures something, the instruction-like note check, where the edge cases sit, label contents, question mix (24 incl. 2 follow-up pairs and 6 not-in-records), isolated vs chained metrics, strict organizer accuracy, keyword answer key for Q&A (no LLM judge), unsupported sentences vs correctness, grounding-rate counting, timing report, partial runs, results file and machine record without host name, manual review sheets, the U5 finding 5 carry-over, tests and PBT, and behavior on a missed target. Option A is recommended for each. Waiting for the team's answers."
+**Context**: U6 Functional Design, Step 3-4 (plan stored); waiting for answers
+
+---
