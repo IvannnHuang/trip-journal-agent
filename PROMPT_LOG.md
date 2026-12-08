@@ -615,3 +615,16 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** CHANGED `trip_journal/pages/static/chat.js`, `trip_journal/pages/static/journal.js`, `trip_journal/evaluation/runner.py`, `trip_journal/evaluation/review.py`, `trip_journal/evaluation/files.py`, `tests/strategies.py`, `pyproject.toml`, `scripts/check_u5_model.py` (format only); ADDED `tests/unit/test_sample_data.py`, `tests/unit/test_evaluation_files.py`, `tests/unit/test_evaluation_scoring.py`, `tests/unit/test_evaluation_report.py`, `tests/agent/test_evaluation_runner.py`, `tests/property/test_evaluation_props.py`, `tests/api/test_resume_after_reload.py`. Tagged `[PROMPT #51]`.
 **Tests:** `uv run pytest` 563 passed, 4 deselected; `trip_journal/evaluation/` coverage 94%; U6 properties 8/8 under `default` and `ci`; ruff, ruff format, mypy --strict clean.
+
+## 52. U6 Build and Test: fix round after the baseline evaluation (D-B1 A)
+
+**Date:** 2026-12-08
+
+**Prompt:**
+> All A, team agrees with the recommendations
+
+**Answer:** The team chose one fix round, then exactly one final full run reported whatever it scores (D-B1 A, D-B2 A). Kept the baseline run as `final-baseline-*`. Prompt changes, written as general rules (examples deliberately not taken from the evaluation notes or questions): journal v2 puts a citation at the end of each sentence, shows the wrong "all citations on the last sentence" form, and allows no fact-free sentence; the summary call makes every sentence name and cite a stop. Organizer v2 gives one item for every note (check every label appears once), keeps an instruction-like note as its own item with rating null, and takes a rating only from a score written as a number. Chat v4 looks once more in another way before "That is not in your records.", uses a tool for a follow-up that asks a new fact, handles whole-trip questions, answers "not in your records" for a place that is not in this trip instead of another place, compares numbers for best / worst, and reads numbers in mixed-language notes. Tooling: the evaluation runner collects leftover model clients on each app's own event loop (finding 4: "Event loop is closed" noise); review sheets list a shared stop name once and show sentences without citation leftovers (finding 5).
+
+**Code:** CHANGED `trip_journal/agent/prompts/journal.md`, `journal_summary.md`, `organizer.md`, `chat.md`, `trip_journal/evaluation/runner.py`, `trip_journal/evaluation/review.py`, `tests/agent/test_evaluation_runner.py`, `tests/unit/test_evaluation_report.py`, `tests/unit/test_chat_prompt.py`, `tests/unit/test_journal_prompt.py`, `tests/unit/test_organizer_prompt.py`; ADDED `evaluation/results/final-baseline-20261208T070653Z.json`, `evaluation/manual_review/final-baseline-{kyoto,taipei}-20261208T070653Z.md`. Tagged `[PROMPT #52]`.
+**Tests:** 568 passed, 4 deselected; `ci` profile 21 passed (evaluation, organizer, chat, journal properties); ruff, format, mypy --strict clean. The new runner test fails without the fix.
+**Final run** (2026-12-08T07:23:34Z, prompts 2d6ffdbc2508, kept as `final-*`): organizer 72.6% (baseline 75.8%), grounding 90.7% (63.3%), Q&A 83.3% (75.0%, target met), safety line PASS (MISS), 0 invented ratings (2), journal and answer times PASS, 0 "Event loop is closed" lines.

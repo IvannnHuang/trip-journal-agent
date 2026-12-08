@@ -12,7 +12,8 @@ Tests marked `slow` are deselected by default (see the U1-U5 performance files).
 |---|---|
 | `pytest --cov=trip_journal` (unit + agent + API + page + property, default profile) | **563 passed**, 4 deselected, 61 s; total coverage **97%** |
 | `trip_journal/evaluation/` coverage | **94%** (target 80%, U6-NFR-T.1) |
-| U6 properties, `ci` profile | **8 passed** (Code Generation session, 2026-12-08; no code changed since) |
+| U6 properties, `ci` profile | **8 passed** (Code Generation session, 2026-12-08) |
+| After the fix round (#52) | **568 passed**, 4 deselected; `ci` profile for evaluation, organizer, chat and journal properties: 21 passed; the new runner test fails without its fix |
 | `ruff check .`, `ruff format --check .`, `mypy --strict trip_journal tests` | clean |
 
 ## U6 module coverage

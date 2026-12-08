@@ -93,7 +93,7 @@
 - [-] NFR Design - SKIP (team Q12 A, 2026-12-08T06:31:19Z; implementation notes N-1..N-8 in nfr-requirements.md §9)
 - [-] Infrastructure Design - SKIP
 - [x] Code Generation - COMPLETED (approved 2026-12-08T07:06:28Z "Continue to Next Stage, team approves"; plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-code-generation-plan.md, 22/22 steps ticked, D-1..D-7; 4 answers A and plan approved 2026-12-08T06:37:09Z; data agreed by Edwin Chen and Ivan Huang 2026-12-08T06:39:39Z; 563 passed, evaluation coverage 94%, ruff / format / mypy clean; smoke run --part qa --trip kyoto 9/12, median 4.5 s; summary aidlc-docs/construction/u6-sample-data-and-evaluation/code/code-summary.md)
-- [ ] Build and Test - IN PROGRESS (U6 started 2026-12-08T07:06:28Z; then the final whole-product Build and Test)
+- [ ] Build and Test - IN PROGRESS (U6 started 2026-12-08T07:06:28Z; baseline run 07:06:53Z, team decisions D-B1 A / D-B2 A, fix round #52, final run 07:23:34Z: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety PASS; CI-1 browser 6/6; 568 passed; waiting for the manual review of final-* sheets; then the final whole-product Build and Test)
 
 #### Stage plan for all units (from execution-plan.md)
 - [ ] Functional Design - EXECUTE
@@ -110,5 +110,5 @@
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
 - **Current Stage**: U6 Build and Test - IN PROGRESS (2026-12-08)
-- **Next Step**: U6 Build and Test (full evaluation run, manual review sheets, CI-1 browser check, final-* results), then the final whole-product Build and Test
+- **Next Step**: Manual review of evaluation/manual_review/final-*-20261208T072334Z.md by Edwin Chen (Kyoto 1-3), Ivan Huang (Taipei 1-2), Zarif Karim (Taipei 3-4); then U6 Build and Test approval, then the final whole-product Build and Test
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

@@ -18,7 +18,7 @@ from trip_journal.evaluation.report import (
     results_name,
     write_results,
 )
-from trip_journal.evaluation.review import find_facts, review_sheet
+from trip_journal.evaluation.review import find_facts, review_sheet, without_citations
 from trip_journal.evaluation.scoring import (
     AnswerOutcome,
     JournalDayOutcome,
@@ -117,6 +117,15 @@ def test_find_facts() -> None:
     assert ("time", "12:30 pm") in kinds and ("time", "9 am") in kinds
     assert ("rating", "4/5") in kinds
     assert find_facts("The [stop:12] view.", []) == []
+
+
+# ADDED [PROMPT #52]: U6 B&T finding 5, shared stop names and the sentence column.
+def test_shared_stop_name_is_one_fact_and_citations_leave_no_gap() -> None:
+    facts = find_facts("Back at Kyoto Station [stop:14].", ["Kyoto Station", "Kyoto Station"])
+    assert facts == [find_facts("Kyoto Station", ["Kyoto Station"])[0]]
+    assert without_citations("After 10:30 AM [stop:1].") == "After 10:30 AM."
+    assert without_citations("Doughnuts, 300 yen [note:7], [note:8].") == "Doughnuts, 300 yen."
+    assert without_citations("Buns [note:6][stop:4], then tea.") == "Buns, then tea."
 
 
 def test_review_sheet_has_reviewers_facts_and_failed_days() -> None:

@@ -1,4 +1,5 @@
 # ADDED [PROMPT #51]: U6 runner with scripted fakes only, no Ollama (U6-NFR-T.2, R.1, R.2; step 18).
+import asyncio
 import json
 from pathlib import Path
 from typing import Any
@@ -187,3 +188,34 @@ def test_bad_files_stop_before_any_model_call(tmp_path: Path, http: httpx.AsyncC
     with pytest.raises(EvaluationFileError):
         run(RunConfig(), lambda _: None, factory(model), files, http)
     assert model.calls == []
+
+
+# ADDED [PROMPT #52]: U6 B&T finding 4. Objects that only garbage collection frees (like the
+# jobs' model clients) are collected on the session's own loop, before that loop closes.
+def test_session_closes_leftover_clients_on_its_own_loop() -> None:
+    from trip_journal.evaluation import runner
+
+    closed: list[bool] = []
+
+    class Leftover:
+        other: Any = None
+
+        def __del__(self) -> None:
+            try:
+                loop = asyncio.get_running_loop()
+            except RuntimeError:
+                return  # collected outside any loop: could not close
+            loop.create_task(self.aclose())
+
+        async def aclose(self) -> None:
+            closed.append(True)
+
+    async def make_cycle() -> None:
+        a, b = Leftover(), Leftover()
+        a.other, b.other = b, a  # a cycle: only the garbage collector frees it
+
+    with runner._session(
+        None, httpx.AsyncClient(transport=httpx.MockTransport(FakeOllama().handler)), [0]
+    ) as s:
+        s.call(make_cycle)
+    assert closed == [True, True]

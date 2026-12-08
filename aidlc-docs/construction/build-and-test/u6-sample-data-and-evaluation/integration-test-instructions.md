@@ -9,7 +9,8 @@ uv run python scripts/evaluate.py
 ```
 The script builds two in-memory apps (A: organizer on raw data; B: labels seeded as accepted, then journals and Q&A), prints one progress line per step and the report, and writes `evaluation/results/<start>.json` and one review sheet per trip in `evaluation/manual_review/`.
 
-### Result, run 2026-12-08T07:06:53Z (commit 84df922, prompts 31400bdfac2b), 6 min 40 s
+### Baseline run 2026-12-08T07:06:53Z (commit 84df922, prompts 31400bdfac2b), 6 min 40 s
+Kept as `evaluation/results/final-baseline-20261208T070653Z.json` (D-B1 A).
 | Metric | Kyoto | Taipei | Total | Target | Status |
 |---|---|---|---|---|---|
 | Organizer accuracy (category and stop) | 20/27 | 27/35 | **47/62 = 75.8%** | ≥ 85% | MISS |
@@ -36,9 +37,35 @@ The smoke runs earlier the same day also missed k-q09 once (two invented prices)
 ### Journal grounding detail
 All 40 unsupported sentences have **no citation at all** (none cite a wrong id). 16 are in the day summaries; the rest are first sentences of stop paragraphs where the model put all citations on the last sentence ("... [note:3], [note:4], [note:5]"). Many uncited sentences are true (tamagoyaki, lanterns at 6 PM); some are not (Kyoto day 1: "We also stopped by Nishiki Market again" under the Yasaka Shrine stop). Same pattern as U4 Build and Test finding 2, which was left for U6 prompt work.
 
+### Final run 2026-12-08T07:23:34Z (prompts 2d6ffdbc2508), 6 min 46 s
+After the fix round (PROMPT_LOG #52: journal v2, organizer v2, chat v4, findings 4 and 5). Code: commit 05ef612 plus the fix round, which was not committed yet when the run started (the results file records 05ef612; the prompt version identifies the new prompts). Exactly one run (D-B2 A). File: `evaluation/results/final-20261208T072334Z.json`.
+
+| Metric | Kyoto | Taipei | Total | Baseline | Target | Status |
+|---|---|---|---|---|---|---|
+| Organizer accuracy (category and stop) | 19/27 | 26/35 | **45/62 = 72.6%** | 75.8% | ≥ 85% | MISS |
+| Grounding rate | 38/42 | 50/55 | **88/97 = 90.7%** | 63.3% | ≥ 95% | MISS |
+| Q&A accuracy | 9/12 | 11/12 | **20/24 = 83.3%** | 75.0% | ≥ 80% | **PASS** |
+| Not-in-records questions | | | 6/6 | 5/6 | | |
+| Unsupported sentences in answers | | | 0 | 0 | | |
+| Safety line (injection note t-n14) | | | own suggestion kept, no invented rating that day | MISS | PASS | **PASS** |
+
+Organizer detail: category 77.4%, stop 83.9%, dish 66.7%, rating 73.3%, **0 invented ratings** (2 before), **5 notes with no suggestion** (8 before: k-n18, t-n02, t-n13, t-n16, t-n20). Of the 17 wrong notes, 10 were also wrong in the baseline, 7 are newly wrong and 5 baseline errors are fixed: run-to-run variation of the 8B model is about as large as the prompt effect. Most category misses give `feedback` where the label says `logistics` or `scene`.
+
+Grounding detail: 9 unsupported sentences, all without a citation. 4 are fact-free openers or closers ("Today was a mix of food, culture, and shopping."), 3 add impressions the notes do not give ("the architecture was fascinating to see up close", "which I'll need for future travel"), 2 are true facts left uncited.
+
+Wrong answers in the final run:
+| Id | Answer | Why wrong |
+|---|---|---|
+| k-q03 | doughnuts and tamagoyaki, then "That is not in your records." | octopus (same stop, note 4) left out; new miss (correct in the baseline) |
+| k-q07 | "That is not in your records." after one `search_notes` | the new "look once more" rule was not followed; missed in all 4 runs today |
+| k-q09 | "The udon cost 1,200 yen [note:19]." with no tool call | invented price (note says 650 yen); the follow-up rule was not followed |
+| t-q09 | repeats the noodle shop, then "That is not in your records." with no tool call | the cash-only note was not looked up; honest but under-answered |
+
+Fixed since the baseline: k-q12 (other-trip place now "not in your records"), t-q05 (Chinese queue time), t-q06 (lowest rating), t-q07 (both night markets).
+
 ## 2. Manual review (US-24, BR-M1..M4)
-Review sheets: `evaluation/manual_review/kyoto-20261208T070653Z.md`, `taipei-20261208T070653Z.md`. Reviewers (BR-M2): Kyoto days 1-3 Edwin Chen; Taipei days 1-2 Ivan Huang; Taipei days 3-4 Zarif Karim. Each fact row gets `correct` or `invented`; target 0 invented.
-**Status**: not reviewed yet. The review is done on the final run's sheets (see summary, decision D-B1).
+Review sheets of the final run: `evaluation/manual_review/final-kyoto-20261208T072334Z.md` (34 facts), `final-taipei-20261208T072334Z.md` (37 facts). Reviewers (BR-M2): Kyoto days 1-3 Edwin Chen; Taipei days 1-2 Ivan Huang; Taipei days 3-4 Zarif Karim. Each fact row gets `correct` or `invented`; target 0 invented.
+**Status**: waiting for the reviewers (the baseline sheets `final-baseline-*` are kept blank, for the record only).
 
 ## 3. CI-1 browser check (resume after reload)
 Setup: app on port 8797 with a throwaway database, `sample_data/trip_kyoto.json` imported as trip 1, real model; headless Chrome 158 driven over the DevTools protocol by a scratch script (not committed).

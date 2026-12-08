@@ -95,3 +95,11 @@ def test_prompt_keeps_quoted_tip_and_rating_examples() -> None:
     prompt = PromptLibrary().get("organizer", shared=False)
     assert "short phrase quoted from the note" in prompt and "note's original language" in prompt
     assert "8/10 becomes 4, 9/10 becomes 5" in prompt
+
+
+# ADDED [PROMPT #52]: organizer v2 rules from U6 Build and Test (finding 2).
+def test_organizer_prompt_v2_rules() -> None:
+    prompt = PromptLibrary().get("organizer", shared=False)
+    assert "Never skip a note" in prompt
+    assert "still gets its own item" in prompt
+    assert "Never guess a rating from the tone of a note" in prompt

@@ -4,6 +4,8 @@ with the team's labels (app B). One job at a time; each job keeps the app's own 
 
 from __future__ import annotations
 
+import asyncio
+import gc
 import html
 import os
 import re
@@ -202,7 +204,20 @@ def _session(
     app = create_app(":memory:", http=http, env=_env(), llm_factory=llm_factory)
     with TestClient(app) as client:
         state: AppState = app.state.trip
-        yield _Session(client, state, streak)
+        try:
+            yield _Session(client, state, streak)
+        finally:
+            assert client.portal is not None
+            client.portal.call(_close_leftover_clients)  # ADDED [PROMPT #52]
+
+
+# ADDED [PROMPT #52]: U6 B&T finding 4. Each job makes its own model client and never closes
+# it; collected later, on the next app's event loop, its close fails with "Event loop is closed".
+# Collecting here lets those clients close on the loop they were made on.
+async def _close_leftover_clients() -> None:
+    gc.collect()
+    for _ in range(5):
+        await asyncio.sleep(0.01)
 
 
 def _run_info(session: _Session) -> RunInfo:

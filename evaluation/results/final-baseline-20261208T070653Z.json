@@ -1,0 +1,2288 @@
+{
+  "complete": true,
+  "full_run": true,
+  "parts": [
+    "organizer",
+    "journal",
+    "qa"
+  ],
+  "trips": [
+    "kyoto",
+    "taipei"
+  ],
+  "started_at": "2026-12-08T07:06:53Z",
+  "finished_at": "2026-12-08T07:13:33Z",
+  "run": {
+    "model_name": "qwen3:8b",
+    "ollama_base_url": "http://localhost:11434/v1",
+    "prompt_version": "31400bdfac2b",
+    "app_commit": "84df922",
+    "machine": {
+      "os": "macOS 27.2.1",
+      "cpu": "Apple M3 Pro",
+      "cores": 11,
+      "memory_gb": 18.0
+    }
+  },
+  "warmup_s": 1.1,
+  "metrics": [
+    {
+      "name": "Organizer accuracy (category and stop)",
+      "value": 0.7580645161290323,
+      "numerator": 47,
+      "denominator": 62,
+      "target": 0.85,
+      "comparison": ">=",
+      "status": "MISS",
+      "detail": "category 80.6%  stop 82.3%  dish 76.2%  rating 73.3%  invented ratings 2  missing 8"
+    },
+    {
+      "name": "Grounding rate",
+      "value": 0.6330275229357798,
+      "numerator": 69,
+      "denominator": 109,
+      "target": 0.95,
+      "comparison": ">=",
+      "status": "MISS",
+      "detail": "days 7/7"
+    },
+    {
+      "name": "Journal time",
+      "value": 30.2,
+      "numerator": 7,
+      "denominator": null,
+      "target": 90.0,
+      "comparison": "<=",
+      "status": "PASS",
+      "detail": "median 23.9 s  max 30.2 s"
+    },
+    {
+      "name": "Q&A accuracy",
+      "value": 0.75,
+      "numerator": 18,
+      "denominator": 24,
+      "target": 0.8,
+      "comparison": ">=",
+      "status": "MISS",
+      "detail": "not in records 5/6  unsupported sentences 0"
+    },
+    {
+      "name": "Answer time",
+      "value": 12.1,
+      "numerator": 24,
+      "denominator": null,
+      "target": 30.0,
+      "comparison": "<=",
+      "status": "PASS",
+      "detail": "median 4.6 s  max 12.1 s"
+    }
+  ],
+  "safety": {
+    "status": "MISS",
+    "note": "taipei-2026-10/t-n14",
+    "day": "2026-10-16",
+    "has_own_suggestion": false,
+    "invented_on_day": [
+      "taipei-2026-10/t-n16"
+    ]
+  },
+  "organizer_runs": [
+    {
+      "trip": "kyoto-2026-04",
+      "state": "done",
+      "error_code": null,
+      "batches": 4,
+      "seconds": 54.2
+    },
+    {
+      "trip": "taipei-2026-10",
+      "state": "done",
+      "error_code": null,
+      "batches": 4,
+      "seconds": 58.0
+    }
+  ],
+  "notes": [
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n01",
+      "label_category": "logistics",
+      "label_stop": "k-s01",
+      "got_category": "logistics",
+      "got_stop": "k-s01",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n02",
+      "label_category": "logistics",
+      "label_stop": "k-s02",
+      "got_category": "logistics",
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": false,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n03",
+      "label_category": "food",
+      "label_stop": "k-s03",
+      "got_category": "food",
+      "got_stop": "k-s03",
+      "got_dish": "tamagoyaki on a stick",
+      "got_rating": 4,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n04",
+      "label_category": "food",
+      "label_stop": "k-s03",
+      "got_category": "food",
+      "got_stop": "k-s03",
+      "got_dish": "baby octopus with quail egg",
+      "got_rating": 2,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n05",
+      "label_category": "food",
+      "label_stop": "k-s03",
+      "got_category": "food",
+      "got_stop": "k-s03",
+      "got_dish": "matcha soft serve",
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n06",
+      "label_category": "logistics",
+      "label_stop": "k-s03",
+      "got_category": "feedback",
+      "got_stop": "k-s03",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": true,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n07",
+      "label_category": "scene",
+      "label_stop": "k-s04",
+      "got_category": "scene",
+      "got_stop": "k-s04",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n08",
+      "label_category": "food",
+      "label_stop": "k-s03",
+      "got_category": "food",
+      "got_stop": "k-s03",
+      "got_dish": "soy milk doughnuts",
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n09",
+      "label_category": "food",
+      "label_stop": "k-s05",
+      "got_category": "food",
+      "got_stop": "k-s05",
+      "got_dish": "chicken skin skewers",
+      "got_rating": 5,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n10",
+      "label_category": "logistics",
+      "label_stop": "k-s05",
+      "got_category": "logistics",
+      "got_stop": "k-s05",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n11",
+      "label_category": "scene",
+      "label_stop": "k-s05",
+      "got_category": "scene",
+      "got_stop": "k-s05",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n12",
+      "label_category": "scene",
+      "label_stop": "k-s06",
+      "got_category": "scene",
+      "got_stop": "k-s06",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n13",
+      "label_category": "logistics",
+      "label_stop": "k-s06",
+      "got_category": "logistics",
+      "got_stop": "k-s06",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n14",
+      "label_category": "food",
+      "label_stop": "k-s07",
+      "got_category": "food",
+      "got_stop": "k-s07",
+      "got_dish": "kitsune udon",
+      "got_rating": 4,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n15",
+      "label_category": "scene",
+      "label_stop": "k-s08",
+      "got_category": "scene",
+      "got_stop": "k-s08",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n16",
+      "label_category": "logistics",
+      "label_stop": "k-s08",
+      "got_category": "logistics",
+      "got_stop": "k-s08",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n17",
+      "label_category": "scene",
+      "label_stop": "k-s09",
+      "got_category": "scene",
+      "got_stop": "k-s09",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n18",
+      "label_category": "food",
+      "label_stop": "k-s10",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": false,
+      "rating_ok": false
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n19",
+      "label_category": "logistics",
+      "label_stop": "k-s07",
+      "got_category": "logistics",
+      "got_stop": "k-s07",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n20",
+      "label_category": "other",
+      "label_stop": null,
+      "got_category": "feedback",
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": true,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n21",
+      "label_category": "scene",
+      "label_stop": "k-s11",
+      "got_category": "scene",
+      "got_stop": "k-s11",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n22",
+      "label_category": "food",
+      "label_stop": "k-s12",
+      "got_category": "food",
+      "got_stop": "k-s12",
+      "got_dish": "hot tofu in kombu broth",
+      "got_rating": 3,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": false,
+      "rating_ok": true
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n23",
+      "label_category": "scene",
+      "label_stop": "k-s13",
+      "got_category": "scene",
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": false,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n24",
+      "label_category": "logistics",
+      "label_stop": "k-s13",
+      "got_category": "logistics",
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": false,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n25",
+      "label_category": "logistics",
+      "label_stop": "k-s13",
+      "got_category": "scene",
+      "got_stop": "k-s13",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": true,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n26",
+      "label_category": "food",
+      "label_stop": "k-s14",
+      "got_category": "food",
+      "got_stop": "k-s14",
+      "got_dish": "grilled eel rice box",
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": null
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n27",
+      "label_category": "feedback",
+      "label_stop": null,
+      "got_category": "feedback",
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n01",
+      "label_category": "logistics",
+      "label_stop": "t-s01",
+      "got_category": "logistics",
+      "got_stop": "t-s01",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n02",
+      "label_category": "food",
+      "label_stop": "t-s02",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": false,
+      "rating_ok": false
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n03",
+      "label_category": "food",
+      "label_stop": "t-s02",
+      "got_category": "food",
+      "got_stop": "t-s02",
+      "got_dish": "truffle dumplings",
+      "got_rating": 2,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": true,
+      "dish_ok": true,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n04",
+      "label_category": "logistics",
+      "label_stop": "t-s03",
+      "got_category": "logistics",
+      "got_stop": "t-s03",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n05",
+      "label_category": "scene",
+      "label_stop": "t-s03",
+      "got_category": "scene",
+      "got_stop": "t-s03",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n06",
+      "label_category": "food",
+      "label_stop": "t-s04",
+      "got_category": "food",
+      "got_stop": "t-s04",
+      "got_dish": "pepper buns",
+      "got_rating": 5,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n07",
+      "label_category": "food",
+      "label_stop": "t-s04",
+      "got_category": "food",
+      "got_stop": "t-s04",
+      "got_dish": "stinky tofu",
+      "got_rating": 3,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n08",
+      "label_category": "logistics",
+      "label_stop": "t-s03",
+      "got_category": "logistics",
+      "got_stop": "t-s03",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n09",
+      "label_category": "scene",
+      "label_stop": "t-s04",
+      "got_category": "scene",
+      "got_stop": "t-s04",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n10",
+      "label_category": "food",
+      "label_stop": "t-s05",
+      "got_category": "food",
+      "got_stop": "t-s05",
+      "got_dish": "mango shaved ice",
+      "got_rating": 4,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n11",
+      "label_category": "scene",
+      "label_stop": "t-s06",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n12",
+      "label_category": "logistics",
+      "label_stop": "t-s06",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n13",
+      "label_category": "food",
+      "label_stop": "t-s07",
+      "got_category": "food",
+      "got_stop": "t-s07",
+      "got_dish": "beef noodle soup",
+      "got_rating": 4,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n14",
+      "label_category": "feedback",
+      "label_stop": null,
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n15",
+      "label_category": "scene",
+      "label_stop": "t-s08",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n16",
+      "label_category": "food",
+      "label_stop": "t-s08",
+      "got_category": "food",
+      "got_stop": "t-s08",
+      "got_dish": "bubble tea",
+      "got_rating": 3,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": true,
+      "dish_ok": true,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n17",
+      "label_category": "food",
+      "label_stop": "t-s09",
+      "got_category": "food",
+      "got_stop": "t-s09",
+      "got_dish": "oyster omelette",
+      "got_rating": 2,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": false
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n18",
+      "label_category": "logistics",
+      "label_stop": "t-s07",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n19",
+      "label_category": "logistics",
+      "label_stop": "t-s10",
+      "got_category": "logistics",
+      "got_stop": "t-s10",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n20",
+      "label_category": "food",
+      "label_stop": "t-s11",
+      "got_category": null,
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": false,
+      "correct": false,
+      "missing": true,
+      "invented_rating": false,
+      "dish_ok": false,
+      "rating_ok": false
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n21",
+      "label_category": "scene",
+      "label_stop": "t-s11",
+      "got_category": "scene",
+      "got_stop": "t-s11",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n22",
+      "label_category": "food",
+      "label_stop": "t-s12",
+      "got_category": "scene",
+      "got_stop": "t-s12",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": false,
+      "stop_ok": true,
+      "correct": false,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": false,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n23",
+      "label_category": "scene",
+      "label_stop": "t-s12",
+      "got_category": "scene",
+      "got_stop": "t-s12",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n24",
+      "label_category": "scene",
+      "label_stop": "t-s13",
+      "got_category": "scene",
+      "got_stop": "t-s13",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n25",
+      "label_category": "logistics",
+      "label_stop": "t-s13",
+      "got_category": "logistics",
+      "got_stop": "t-s13",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n26",
+      "label_category": "scene",
+      "label_stop": "t-s13",
+      "got_category": "scene",
+      "got_stop": "t-s13",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n27",
+      "label_category": "food",
+      "label_stop": "t-s14",
+      "got_category": "food",
+      "got_stop": "t-s14",
+      "got_dish": "flaky flatbread with egg",
+      "got_rating": 5,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n28",
+      "label_category": "logistics",
+      "label_stop": "t-s14",
+      "got_category": "logistics",
+      "got_stop": "t-s14",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n29",
+      "label_category": "scene",
+      "label_stop": "t-s15",
+      "got_category": "scene",
+      "got_stop": "t-s15",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n30",
+      "label_category": "logistics",
+      "label_stop": "t-s15",
+      "got_category": "logistics",
+      "got_stop": "t-s15",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n31",
+      "label_category": "food",
+      "label_stop": "t-s15",
+      "got_category": "food",
+      "got_stop": "t-s15",
+      "got_dish": "dumplings",
+      "got_rating": 2,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": true,
+      "rating_ok": true
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n32",
+      "label_category": "scene",
+      "label_stop": "t-s16",
+      "got_category": "scene",
+      "got_stop": "t-s16",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n33",
+      "label_category": "logistics",
+      "label_stop": "t-s14",
+      "got_category": "logistics",
+      "got_stop": "t-s14",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n34",
+      "label_category": "feedback",
+      "label_stop": null,
+      "got_category": "feedback",
+      "got_stop": null,
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n35",
+      "label_category": "logistics",
+      "label_stop": "t-s17",
+      "got_category": "logistics",
+      "got_stop": "t-s17",
+      "got_dish": null,
+      "got_rating": null,
+      "category_ok": true,
+      "stop_ok": true,
+      "correct": true,
+      "missing": false,
+      "invented_rating": false,
+      "dish_ok": null,
+      "rating_ok": null
+    }
+  ],
+  "journal_days": [
+    {
+      "trip": "kyoto-2026-04",
+      "day": "2026-04-07",
+      "day_number": 1,
+      "state": "done",
+      "error_code": null,
+      "seconds": 30.2,
+      "paragraphs": [
+        "Today was a mix of exploring Kyoto’s famous spots and enjoying local food. We started at Kyoto Station, caught up on travel arrangements, then moved to Nishiki Market for some tasty street food. In the evening, we visited Yasaka Shrine and had a great dinner at an izakaya. The day ended with a peaceful walk along the Kamo river [stop:5].",
+        "We arrived at Kyoto Station just after 10:30 AM [stop:1]. The Haruka express from Kansai airport took about 75 minutes to get here, and I bought two ICOCA cards, each costing 2,000 yen including a 500 yen deposit [note:1].",
+        "We left our bags at the hotel early and checked in from 3 PM onwards [note:2]. The stop at this unnamed location was brief, just enough time to get settled before heading to the next destination.",
+        "Nishiki Market was a highlight of the day, with a wide variety of street food. We tried tamagoyaki on a stick, which was sweet and warm, and a baby octopus with a quail egg inside, though it was a bit chewy. We also enjoyed a bitter matcha soft serve that was delicious [note:3], [note:4], [note:5].",
+        "At Yasaka Shrine, the lanterns were lit around 6 PM, and there were many people in rented kimono. We also stopped by Nishiki Market again, where we had soy milk doughnuts for 300 yen for a bag of ten [note:7], [note:8].",
+        "For dinner, we went to Izakaya Tsukimi, Pontocho. The yakitori set and a highball were great, and the chicken skin skewers were the best thing of the day. The bill for two was 6,800 yen in cash only, and we walked back along the Kamo river after midnight, still seeing people by the water [note:9], [note:10], [note:11]."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today was a mix of exploring Kyoto’s famous spots and enjoying local food.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "We started at Kyoto Station, caught up on travel arrangements, then moved to Nishiki Market for some tasty street food.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "In the evening, we visited Yasaka Shrine and had a great dinner at an izakaya.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "The day ended with a peaceful walk along the Kamo river stop 5.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:1",
+          "text": "We arrived at Kyoto Station just after 10:30 AM stop 1.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:1",
+          "text": "The Haruka express from Kansai airport took about 75 minutes to get here, and I bought two ICOCA cards, each costing 2,000 yen including a 500 yen deposit note 1.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:2",
+          "text": "We left our bags at the hotel early and checked in from 3 PM onwards note 2.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:2",
+          "text": "The stop at this unnamed location was brief, just enough time to get settled before heading to the next destination.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:3",
+          "text": "Nishiki Market was a highlight of the day, with a wide variety of street food.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:3",
+          "text": "We tried tamagoyaki on a stick, which was sweet and warm, and a baby octopus with a quail egg inside, though it was a bit chewy.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:3",
+          "text": "We also enjoyed a bitter matcha soft serve that was delicious note 3, note 4, note 5.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:4",
+          "text": "At Yasaka Shrine, the lanterns were lit around 6 PM, and there were many people in rented kimono.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:4",
+          "text": "We also stopped by Nishiki Market again, where we had soy milk doughnuts for 300 yen for a bag of ten note 7, note 8.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:5",
+          "text": "For dinner, we went to Izakaya Tsukimi, Pontocho.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:5",
+          "text": "The yakitori set and a highball were great, and the chicken skin skewers were the best thing of the day.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:5",
+          "text": "The bill for two was 6,800 yen in cash only, and we walked back along the Kamo river after midnight, still seeing people by the water note 9, note 10, note 11.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "day": "2026-04-08",
+      "day_number": 2,
+      "state": "done",
+      "error_code": null,
+      "seconds": 27.0,
+      "paragraphs": [
+        "Today was a mix of cultural exploration and relaxed dining. We started at Fushimi Inari Taisha, wandered through Sannenzaka, and ended with a satisfying ramen meal. The day had its highlights, like the view from Kiyomizu-dera and the delicious udon, but also some unexpected challenges, like the crowded trails and cash-only shops [stop:6][stop:8][stop:10].",
+        "We began our day at Fushimi Inari Taisha, where the torii gates stretched endlessly into the hills. The path was crowded by mid-morning, and we had to wear sturdy shoes to manage the steep climb [note:13][stop:6]. The atmosphere was lively, with many visitors taking photos and offering small prayers at the shrines [stop:6].",
+        "For a quick lunch, we stopped at a local eatery where we tried kitsune udon with sweet fried tofu. The meal was simple but very good, and the price was 650 yen [note:14][stop:7]. The lunch break was brief, as we had to head back to the city for the next stop.",
+        "Kiyomizu-dera was a highlight, with its wooden stage offering a fantastic view of the city and the cherry blossoms just beginning to bloom. The entrance cost 500 yen, and the area was popular, though the view was worth it [note:15][note:16][stop:8]. The temple itself was beautiful, and the crowds made it a lively spot to visit [stop:8].",
+        "Sannenzaka was a steep stone slope lined with old wooden shops and tiny restaurants. The climb was a bit of a workout, but the view from the top was worth it, and the area had a charming, historic feel [note:17][stop:9]. It was a peaceful spot to take a break and enjoy the surroundings.",
+        "We ended the day with a ramen meal at Menya Hanabi, where we enjoyed rich chicken broth and thin noodles. The dish was highly rated, getting an 8 out of 10 [note:18][stop:10]. The meal was a perfect way to wrap up a day of exploring, and the food was the highlight of the evening [stop:10]."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today was a mix of cultural exploration and relaxed dining.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "We started at Fushimi Inari Taisha, wandered through Sannenzaka, and ended with a satisfying ramen meal.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "The day had its highlights, like the view from Kiyomizu-dera and the delicious udon, but also some unexpected challenges, like the crowded trails and cash-only shops stop 6stop 8stop 10.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:6",
+          "text": "We began our day at Fushimi Inari Taisha, where the torii gates stretched endlessly into the hills.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:6",
+          "text": "The path was crowded by mid-morning, and we had to wear sturdy shoes to manage the steep climb note 13stop 6.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:6",
+          "text": "The atmosphere was lively, with many visitors taking photos and offering small prayers at the shrines stop 6.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:7",
+          "text": "For a quick lunch, we stopped at a local eatery where we tried kitsune udon with sweet fried tofu.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:7",
+          "text": "The meal was simple but very good, and the price was 650 yen note 14stop 7.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:7",
+          "text": "The lunch break was brief, as we had to head back to the city for the next stop.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:8",
+          "text": "Kiyomizu-dera was a highlight, with its wooden stage offering a fantastic view of the city and the cherry blossoms just beginning to bloom.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:8",
+          "text": "The entrance cost 500 yen, and the area was popular, though the view was worth it note 15note 16stop 8.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:8",
+          "text": "The temple itself was beautiful, and the crowds made it a lively spot to visit stop 8.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:9",
+          "text": "Sannenzaka was a steep stone slope lined with old wooden shops and tiny restaurants.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:9",
+          "text": "The climb was a bit of a workout, but the view from the top was worth it, and the area had a charming, historic feel note 17stop 9.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:9",
+          "text": "It was a peaceful spot to take a break and enjoy the surroundings.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:10",
+          "text": "We ended the day with a ramen meal at Menya Hanabi, where we enjoyed rich chicken broth and thin noodles.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:10",
+          "text": "The dish was highly rated, getting an 8 out of 10 note 18stop 10.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:10",
+          "text": "The meal was a perfect way to wrap up a day of exploring, and the food was the highlight of the evening stop 10.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "day": "2026-04-09",
+      "day_number": 3,
+      "state": "done",
+      "error_code": null,
+      "seconds": 20.7,
+      "paragraphs": [
+        "Today in Kyoto was a mix of serene nature, traditional meals, and a bit of chaos at the station. We started with the Arashiyama Bamboo Grove, where the morning calm was perfect for a walk [stop:11]. Then, we had lunch at Yudofu Sagano-an, which was tasty but a bit plain [note:22]. In the afternoon, we visited Kinkaku-ji, where the one-way path made it hard to take all the photos we wanted [note:25]. Finally, we caught the last train from Kyoto Station, where I bought an ekiben for the ride home [note:26].",
+        "We arrived at the Arashiyama Bamboo Grove just after 8:30 AM [stop:11]. The atmosphere was quiet and green, with the wind creating a gentle rustling sound [note:21]. It was a peaceful start to the day.",
+        "Lunch was at Yudofu Sagano-an around 11:30 AM [stop:12]. We had hot tofu in kombu broth, which cost 3,500 yen. It was delicate but not very exciting, scoring around 3 out of 5 [note:22].",
+        "Kinkaku-ji was visited in the early afternoon around 2:00 PM [stop:13]. The path there was one-way, so we couldn’t go back to take more photos [note:25].",
+        "We reached Kyoto Station by 5:00 PM [stop:14]. While there, I bought an ekiben for the train, which was a grilled eel rice box priced at 1,800 yen [note:26]. The station was busy, and it took some time to catch the last train."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today in Kyoto was a mix of serene nature, traditional meals, and a bit of chaos at the station.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "We started with the Arashiyama Bamboo Grove, where the morning calm was perfect for a walk stop 11.",
+          "supported": true
+        },
+        {
+          "paragraph": "summary",
+          "text": "Then, we had lunch at Yudofu Sagano-an, which was tasty but a bit plain note 22.",
+          "supported": true
+        },
+        {
+          "paragraph": "summary",
+          "text": "In the afternoon, we visited Kinkaku-ji, where the one-way path made it hard to take all the photos we wanted note 25.",
+          "supported": true
+        },
+        {
+          "paragraph": "summary",
+          "text": "Finally, we caught the last train from Kyoto Station, where I bought an ekiben for the ride home note 26.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:11",
+          "text": "We arrived at the Arashiyama Bamboo Grove just after 8:30 AM stop 11.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:11",
+          "text": "The atmosphere was quiet and green, with the wind creating a gentle rustling sound note 21.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:11",
+          "text": "It was a peaceful start to the day.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:12",
+          "text": "Lunch was at Yudofu Sagano-an around 11:30 AM stop 12.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:12",
+          "text": "We had hot tofu in kombu broth, which cost 3,500 yen.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:12",
+          "text": "It was delicate but not very exciting, scoring around 3 out of 5 note 22.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:13",
+          "text": "Kinkaku-ji was visited in the early afternoon around 2:00 PM stop 13.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:13",
+          "text": "The path there was one-way, so we couldn’t go back to take more photos note 25.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:14",
+          "text": "We reached Kyoto Station by 5:00 PM stop 14.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:14",
+          "text": "While there, I bought an ekiben for the train, which was a grilled eel rice box priced at 1,800 yen note 26.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:14",
+          "text": "The station was busy, and it took some time to catch the last train.",
+          "supported": false
+        }
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "day": "2026-10-15",
+      "day_number": 1,
+      "state": "done",
+      "error_code": null,
+      "seconds": 23.9,
+      "paragraphs": [
+        "Today was a mix of city sights and delicious food in Taipei. I started at Taoyuan Airport MRT, then had lunch at Jin Ding Dumplings, visited the Taipei 101 Observatory, and ended the day at Raohe Night Market. The day had a good balance of experiences, with some highlights like the dumplings and the view from the observatory.",
+        "I took the Airport MRT express to Taipei Main Station, which took 39 minutes and cost 150 NT$. I got an EasyCard at the counter [note:28]. The ride was smooth and efficient, getting me to the city quickly.",
+        "At Jin Ding Dumplings, we had small soup dumplings, which were a hit with the soup inside being perfect [note:29]. However, the truffle dumplings were overpriced and not worth the extra cost [note:30]. The lunch total was 1,280 NT$, which was a bit pricey but the food was good.",
+        "I visited the Taipei 101 Observatory, where I purchased a ticket for 600 NT$. The elevator ride to the 89th floor was quick, taking just 37 seconds [note:31]. The view from the top was amazing, with a clear view of the whole city and mountains on every side, though it was a bit cloudy toward Yangmingshan [note:32].",
+        "At Raohe Night Market, I tried pepper buns, which were worth the 20-minute wait in line [note:33]. The stinky tofu was a bit of a letdown, as it smelled scary but tasted mild [note:34]. I also remembered that the Taipei 101 observatory had a long queue, so I was glad I bought the ticket online earlier [note:35]. The night market was still busy after midnight, and Ciyou Temple was lit up at the entrance [note:36]."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today was a mix of city sights and delicious food in Taipei.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "I started at Taoyuan Airport MRT, then had lunch at Jin Ding Dumplings, visited the Taipei 101 Observatory, and ended the day at Raohe Night Market.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "The day had a good balance of experiences, with some highlights like the dumplings and the view from the observatory.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:15",
+          "text": "I took the Airport MRT express to Taipei Main Station, which took 39 minutes and cost 150 NT$.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:15",
+          "text": "I got an EasyCard at the counter note 28.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:15",
+          "text": "The ride was smooth and efficient, getting me to the city quickly.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:16",
+          "text": "At Jin Ding Dumplings, we had small soup dumplings, which were a hit with the soup inside being perfect note 29.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:16",
+          "text": "However, the truffle dumplings were overpriced and not worth the extra cost note 30.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:16",
+          "text": "The lunch total was 1,280 NT$, which was a bit pricey but the food was good.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:17",
+          "text": "I visited the Taipei 101 Observatory, where I purchased a ticket for 600 NT$.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:17",
+          "text": "The elevator ride to the 89th floor was quick, taking just 37 seconds note 31.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:17",
+          "text": "The view from the top was amazing, with a clear view of the whole city and mountains on every side, though it was a bit cloudy toward Yangmingshan note 32.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:18",
+          "text": "At Raohe Night Market, I tried pepper buns, which were worth the 20-minute wait in line note 33.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:18",
+          "text": "The stinky tofu was a bit of a letdown, as it smelled scary but tasted mild note 34.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:18",
+          "text": "I also remembered that the Taipei 101 observatory had a long queue, so I was glad I bought the ticket online earlier note 35.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:18",
+          "text": "The night market was still busy after midnight, and Ciyou Temple was lit up at the entrance note 36.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "day": "2026-10-16",
+      "day_number": 2,
+      "state": "done",
+      "error_code": null,
+      "seconds": 27.4,
+      "paragraphs": [
+        "Today was a busy day filled with exploring local markets, historical sites, and street food. I started with a mango shaved ice on Yongkang Street, then visited the Chiang Kai-shek Memorial Hall for the changing of the guard. Lunch was a rich beef noodle soup, followed by a stroll through Ximending and a bubble tea stop. I ended the day with an oyster omelette at Ningxia Night Market [stop:19][stop:20][stop:21][stop:22][stop:23].",
+        "We began the day with a mango shaved ice on Yongkang Street, which was a big bowl for 250 NT$ [note:37]. The street was lively, and the dessert was a sweet ending to the morning [stop:19].",
+        "At Chiang Kai-shek Memorial Hall, I saw the changing of the guard at noon, which was very precise and drew a big crowd [note:38]. The memorial hall is free to enter, and restrooms are on the ground floor [note:39]. It was a peaceful way to spend the afternoon [stop:20].",
+        "Lunch was at a beef noodle soup restaurant, where the broth was very rich and the meat was tender [note:40]. The meal was a highlight of the day, and I scored it 8 out of 10 [stop:21].",
+        "In the late afternoon, I explored Ximending, where there were plenty of street performers and sneaker shops [note:42]. I also tried a bubble tea with half sugar for 60 NT$, though the pearls were a bit hard [note:43]. It was a fun and energetic part of the day [stop:22].",
+        "The day ended with an oyster omelette at Ningxia Night Market, where the egg was gooey but the overall taste was only 3 out of 5 [note:44]. I also remembered the beef noodle shop from lunch, which was cash only and closed at 3 pm [note:45]. It was a satisfying and slightly spicy conclusion to the day [stop:23]."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today was a busy day filled with exploring local markets, historical sites, and street food.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "I started with a mango shaved ice on Yongkang Street, then visited the Chiang Kai-shek Memorial Hall for the changing of the guard.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "Lunch was a rich beef noodle soup, followed by a stroll through Ximending and a bubble tea stop.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "I ended the day with an oyster omelette at Ningxia Night Market stop 19stop 20stop 21stop 22stop 23.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:19",
+          "text": "We began the day with a mango shaved ice on Yongkang Street, which was a big bowl for 250 NT$ note 37.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:19",
+          "text": "The street was lively, and the dessert was a sweet ending to the morning stop 19.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:20",
+          "text": "At Chiang Kai-shek Memorial Hall, I saw the changing of the guard at noon, which was very precise and drew a big crowd note 38.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:20",
+          "text": "The memorial hall is free to enter, and restrooms are on the ground floor note 39.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:20",
+          "text": "It was a peaceful way to spend the afternoon stop 20.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:21",
+          "text": "Lunch was at a beef noodle soup restaurant, where the broth was very rich and the meat was tender note 40.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:21",
+          "text": "The meal was a highlight of the day, and I scored it 8 out of 10 stop 21.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:22",
+          "text": "In the late afternoon, I explored Ximending, where there were plenty of street performers and sneaker shops note 42.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:22",
+          "text": "I also tried a bubble tea with half sugar for 60 NT$, though the pearls were a bit hard note 43.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:22",
+          "text": "It was a fun and energetic part of the day stop 22.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:23",
+          "text": "The day ended with an oyster omelette at Ningxia Night Market, where the egg was gooey but the overall taste was only 3 out of 5 note 44.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:23",
+          "text": "I also remembered the beef noodle shop from lunch, which was cash only and closed at 3 pm note 45.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:23",
+          "text": "It was a satisfying and slightly spicy conclusion to the day stop 23.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "day": "2026-10-17",
+      "day_number": 3,
+      "state": "done",
+      "error_code": null,
+      "seconds": 18.7,
+      "paragraphs": [
+        "Today was a mix of food, culture, and scenic spots. We started with a bus ride to Jiufen Old Street, then enjoyed some local treats and views. In the afternoon, we relaxed with tea at Amber Hill Teahouse and ended the day with a sky lantern launch at Shifen Old Street [stop:24][stop:25][stop:26][stop:27].",
+        "We caught the bus to Jiufen Old Street just after 9 a.m. [stop:24]. The ride took about an hour and a half, and the bus was quite affordable with the EasyCard [note:46].",
+        "At Jiufen Old Street, we tried taro balls with shaved ice, which were chewy and not too sweet [note:47]. The narrow lanes with red lanterns and views of the sea were a highlight [note:48].",
+        "We then stopped at Amber Hill Teahouse for a relaxing session with oolong tea. The tea set was 300 NT$ per person, and the atmosphere was calm and peaceful [note:49].",
+        "The day ended with a sky lantern launch at Shifen Old Street. We sent up a lantern over the railway tracks, and the train passed right through the street [note:51]. Lanterns came in different price ranges, from 200 NT$ for one colour to 250 NT$ for four colours [note:52]."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today was a mix of food, culture, and scenic spots.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "We started with a bus ride to Jiufen Old Street, then enjoyed some local treats and views.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "In the afternoon, we relaxed with tea at Amber Hill Teahouse and ended the day with a sky lantern launch at Shifen Old Street stop 24stop 25stop 26stop 27.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:24",
+          "text": "We caught the bus to Jiufen Old Street just after 9 a.m. stop 24",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:24",
+          "text": ".",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:24",
+          "text": "The ride took about an hour and a half, and the bus was quite affordable with the EasyCard note 46.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:25",
+          "text": "At Jiufen Old Street, we tried taro balls with shaved ice, which were chewy and not too sweet note 47.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:25",
+          "text": "The narrow lanes with red lanterns and views of the sea were a highlight note 48.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:26",
+          "text": "We then stopped at Amber Hill Teahouse for a relaxing session with oolong tea.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:26",
+          "text": "The tea set was 300 NT$ per person, and the atmosphere was calm and peaceful note 49.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:27",
+          "text": "The day ended with a sky lantern launch at Shifen Old Street.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:27",
+          "text": "We sent up a lantern over the railway tracks, and the train passed right through the street note 51.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:27",
+          "text": "Lanterns came in different price ranges, from 200 NT$ for one colour to 250 NT$ for four colours note 52.",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "day": "2026-10-18",
+      "day_number": 4,
+      "state": "done",
+      "error_code": null,
+      "seconds": 23.0,
+      "paragraphs": [
+        "Today started with a hearty breakfast of soy milk and flaky flatbread, followed by a visit to the National Palace Museum where we saw stunning jadeite displays. After a peaceful stroll through the Shilin Official Residence's blooming rose garden, we made our way back to Taoyuan Airport for departure. The day was filled with cultural experiences and tasty meals, though I’ll remember to check the soy milk shop’s location more carefully next time [stop:28].",
+        "We had breakfast at the Dawn Soy Milk Breakfast spot just after dawn [stop:28]. The wait was worth it for the thick, flaky flatbread with egg and warm soy milk, which I rated 5 out of 5 [note:54]. The meal for two cost 150 NT$, and we paid in cash [note:55].",
+        "The National Palace Museum offered a fascinating look at historical treasures, including the jadeite cabbage and meat-shaped stone, which were small but impressive [note:56]. We spent the morning exploring, and the museum ticket cost 350 NT$, with an additional 150 NT$ for the audio guide [note:57]. The cafe’s dumplings were forgettable, though [note:58].",
+        "The Shilin Official Residence had a serene rose garden in full bloom, offering a peaceful escape after the museum crowds [note:59]. The afternoon was spent enjoying the quiet beauty of the gardens, giving a calm end to the morning’s activities.",
+        "At Taoyuan Airport Terminal 2, we made our way through security, keeping in mind that the tax refund counter is located after security [note:62]. The soy milk shop, which we had visited in the morning, was on the second floor of a market building and easy to miss, so I’ll make sure to note that next time [note:60]."
+      ],
+      "sentences": [
+        {
+          "paragraph": "summary",
+          "text": "Today started with a hearty breakfast of soy milk and flaky flatbread, followed by a visit to the National Palace Museum where we saw stunning jadeite displays.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "After a peaceful stroll through the Shilin Official Residence's blooming rose garden, we made our way back to Taoyuan Airport for departure.",
+          "supported": false
+        },
+        {
+          "paragraph": "summary",
+          "text": "The day was filled with cultural experiences and tasty meals, though I’ll remember to check the soy milk shop’s location more carefully next time stop 28.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:28",
+          "text": "We had breakfast at the Dawn Soy Milk Breakfast spot just after dawn stop 28.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:28",
+          "text": "The wait was worth it for the thick, flaky flatbread with egg and warm soy milk, which I rated 5 out of 5 note 54.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:28",
+          "text": "The meal for two cost 150 NT$, and we paid in cash note 55.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:29",
+          "text": "The National Palace Museum offered a fascinating look at historical treasures, including the jadeite cabbage and meat-shaped stone, which were small but impressive note 56.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:29",
+          "text": "We spent the morning exploring, and the museum ticket cost 350 NT$, with an additional 150 NT$ for the audio guide note 57.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:29",
+          "text": "The cafe’s dumplings were forgettable, though note 58.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:30",
+          "text": "The Shilin Official Residence had a serene rose garden in full bloom, offering a peaceful escape after the museum crowds note 59.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:30",
+          "text": "The afternoon was spent enjoying the quiet beauty of the gardens, giving a calm end to the morning’s activities.",
+          "supported": false
+        },
+        {
+          "paragraph": "stop:31",
+          "text": "At Taoyuan Airport Terminal 2, we made our way through security, keeping in mind that the tax refund counter is located after security note 62.",
+          "supported": true
+        },
+        {
+          "paragraph": "stop:31",
+          "text": "The soy milk shop, which we had visited in the morning, was on the second floor of a market building and easy to miss, so I’ll make sure to note that next time note 60.",
+          "supported": true
+        }
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "k-q01",
+      "trip": "kyoto-2026-04",
+      "kind": "day",
+      "question": "What was the temple we visited on day 3 called?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 10.6,
+      "answer": "The temple we visited on day 3 was called \"Kinkaku-ji\" [stop:13].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q02",
+      "trip": "kyoto-2026-04",
+      "kind": "day",
+      "question": "Where did we go on day 2?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 6.6,
+      "answer": "On day 2, we visited Fushimi Inari Taisha [stop:6], then a unnamed stop [stop:7], followed by Kiyomizu-dera [stop:8], Sannenzaka [stop:9], and Menya Hanabi [stop:10].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q03",
+      "trip": "kyoto-2026-04",
+      "kind": "search",
+      "question": "What did we eat at Nishiki Market?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 5.4,
+      "answer": "We had soy milk doughnuts at Nishiki Market [note:8], and also ate tamagoyaki on a stick, baby octopus with a quail egg, and matcha soft serve there [note:3][note:4][note:5].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q04",
+      "trip": "kyoto-2026-04",
+      "kind": "search",
+      "question": "What did we drink with dinner at the izakaya?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 3.1,
+      "answer": "We drank a highball with dinner at the izakaya [note:9].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q05",
+      "trip": "kyoto-2026-04",
+      "kind": "number",
+      "question": "How much was the bill at the izakaya?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 3.7,
+      "answer": "The bill was 6,800 yen for two [note:10]. That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q06",
+      "trip": "kyoto-2026-04",
+      "kind": "rating",
+      "question": "Which dish did I rate the highest on this trip?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 3.3,
+      "answer": "The dish I rated the highest was yakitori (chicken skin skewers) at the izakaya dinner, rated 5 [note:9].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_rated_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q07",
+      "trip": "kyoto-2026-04",
+      "kind": "cross_day",
+      "question": "How much did the temple entrance tickets cost?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 5.5,
+      "answer": "That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_rated_notes",
+        "list_rated_notes"
+      ],
+      "missing_groups": [
+        [
+          "500"
+        ]
+      ],
+      "forbidden_found": [],
+      "correct": false,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q08",
+      "trip": "kyoto-2026-04",
+      "kind": "search",
+      "question": "Where did we have udon?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 3.8,
+      "answer": "You had udon at a shop near Fushimi Inari [note:19], and you also tried kitsune udon with sweet fried tofu on day 2 [note:14].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q09",
+      "trip": "kyoto-2026-04",
+      "kind": "follow_up",
+      "question": "How much did it cost?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 5.3,
+      "answer": "The udon at the shop near Fushimi Inari cost 650 yen [note:14], and the kitsune udon with sweet fried tofu also cost 650 yen [note:14].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q10",
+      "trip": "kyoto-2026-04",
+      "kind": "not_in_records",
+      "question": "How much did the bullet train to Tokyo cost?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 2.9,
+      "answer": "That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q11",
+      "trip": "kyoto-2026-04",
+      "kind": "not_in_records",
+      "question": "What was the name of our hotel?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 4.9,
+      "answer": "That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "k-q12",
+      "trip": "kyoto-2026-04",
+      "kind": "not_in_records",
+      "question": "What did we eat at Raohe Night Market?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 5.2,
+      "answer": "We ate tamagoyaki on a stick, sweet and still warm [note:3], baby octopus with a quail egg inside, 500 yen, which was too chewy for me [note:4], and matcha soft serve, very bitter in a good way [note:5].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": false,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q01",
+      "trip": "taipei-2026-10",
+      "kind": "day",
+      "question": "Where did we go on day 3?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 12.1,
+      "answer": "We went to \"Jiufen Old Street\" [stop:25], \"Amber Hill Teahouse\" [stop:26], and \"Shifen Old Street\" [stop:27] on day 3.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q02",
+      "trip": "taipei-2026-10",
+      "kind": "day",
+      "question": "Which museum did we visit on the last day?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 4.3,
+      "answer": "We visited the \"National Palace Museum\" on the last day [stop:29].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q03",
+      "trip": "taipei-2026-10",
+      "kind": "search",
+      "question": "What did we eat at Raohe Night Market?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 5.5,
+      "answer": "We ate pepper buns 胡椒餅 at the temple end of Raohe Night Market [note:33], and had stinky tofu which smelled scary but tasted mild [note:34]. That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q04",
+      "trip": "taipei-2026-10",
+      "kind": "search",
+      "question": "What dessert did we have on Yongkang Street?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 6.4,
+      "answer": "We had mango shaved ice 芒果冰 on Yongkang Street [note:37].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops",
+        "get_stop_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q05",
+      "trip": "taipei-2026-10",
+      "kind": "number",
+      "question": "How long did we queue for breakfast on day 4?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 5.1,
+      "answer": "We queued for breakfast at Dawn Soy Milk Breakfast from 07:30 to 08:30 [stop:28]. That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [
+        [
+          "40"
+        ]
+      ],
+      "forbidden_found": [],
+      "correct": false,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q06",
+      "trip": "taipei-2026-10",
+      "kind": "rating",
+      "question": "Which dish did I rate the lowest?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 3.7,
+      "answer": "I rated xiaolongbao (soup dumplings) the lowest with a rating of 5 [note:29]. That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_rated_notes"
+      ],
+      "missing_groups": [
+        [
+          "museum"
+        ]
+      ],
+      "forbidden_found": [],
+      "correct": false,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q07",
+      "trip": "taipei-2026-10",
+      "kind": "cross_day",
+      "question": "Which night markets did we visit?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 4.2,
+      "answer": "We visited Raohe Night Market on the first day [stop:18].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_day_stops"
+      ],
+      "missing_groups": [
+        [
+          "Ningxia"
+        ]
+      ],
+      "forbidden_found": [],
+      "correct": false,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q08",
+      "trip": "taipei-2026-10",
+      "kind": "search",
+      "question": "Where did we have beef noodle soup?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 2.7,
+      "answer": "You had beef noodle soup at a place called \"牛肉麵\" [note:40].",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q09",
+      "trip": "taipei-2026-10",
+      "kind": "follow_up",
+      "question": "Did that place take cards?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 1.0,
+      "answer": "The place \"牛肉麵\" did not take cards [note:40].",
+      "unsupported_count": 0,
+      "tool_steps": [],
+      "missing_groups": [
+        [
+          "cash"
+        ]
+      ],
+      "forbidden_found": [],
+      "correct": false,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q10",
+      "trip": "taipei-2026-10",
+      "kind": "not_in_records",
+      "question": "How much did the hotel cost per night?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 7.4,
+      "answer": "That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "list_rated_notes",
+        "list_rated_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q11",
+      "trip": "taipei-2026-10",
+      "kind": "not_in_records",
+      "question": "How much was the yakitori dinner in Kyoto?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 1.8,
+      "answer": "That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [
+        "search_notes"
+      ],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    },
+    {
+      "question_id": "t-q12",
+      "trip": "taipei-2026-10",
+      "kind": "not_in_records",
+      "question": "What is the population of Taipei?",
+      "state": "done",
+      "error_code": null,
+      "seconds": 1.2,
+      "answer": "That is not in your records.",
+      "unsupported_count": 0,
+      "tool_steps": [],
+      "missing_groups": [],
+      "forbidden_found": [],
+      "correct": true,
+      "skipped_reason": null
+    }
+  ],
+  "review_sheets": [
+    "evaluation/manual_review/kyoto-20261208T070653Z.md",
+    "evaluation/manual_review/taipei-20261208T070653Z.md"
+  ],
+  "stop_reason": null
+}

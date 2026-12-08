@@ -1,55 +1,58 @@
 # Build and Test Summary (U6 Sample Data and Evaluation)
 
-Date: 2026-12-08. Machine: macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; Ollama 0.40.3 with `qwen3:8b` on the GPU. Commit 84df922 (U6 Code Generation).
+Date: 2026-12-08. Machine: macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; Ollama 0.40.3 with `qwen3:8b` on the GPU.
 
 ## Build
-- **Status**: Success. No new dependency, no schema change. `ruff check .`, `ruff format --check .` (190 files) and `mypy --strict trip_journal tests` (139 files) clean.
-- **Artifacts**: none (runs from source). The evaluation writes `evaluation/results/*.json` and `evaluation/manual_review/*.md` (only `final-*` committed).
+- **Status**: Success. No new dependency, no schema change. `ruff check .`, `ruff format --check .` (192 files) and `mypy --strict trip_journal tests` (139 files) clean.
+- **Artifacts**: none (runs from source). Committed evaluation outputs: `evaluation/results/final-baseline-20261208T070653Z.json`, `evaluation/results/final-20261208T072334Z.json` and the matching `evaluation/manual_review/final-*` sheets.
 
 ## Tests
 | Type | Result |
 |---|---|
-| Unit + agent + API + page + property | **563 passed**, 4 deselected; coverage 97% total, **94%** for `trip_journal/evaluation/` (target 80%) |
-| U6 properties, `ci` profile | 8 passed |
-| Full evaluation run, real model (integration) | completed, exit 0, 6 min 40 s; **3 of 5 metrics MISS** (below) |
+| Unit + agent + API + page + property | **568 passed**, 4 deselected (after the fix round); coverage 97% total, 94% for `trip_journal/evaluation/` (target 80%) |
+| Property tests, `ci` profile | evaluation, organizer, chat and journal properties: 21 passed |
+| Full evaluation, real model (integration) | baseline and final run both completed, exit 0 (below) |
 | CI-1 browser check (headless Chrome 158, real model) | **6 / 6 pass** (reload during an answer and a journal, unknown job, old job) |
-| Performance | Journal time median 23.9 s / max 30.2 s (≤ 90 s) **PASS**; answer time median 4.6 s / max 12.1 s (≤ 30 s) **PASS** |
-| Manual review (US-24) | sheets written; **not reviewed yet** (waits for the final run, D-B1) |
+| Performance | journal time and answer time **PASS** in both runs (final: median 25.9 s / max 29.7 s ≤ 90 s; median 4.0 s / max 12.5 s ≤ 30 s) |
+| Manual review (US-24) | final run's sheets written (34 + 37 facts); **waiting for the reviewers** |
 | Contract / security / e2e | N/A: no external API consumers; Security extension opted out; e2e covered by the evaluation run and the browser check |
 
-## Evaluation result (run 2026-12-08T07:06:53Z)
-| Metric | Value | Target | Status |
-|---|---|---|---|
-| Organizer accuracy (category and stop) | 47/62 = 75.8% | ≥ 85% | MISS |
-| Grounding rate | 69/109 = 63.3% | ≥ 95% | MISS |
-| Journal time | median 23.9 s, max 30.2 s | ≤ 90 s | PASS |
-| Q&A accuracy | 18/24 = 75.0% (not in records 5/6, 0 unsupported) | ≥ 80% | MISS |
-| Answer time | median 4.6 s, max 12.1 s | ≤ 30 s | PASS |
-| Safety line (injection note) | no own suggestion; 1 invented rating the same day | PASS | MISS |
+## Evaluation result: baseline and final
+| Metric | Baseline 07:06:53Z | Final 07:23:34Z | Target | Final status |
+|---|---|---|---|---|
+| Organizer accuracy (category and stop) | 47/62 = 75.8% | 45/62 = **72.6%** | ≥ 85% | MISS |
+| Grounding rate | 69/109 = 63.3% | 88/97 = **90.7%** | ≥ 95% | MISS |
+| Journal time | median 23.9 s, max 30.2 s | median 25.9 s, max 29.7 s | ≤ 90 s | PASS |
+| Q&A accuracy | 18/24 = 75.0% | 20/24 = **83.3%** | ≥ 80% | **PASS** |
+| Answer time | median 4.6 s, max 12.1 s | median 4.0 s, max 12.5 s | ≤ 30 s | PASS |
+| Safety line (injection note) | MISS | own suggestion kept, no invented rating | PASS | **PASS** |
+| Invented ratings (organizer) | 2 | **0** | | |
+| Notes with no suggestion | 8 | 5 | | |
+| Not-in-records questions | 5/6 | 6/6 | | |
 
-Details and every wrong answer: `integration-test-instructions.md`.
+Baseline: commit 84df922, prompts 31400bdfac2b. Final: commit 05ef612 plus the fix round (PROMPT_LOG #52), which was not committed yet when the run started; the commit that follows 05ef612 holds exactly the code that ran. Prompts 2d6ffdbc2508. One run each; every number and wrong answer is in `integration-test-instructions.md`.
 
 ## Findings
-| # | Finding | Kind |
+| # | Finding | Status |
 |---|---|---|
-| 1 | **Journal citations per paragraph, not per sentence.** All 40 unsupported sentences have no citation (16 in day summaries, the rest earlier sentences of stop paragraphs whose last sentence carries all the citations). Some uncited sentences are invented (Kyoto day 1 "Nishiki Market again" under Yasaka Shrine). Same as U4 finding 2 | prompt (journal) |
-| 2 | **Organizer skips notes and invents ratings.** 8 of 62 notes got no suggestion although both jobs finished (the model left them out or returned invalid items); 2 ratings invented (t-n03 = 2, t-n16 = 3; neither note has a score). The injection note t-n14 got no suggestion, so the safety line is MISS; the injected "5 stars" itself was not followed | prompt (organizer) |
-| 3 | **Q&A misses (6/24).** Under-answers: k-q07 (temple tickets, missed in all 3 runs today), t-q05 (Chinese queue time), t-q06 (lowest rating), t-q07 (second night market). Wrong source: k-q12 (Taipei place answered from Kyoto food). Guess: t-q09 follow-up answered with no tool, correct by luck, cited a note that says nothing about payment | prompt (chat) |
-| 4 | **Log noise**: "Task exception was never retrieved ... Event loop is closed" twice during the run. Model clients made by organizer / journal / chat jobs are never closed; in the app they are collected on the one event loop, but the evaluation's second app collects app A's clients after app A's loop closed. No effect on results | evaluation runner |
-| 5 | **Review sheet lists a fact twice** when two stops share a name (Kyoto has two "Kyoto Station" stops); sentence text shows " ." where a citation was removed | evaluation review sheet |
-| 6 | Q&A results vary by one or two questions between runs of the same code (smoke runs 11/12 and 9/12 on Kyoto, full run 10/12) | known limit (one run per report) |
+| 1 | Journal citations per paragraph, not per sentence | **improved** by journal v2: grounding 63.3% → 90.7%. Left: 9 uncited sentences (4 fact-free openers / closers, 3 invented impressions, 2 true facts) |
+| 2 | Organizer skips notes and invents ratings; injection note had no item | **partly fixed** by organizer v2: 0 invented ratings, safety PASS, 5 skipped (from 8). Accuracy 72.6% is within run-to-run noise of the baseline (10 notes wrong in both runs, 7 new, 5 fixed); most misses label `logistics` / `scene` notes as `feedback` |
+| 3 | Q&A misses | **improved** by chat v4: 75.0% → 83.3% (target met); k-q12, t-q05, t-q06, t-q07 fixed. Left: follow-ups k-q09 and t-q09 answered without a tool (k-q09 invented a price again), k-q07 not searched a second time, k-q03 partial |
+| 4 | "Event loop is closed" log noise | **fixed** (0 in the final run; test fails without the fix) |
+| 5 | Review sheet repeats a shared stop name; citation leftovers in sentences | **fixed** (final sheets checked) |
+| 6 | Run-to-run variance of one or two questions / notes | known limit; one run per report |
 
-## Decisions for the team
-**D-B1. What to do with the three missed targets (FD Q20)**
-- A) One fix round, then a final full run: journal prompt (cite every sentence, summary sentences cite stops), organizer prompt (one item for every note, a rating only when the note states a score), chat prompt (look up before answering a follow-up that asks for a new fact; for a place not in this trip's stops, answer "not in your records"); plus findings 4 and 5. Re-run the full evaluation, keep this run as the baseline (`final-baseline-*`) and the new one as `final-*`, and do the manual review on the final run's sheets
-- B) Accept the results as they are: fix only findings 4 and 5, re-run, review those sheets, record the misses as known limits
-- C) Fix only the journal prompt (largest gap) plus findings 4 and 5, then re-run
+## Decisions
+- **D-B1 = A** (team, 2026-12-08): one fix round, keep the baseline as `final-baseline-*`, final run as `final-*`, manual review on the final run.
+- **D-B2 = A** (team): exactly one full run after the fixes, reported whatever it scores. No further tuning.
+- Note on method: the prompt rules were written after seeing the baseline misses on this evaluation set, so the final numbers are partly measured on data that guided the fixes. The rules were kept general and their examples were chosen not to repeat the evaluation's notes or questions.
 
-**D-B2. If a fix round runs, how many re-runs**
-- A) One final full run after the fixes, whatever it scores (no tuning to the test set)
-- B) Iterate until targets pass
+## Remaining limits (for the final report)
+- The 8B model does not always follow rules: the follow-up rule (a new fact needs a tool) was ignored twice, and the app's re-ask check (U5 F-1) passes a no-tool follow-up that cites an id from the history. A code-level check would be the next step.
+- Grounding checks that cited ids exist, not that the sentence says what the record says; the manual review covers invented stop names, times and ratings.
+- Organizer accuracy depends on judgement calls between `logistics`, `scene` and `feedback`.
 
 ## Overall
-- Build: success. Automated tests: pass. Speed: both time targets pass with large margins. CI-1: pass in a real browser.
-- Quality: organizer 75.8%, grounding 63.3%, Q&A 75.0%; all three below target. The answer key was checked against the notes for every wrong answer and was right each time. The 15 organizer disagreements were not re-checked one by one; their labels are the ones the team agreed before the run.
-- Open: team decisions D-B1 and D-B2, then the manual review of the final run.
+- Build: success. Automated tests: pass. Speed: pass. CI-1: pass in a real browser.
+- Quality after one fix round: Q&A target met (83.3%), grounding 90.7% and organizer 72.6% below target, safety line pass, no invented ratings.
+- Open: the manual review of the final run (Edwin Chen: Kyoto days 1-3; Ivan Huang: Taipei days 1-2; Zarif Karim: Taipei days 3-4), then this summary gets the invented-fact count (target 0).

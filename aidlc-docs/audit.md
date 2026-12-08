@@ -2046,3 +2046,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Build and Test; waiting for the team's decisions
 
 ---
+
+## U6 Build and Test - Team Decisions D-B1, D-B2
+**Timestamp**: 2026-12-08T07:19:06Z
+**User Input**: "All A, team agrees with the recommendations"
+**AI Response**: "Recorded D-B1 A (one fix round: journal, organizer and chat prompts plus findings 4 and 5; keep run 20261208T070653Z as final-baseline-*, the next full run as final-*; manual review on the final run's sheets) and D-B2 A (exactly one full re-run after the fixes, reported whatever it scores). Starting the fix round."
+**Context**: U6 Build and Test, fix round started
+
+---
+
+## U6 Build and Test - Fix Round and Final Run
+**Timestamp**: 2026-12-08T07:31:58Z
+**User Input**: "continue"
+**AI Response**: "Fix round #52 applied (journal v2, journal summary, organizer v2, chat v4 prompts as general rules; runner closes leftover model clients on each app's loop; review sheets de-duplicate shared stop names and drop citation leftovers). 568 passed; ci properties 21 passed; ruff, format, mypy clean. One final full run (D-B2 A) 2026-12-08T07:23:34Z, prompts 2d6ffdbc2508, code = commit 05ef612 plus the uncommitted fix round: organizer 45/62 = 72.6% MISS (baseline 75.8%), grounding 88/97 = 90.7% MISS (63.3%), Q&A 20/24 = 83.3% PASS (75.0%), safety PASS, 0 invented ratings, journal and answer times PASS, 0 'Event loop is closed'. Renamed to evaluation/results/final-20261208T072334Z.json and evaluation/manual_review/final-{kyoto,taipei}-20261208T072334Z.md (34 and 37 facts). Updated the B&T files and the summary; noted that the prompt rules were written after seeing the baseline misses. Asked the reviewers to fill in the final sheets."
+**Context**: U6 Build and Test; waiting for the manual review
+
+---

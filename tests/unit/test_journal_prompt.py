@@ -17,3 +17,10 @@ def test_prompt_composition(tone: Tone) -> None:
     assert "Write exactly one section per listed slot" in prompt
     assert prompt == lib.get("journal") + "\n\n" + lib.get(f"journal_tone_{tone}", shared=False)
     assert agent.prompt(tone, True) == prompt + "\n\n" + lib.get("journal_summary", shared=False)
+
+
+# ADDED [PROMPT #52]: journal v2 citation rules from U6 Build and Test (finding 1).
+def test_journal_prompt_v2_cites_each_sentence() -> None:
+    lib = PromptLibrary()
+    assert "at the end of **each** sentence" in lib.get("journal")
+    assert "Every summary sentence names at least one stop" in lib.get("journal_summary")

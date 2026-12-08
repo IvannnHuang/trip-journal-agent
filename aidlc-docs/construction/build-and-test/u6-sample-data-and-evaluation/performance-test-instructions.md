@@ -17,6 +17,17 @@
 | Warm-up | 1.1 s (model already loaded) | not counted | |
 | Full run | 6 min 40 s | 6-16 min estimate | within the estimate |
 
+## Results, final run 2026-12-08T07:23:34Z (same machine, after the prompt fix round)
+| Check | Measured | Target | Status |
+|---|---|---|---|
+| Journal time (7 days) | median 25.9 s, max 29.7 s (17.4-29.7 s) | ≤ 90 s | **PASS** |
+| Answer time (24 questions) | median 4.0 s, max 12.5 s (1.5-12.5 s) | ≤ 30 s | **PASS** |
+| Organizer, whole trip | Kyoto 55.1 s, Taipei 70.1 s | none | measured |
+| Warm-up | 1.3 s | not counted | |
+| Full run | 6 min 46 s | 6-16 min | within the estimate |
+
+The longer prompts did not slow the journals or answers noticeably.
+
 ## Notes
 - Much faster than the U4 and U5 runs on the Windows laptop (CPU-heavy). These numbers are for the M3 Pro with the model on the GPU; one run, a guide, not a benchmark.
 - The fastest answers (1.0-1.8 s) are no-tool answers (follow-ups and not-in-records); t-q09 was fast because it guessed (see integration file).
