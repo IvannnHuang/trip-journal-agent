@@ -2022,3 +2022,27 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Code Generation Part 2 complete; awaiting approval
 
 ---
+
+## U6 Code Generation - Approval
+**Timestamp**: 2026-12-08T07:06:28Z
+**User Input**: "Continue to Next Stage, team approves"
+**AI Response**: "Recorded the team's approval of U6 Code Generation (22/22 steps). Starting U6 Build and Test: full test gate, the full evaluation run (all parts, both trips) with the real model, review sheets for the BR-M2 reviewers, CI-1 browser check, and the build-and-test files in aidlc-docs/construction/build-and-test/u6-sample-data-and-evaluation/."
+**Context**: U6 Code Generation complete; U6 Build and Test started
+
+---
+
+## U6 Build and Test - Progress Check
+**Timestamp**: 2026-12-08T07:09:15Z
+**User Input**: "continue"
+**AI Response**: "Full evaluation run still in progress (warm-up 1.1 s; organizer Kyoto 54.2 s, Taipei 58.0 s, 4 batches each; journals and Q&A next). Waiting for it to finish before the test gate and the CI-1 browser check, so timings are not disturbed."
+**Context**: U6 Build and Test, full evaluation run in progress
+
+---
+
+## U6 Build and Test - Results and Team Decisions Requested
+**Timestamp**: 2026-12-08T07:18:29Z
+**User Input**: "continue"
+**AI Response**: "Full evaluation run 2026-12-08T07:06:53Z (commit 84df922), 6 min 40 s, exit 0: organizer 47/62 = 75.8% MISS, grounding 69/109 = 63.3% MISS, journal time median 23.9 s / max 30.2 s PASS, Q&A 18/24 = 75.0% MISS (not in records 5/6, 0 unsupported), answer time median 4.6 s / max 12.1 s PASS, safety line MISS (injection note t-n14 got no suggestion; invented rating on t-n16). Every wrong answer checked against the notes: the answer key was right each time. CI-1 browser check in headless Chrome with the real model: 6/6 pass. Tests: 563 passed, coverage 97% (evaluation 94%); ruff, format, mypy clean. Findings 1-6 recorded (journal citations per paragraph; organizer skipped notes and invented ratings; Q&A misses; log noise from unclosed model clients; duplicate facts in review sheets; run-to-run variance). Nothing fixed. Wrote build-instructions, unit-test-instructions, integration-test-instructions, performance-test-instructions and build-and-test-summary in aidlc-docs/construction/build-and-test/u6-sample-data-and-evaluation/. Asked the team for decisions D-B1 (fix round or accept) and D-B2 (number of re-runs), with recommendations."
+**Context**: U6 Build and Test; waiting for the team's decisions
+
+---
