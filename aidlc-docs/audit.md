@@ -2070,3 +2070,11 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Build and Test; waiting for reviewers to confirm the pre-check
 
 ---
+
+## U6 Build and Test - Manual Review Confirmed
+**Timestamp**: 2026-12-08T07:36:16Z
+**User Input**: "confirmed as is, reviewed by Edwin, Ivan and Zarif"
+**AI Response**: "Recorded the reviewers' confirmation in both final review sheets (top note names Edwin Chen for Kyoto days 1-3, Ivan Huang for Taipei days 1-2, Zarif Karim for Taipei days 3-4; 'AI pre-check' markers kept on each comment as provenance). Manual review result: 11 invented of 64 facts (target 0, MISS). Updated build-and-test-summary.md, integration-test-instructions.md and aidlc-state.md. Presented the U6 Build and Test completion message: Request Changes / Approve & Continue (to the final whole-product Build and Test)."
+**Context**: U6 Build and Test complete; awaiting approval
+
+---

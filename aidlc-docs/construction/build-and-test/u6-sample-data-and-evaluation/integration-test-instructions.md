@@ -65,9 +65,9 @@ Fixed since the baseline: k-q12 (other-trip place now "not in your records"), t-
 
 ## 2. Manual review (US-24, BR-M1..M4)
 Review sheets of the final run: `evaluation/manual_review/final-kyoto-20261208T072334Z.md` (31 facts), `final-taipei-20261208T072334Z.md` (33 facts). Reviewers (BR-M2): Kyoto days 1-3 Edwin Chen; Taipei days 1-2 Ivan Huang; Taipei days 3-4 Zarif Karim. Each fact row gets `correct` or `invented`; target 0 invented.
-**Status**: verdicts pre-filled by an AI pre-check (team decision, 2026-12-08), every one marked "AI pre-check"; waiting for each reviewer to confirm or change them. The baseline sheets `final-baseline-*` stay blank, for the record only.
+**Status**: verdicts pre-filled by an AI pre-check (team decision, 2026-12-08), every one marked "AI pre-check", and **confirmed as is** by Edwin Chen, Ivan Huang and Zarif Karim (2026-12-08T07:36:16Z). The baseline sheets `final-baseline-*` stay blank, for the record only.
 
-| Day | Reviewer | Facts | Invented in the table | Other invented facts | Invented (pre-check) |
+| Day | Reviewer | Facts | Invented in the table | Other invented facts | Invented |
 |---|---|---|---|---|---|
 | Kyoto 1 | Edwin Chen | 9 | 1 (second Nishiki Market visit) | 2 (no photos at stop 2; "left the hotel early") | 3 |
 | Kyoto 2 | Edwin Chen | 9 | 0 | 1 ("quiet spot with a view") | 1 |

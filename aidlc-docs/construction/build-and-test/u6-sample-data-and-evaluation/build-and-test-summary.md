@@ -14,7 +14,7 @@ Date: 2026-12-08. Machine: macOS 27.2, Apple M3 Pro, 11 cores, 18 GB; Ollama 0.4
 | Full evaluation, real model (integration) | baseline and final run both completed, exit 0 (below) |
 | CI-1 browser check (headless Chrome 158, real model) | **6 / 6 pass** (reload during an answer and a journal, unknown job, old job) |
 | Performance | journal time and answer time **PASS** in both runs (final: median 25.9 s / max 29.7 s ≤ 90 s; median 4.0 s / max 12.5 s ≤ 30 s) |
-| Manual review (US-24) | final run's sheets (31 + 33 facts) pre-filled by an AI pre-check: **11 invented** (2 table facts, 9 in free text; target 0); **waiting for the reviewers to confirm** |
+| Manual review (US-24) | 64 facts in 7 days; **11 invented** (2 table facts, 9 in free text; target 0) **MISS**; AI pre-check confirmed as is by Edwin Chen, Ivan Huang and Zarif Karim |
 | Contract / security / e2e | N/A: no external API consumers; Security extension opted out; e2e covered by the evaluation run and the browser check |
 
 ## Evaluation result: baseline and final
@@ -55,5 +55,6 @@ Baseline: commit 84df922, prompts 31400bdfac2b. Final: commit 05ef612 plus the f
 ## Overall
 - Build: success. Automated tests: pass. Speed: pass. CI-1: pass in a real browser.
 - Quality after one fix round: Q&A target met (83.3%), grounding 90.7% and organizer 72.6% below target, safety line pass, no invented ratings.
-- Manual review (AI pre-check, to be confirmed): 11 invented facts in 7 days (target 0, MISS): 2 of 64 table facts (stop names, times, ratings) and 9 claims in free text (wrong times in words, "climbed" for an elevator, "no photos", general knowledge, a mis-copied dish name). Grounding by citation (90.7%) does not catch these, which is why the manual review exists.
-- Open: Edwin Chen (Kyoto days 1-3), Ivan Huang (Taipei days 1-2) and Zarif Karim (Taipei days 3-4) confirm or change the pre-filled verdicts; then this summary takes the confirmed count.
+- Manual review (AI pre-check, confirmed as is by the reviewers): 11 invented facts in 7 days (target 0, MISS): 2 of 64 table facts (stop names, times, ratings) and 9 claims in free text (wrong times in words, "climbed" for an elevator, "no photos", general knowledge, a mis-copied dish name). Grounding by citation (90.7%) does not catch these, which is why the manual review exists.
+- Reviewers: Edwin Chen (Kyoto days 1-3), Ivan Huang (Taipei days 1-2), Zarif Karim (Taipei days 3-4); confirmed 2026-12-08T07:36:16Z.
+- Ready for the final whole-product Build and Test: yes. Quality targets missed (organizer, grounding, manual review) are recorded results, not open defects (FD Q20, D-B2).
