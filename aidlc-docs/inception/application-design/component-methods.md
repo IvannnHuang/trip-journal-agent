@@ -195,7 +195,16 @@ ProgressCallback = Callable[[str], None]  # e.g. "calling list_day_stops"
 
 
 class AgentLoop:
-    def __init__(self, llm: LLMClient, registry: ToolRegistry, max_steps: int = 8) -> None: ...
+    def __init__(
+        self,
+        llm: LLMClient,
+        registry: ToolRegistry,
+        max_steps: int = 8,
+        call_timeout_s: float = MODEL_CALL_TIMEOUT_S,
+        reasoning_effort: str | None = None,
+        request_timeout_s: float | None = None,
+        max_tokens: int | None = None,
+    ) -> None: ...  # changed in Construction, U3-U5: optional per-call settings
     async def run(
         self,
         system_prompt: str,
@@ -516,3 +525,16 @@ class PlaceLookup:
 | `ModelUnavailableError(status)` | services before starting a job | 503 | How to start Ollama or pull the model (US-19) |
 | `ModelBusyError` | JobRunner | 429 | "The model is busy, try again in a moment" |
 | `AgentStepLimitError(trace)` | JournalService, ChatService when `stopped_reason == "step_limit"` | Job `failed` | "The agent could not finish", with the trace (US-20) |
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*.
+
+| # | Unit | Change |
+|---|---|---|
+| 1 | U3-U5 | `AgentLoop.__init__` gains `call_timeout_s`, `reasoning_effort`, `request_timeout_s` and `max_tokens` |
+| 2 | U5 | Chat tool `list_rated_notes`; `lookup_place` in the chat never makes a network request |
+| 3 | U3-U5 | More error classes; see the Application Design change table (row 4) |
+| 4 | U3 | `NoteRepository.get(trip_id, note_id)`, suggestion repository `get_view` and `list_for_day` added (U3 D-18, D-26) |

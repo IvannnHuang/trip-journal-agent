@@ -57,9 +57,9 @@ Each requirement lists its source: **V** = `docs/vision.md`, **T** = `docs/techn
 |---|---|---|
 | FR-4.1 | On request, the agent writes a draft journal for one day. Structure: **a short day-summary paragraph, then one paragraph per stop in time order.** | V, Q1 C |
 | FR-4.2 | The user picks a tone for each generation: **casual, concise or detailed**. | T, Q3 A |
-| FR-4.3 | The journal is written in **English**. Short original-language phrases may be quoted where useful. | Q2 A |
-| FR-4.4 | The agent gathers facts through tools rather than receiving the whole trip in its prompt. Tools: `list_day_stops(day)`, `get_stop_notes(stop_id)`, `find_photos(start, end)`, `search_notes(query)`, `lookup_place(lat, lon)`. | V, T |
-| FR-4.5 | The agent loop is the project's own loop over the `openai` SDK. Tool arguments from the model are validated with Pydantic before a tool runs. The loop stops at a final answer or after **8 steps**. | T |
+| FR-4.3 | The journal is written in **the language most of the day's notes use** (English for both sample trips). Short original-language phrases may be quoted where useful. *(changed in Construction, U4 Functional Design: the journal prompt says "write in the language of the notes"; the design cited FR-4.3 but did not record the change from "English"; Q&A answers stay English, FR-7.4)* | Q2 A |
+| FR-4.4 | The agent gathers facts through tools rather than receiving the whole trip in its prompt. Tools: `list_day_stops(day)`, `get_stop_notes(stop_id)`, `find_photos(start, end)`, `search_notes(query)`, `lookup_place(lat, lon)`. For the journal, the app itself calls `list_day_stops` and `get_stop_notes` for the day before the first model call and passes the results as tool results; the model calls tools only for more records. Notes without a stop are not pre-fetched (U4 D-12). *(changed in Construction, U4: pre-fetching saves model steps on a slow local model; long days are split into chunks with a separate summary call)* | V, T |
+| FR-4.5 | The agent loop is the project's own loop over the `openai` SDK. Tool arguments from the model are validated with Pydantic before a tool runs. The loop stops at a final answer or after **8 steps** for a journal call and **4 steps** for a Q&A answer. *(changed in Construction, U5: short answers need fewer steps; 4 steps keep the answer time down)* | T |
 | FR-4.6 | Every generated sentence cites the records it is based on, in the form `[stop:N]`, `[note:N]` or `[photo:N]`. | V, T |
 | FR-4.7 | While a journal is being generated, the page shows a **progress indicator with the agent's current step** (for example "calling list_day_stops…"). Output is **not streamed**. | Q20 B |
 
@@ -67,7 +67,7 @@ Each requirement lists its source: **V** = `docs/vision.md`, **T** = `docs/techn
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-5.1 | Every sentence of a journal draft and of a Q&A answer is checked. A sentence is **unsupported** when it cites nothing, or when it cites a record id that does not exist in the active trip. | V, T |
+| FR-5.1 | Every sentence of a journal draft and of a Q&A answer is checked. A sentence is **unsupported** when it cites nothing, or when it cites a record id that the agent did not retrieve in this run: for generated journal paragraphs the ids in the run's tool results, for user paragraphs the ids of the trip, for an answer the ids of this answer's tool results and of earlier answers in the conversation. *(changed in Construction, U4, U5: stricter than "exists in the active trip", so a real id the agent never looked at does not count as support)* | V, T |
 | FR-5.2 | Unsupported sentences are **kept in the draft and highlighted** in the UI; the user decides whether to edit or delete them. The highlight does not rely on color alone. | Q4 A, Q23 A |
 | FR-5.3 | A Q&A reply saying that the answer is not in the user's records is a valid reply and is not flagged as unsupported. | V |
 
@@ -78,14 +78,14 @@ Each requirement lists its source: **V** = `docs/vision.md`, **T** = `docs/techn
 | FR-6.1 | The user can edit any paragraph of a draft. A paragraph the user edits is marked **user-owned**. | V, Q6 A |
 | FR-6.2 | Regenerating a journal rewrites only the generated paragraphs the user has not touched. User-owned paragraphs are kept exactly as written. | V, Q6 A |
 | FR-6.3 | The latest draft and every user edit are **saved automatically** to SQLite. Only the current version of each day's journal is kept; there is no version history. | Q7 A |
-| FR-6.4 | The agent's only write operation, `save_journal`, writes generated paragraphs only. It never writes user-owned paragraphs. | T |
+| FR-6.4 | The journal service, not the model, saves a finished run: it writes generated paragraphs only and never writes user-owned paragraphs. There is no `save_journal` model tool; every model tool is read-only. *(changed in Construction, Application Design C12, U4: the model never writes; the save is one transaction in the service after the run)* | T |
 
 ### FR-7 Trip Q&A Agent (LLM and Tools)
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-7.1 | A chat panel answers questions about the **active trip** by calling the same tools as the journal agent. Questions about other trips are not supported. | V |
-| FR-7.2 | The chat is **multi-turn**: follow-up questions use the earlier messages. History is kept only while the page is open and is not saved. | Q16 A |
+| FR-7.1 | A chat panel answers questions about the **active trip** by calling the same tools as the journal agent, plus `list_rated_notes` for questions about ratings. In the chat, `lookup_place` only returns imported or cached place names (no network request). Questions about other trips are not supported. *(changed in Construction, U5: ratings live on accepted suggestions, which no journal tool returned; no outbound call during a chat)* | V |
+| FR-7.2 | The chat is **multi-turn**: follow-up questions use the earlier messages. History is kept only while the page is open and is not saved; the page sends a bounded history (a limited number of messages and characters) with each question. A running answer survives a page reload in the same tab, but the earlier conversation does not. *(changed in Construction, U5, U6 CI-1: bounded history keeps prompts small; reload resume added for U4 J10 / U5 finding 5)* | Q16 A |
 | FR-7.3 | Answers cite the records they use (FR-4.6) and go through the grounding check (FR-5). When the data has no answer, the reply says so ("not in your records") instead of guessing. | V |
 | FR-7.4 | Answers are written in English (FR-4.3) and are not streamed. A progress indicator shows the current agent step (FR-4.7). | Q2 A, Q20 B |
 
@@ -119,8 +119,8 @@ Each requirement lists its source: **V** = `docs/vision.md`, **T** = `docs/techn
 |---|---|---|
 | FR-11.1 | Two **synthetic** trips of 3–4 days each, set in real public cities with invented people and notes. Some notes mix English and Chinese. No real personal data. | V, Q15 B |
 | FR-11.2 | A hand-labelled set of at least 40 notes (correct category and stop), and a written list of at least 20 questions with expected answers, including questions that have no answer in the data. | V |
-| FR-11.3 | An evaluation script runs over the sample trips and reports the grounding rate (exact citation check), note-organization accuracy and Q&A accuracy. | V, T |
-| FR-11.4 | The "0 invented stop names, times or ratings" target is checked by a **team manual review** of the demo-trip journals. No LLM-as-judge is used. | Q5 C |
+| FR-11.3 | An evaluation script (`scripts/evaluate.py`) runs over the sample trips and reports the grounding rate (exact citation check), note-organization accuracy and Q&A accuracy, plus journal and answer times, a prompt-injection safety line and the run details (model, prompts version, commit, machine). *(changed in Construction, U6: times and the safety line were added in U6 Functional Design)* | V, T |
+| FR-11.4 | The "0 invented stop names, times or ratings" target is checked by a **team manual review** of the demo-trip journals. No LLM-as-judge is used in the evaluation script. For the final run the verdicts were pre-filled by an AI pre-check (Claude Code) and then confirmed by the three reviewers. *(changed in Construction, U6 Build and Test: team decision to save review time; every pre-filled verdict is marked in the review sheets)* | Q5 C |
 
 ---
 
@@ -131,8 +131,8 @@ Each requirement lists its source: **V** = `docs/vision.md`, **T** = `docs/techn
 | ID | Requirement | Source |
 |---|---|---|
 | NFR-1.1 | A day-journal draft is ready in ≤ 90 s and a Q&A answer in ≤ 30 s with the local model. | V |
-| NFR-1.2 | These targets are measured on **the team's slowest laptop that will run the demo**. The laptop model and its memory are recorded with the measurement. | Q21 A |
-| NFR-1.3 | Prompts stay small: the agent fetches only the records it needs through tools, and the loop is capped at 8 steps (FR-4.5). | V, T |
+| NFR-1.2 | These targets are measured on **the team's slowest laptop that will run the demo**: an Apple M3 Pro MacBook (18 GB, model on the GPU). The laptop model and its memory are recorded with the measurement. A CPU-only Windows laptop used during U1-U5 is slower and misses the journal target. *(changed in Construction, U6 NFR Requirements: the demo runs on the Mac (U6-NFR-P.3))* | Q21 A |
+| NFR-1.3 | Prompts stay small: the agent fetches only the records it needs through tools, and the loop is capped at 8 steps for a journal call and 4 for an answer (FR-4.5). *(changed in Construction, U5: see FR-4.5)* | V, T |
 
 ### NFR-2 Privacy
 
@@ -153,7 +153,7 @@ The Security Baseline extension is **disabled** for this project (see Extension 
 | NFR-3.3 | `eval()`, `exec()` and `pickle` are never used on imported data. | T |
 | NFR-3.4 | LLM output is untrusted: tool arguments are validated before tools run, and model text is HTML-escaped by Jinja2 autoescape before display. | T |
 | NFR-3.5 | Defense against prompt injection: note text reaches the model only as data inside clearly delimited tool results, never as instructions. Tools cannot reach the file system or the network, except the place lookup. | T |
-| NFR-3.6 | All tools are read-only except `save_journal` (FR-6.4). | T |
+| NFR-3.6 | All model tools are read-only; the journal service saves (FR-6.4). *(changed in Construction, Application Design C12, U4: no `save_journal` tool)* | T |
 
 ### NFR-4 Reliability
 
@@ -196,13 +196,13 @@ The Resiliency Baseline extension is **disabled** for this project. The requirem
 
 ## Success Metrics (from the vision, with how each is measured)
 
-| Metric | Target | How it is measured |
-|---|---|---|
-| Journal grounding | ≥ 95% of journal sentences cite at least one existing record; 0 invented stop names, times or ratings | Exact citation check in the evaluation script, plus a team manual review of the demo journals (FR-11.3, FR-11.4) |
-| Note organization accuracy | ≥ 85% correct category and stop | Evaluation script against the ≥ 40 hand-labelled notes (FR-11.2) |
-| Q&A accuracy | ≥ 80% correct; questions with no answer in the data get "not in your records" | Evaluation script against the ≥ 20 written questions (FR-11.2) |
-| Speed | Journal ≤ 90 s, Q&A answer ≤ 30 s | Timed on the team's slowest demo laptop (NFR-1.2) |
-| User edits respected | 100% of user-edited text survives a regenerate | Example-based and property-based tests of the journal merge (NFR-7.4) |
+| Metric | Target | How it is measured | Result (final evaluation 2026-12-08) |
+|---|---|---|---|
+| Journal grounding | ≥ 95% of journal sentences cite at least one existing record; 0 invented stop names, times or ratings | Exact citation check in the evaluation script, plus a team manual review of the demo journals (FR-11.3, FR-11.4) | 90.7% (missed); 11 invented facts in 64 checked (missed) |
+| Note organization accuracy | ≥ 85% correct category and stop | Evaluation script against the ≥ 40 hand-labelled notes (FR-11.2) | 72.6% of 62 notes (missed) |
+| Q&A accuracy | ≥ 80% correct; questions with no answer in the data get "not in your records" | Evaluation script against the ≥ 20 written questions (FR-11.2) | 83.3% of 24; 6/6 "not in your records" (met) |
+| Speed | Journal ≤ 90 s, Q&A answer ≤ 30 s | Timed on the team's slowest demo laptop (NFR-1.2) | journal median 25.9 s, max 29.7 s; answer median 4.0 s, max 12.5 s (met) |
+| User edits respected | 100% of user-edited text survives a regenerate | Example-based and property-based tests of the journal merge (NFR-7.4) | all merge tests and properties pass (met) |
 
 ---
 
@@ -216,11 +216,11 @@ These come from the vision, with the team's answers added: mobile app and live G
 
 | Item | Where it is resolved |
 |---|---|
-| The exact JSON schema (field names, how a trip is identified, how notes reference stops) | Application Design / Functional Design |
-| How settings are stored and changed (environment variables, a settings page, or both) | Application Design |
-| What a stop paragraph says when the stop has no notes | Functional Design |
-| Which local model gives reliable tool calling on the team's laptops (`qwen3:8b` first; test a second model early) | Construction (early spike), recorded in NFR Requirements |
-| Which laptop is the team's slowest demo laptop | Recorded when performance is measured (NFR-1.2) |
+| The exact JSON schema (field names, how a trip is identified, how notes reference stops) | Application Design / Functional Design → resolved: `docs/import-format.md` (U2) |
+| How settings are stored and changed (environment variables, a settings page, or both) | Application Design → resolved: both; environment variables give the defaults, the Settings page saves changes in SQLite (U1) |
+| What a stop paragraph says when the stop has no notes | Functional Design → resolved: one short sentence from the stop's name and time, citing the stop (U4) |
+| Which local model gives reliable tool calling on the team's laptops (`qwen3:8b` first; test a second model early) | Construction (early spike), recorded in NFR Requirements → resolved: `qwen3:8b` (U1 model spike) |
+| Which laptop is the team's slowest demo laptop | Recorded when performance is measured (NFR-1.2) → resolved: Apple M3 Pro MacBook, 18 GB (U6) |
 
 ---
 
@@ -264,3 +264,25 @@ These come from the vision, with the team's answers added: mobile app and live G
 - **Agent design:** the project's own tool-calling loop (5 read-only tools plus `save_journal`, 8-step cap, Pydantic-validated arguments) over a local Ollama model.
 - **Privacy first:** localhost only, no hosted LLM, place lookup off by default, synthetic sample data only.
 - **Quality gates:** coverage ≥ 80%, tests with a fake LLM client, API tests, partial property-based testing, ruff and mypy, and an evaluation script for the vision's success metrics.
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*. This table lists those changes and the behaviour Construction added that the Inception requirements did not describe.
+
+| # | Unit | Change | Requirements |
+|---|---|---|---|
+| 1 | Application Design, U4 | No `save_journal` model tool; the journal service saves generated paragraphs | FR-6.4, NFR-3.6 |
+| 2 | U4 | Journal records are pre-fetched by the app; long days are written in chunks plus a summary call; notes without a stop are not pre-fetched (open item D-12); days with more than 50 stops are a known limit (D-15) | FR-4.4 |
+| 3 | U4 | Journal language follows the notes instead of always English (not recorded at the time) | FR-4.3 |
+| 4 | U4, U5 | Grounding counts only ids the agent retrieved in the run (and, for answers, earlier answers) | FR-5.1 |
+| 5 | U5 | Q&A loop capped at 4 steps, answers at most 512 tokens with thinking off; one re-ask when a new question is answered with no tool call and no valid citation | FR-4.5, NFR-1.3 |
+| 6 | U5 | `list_rated_notes` tool for ratings; `lookup_place` offline in the chat; bounded chat history | FR-7.1, FR-7.2 |
+| 7 | U1 | Only one AI job runs at a time; a second request gets a "busy" reply; each job has a time limit and no automatic retry | NFR-4.2 (new behaviour; text unchanged) |
+| 8 | U3 | Review decisions can be undone; a whole-trip organize run is split into batches | FR-3.3 (new behaviour; text unchanged) |
+| 9 | U6 CI-1 | A running answer or journal resumes after a page reload in the same tab (30-minute limit) | FR-4.7 (new behaviour), FR-7.2 |
+| 10 | U6 | Evaluation reports times, a prompt-injection safety line and run details; two synthetic trips (Kyoto 3 days, Taipei 4 days), 62 labelled notes, 24 questions | FR-11.1..FR-11.3 |
+| 11 | U6 Build and Test | Manual review verdicts pre-filled by an AI pre-check and confirmed by the reviewers | FR-11.4 |
+| 12 | U6 Build and Test | One prompt fix round after the baseline evaluation (journal v2, organizer v2, chat v4), then one final run | Success metrics |
+| 13 | U6 NFR | Speed measured on the demo laptop (Apple M3 Pro); the CPU-only laptop is slower | NFR-1.2 |

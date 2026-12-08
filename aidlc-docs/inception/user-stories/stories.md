@@ -240,7 +240,7 @@
 - **Scenario 1: Draft structure**
   - **Given** day 2 has 6 stops with notes
   - **When** I click Write journal for day 2 with the tone "casual"
-  - **Then** the draft has a short day-summary paragraph followed by one paragraph per stop, in time order, written in English
+  - **Then** the draft has a short day-summary paragraph followed by one paragraph per stop, in time order, written in the language most of the day's notes use (English for both sample trips) *(changed in Construction, U4: see FR-4.3)*
 - **Scenario 2: Citations**
   - **Given** a generated draft
   - **When** I read it
@@ -259,11 +259,11 @@
   - **Then** the draft is ready in 90 seconds or less
 
 **Rules**
-- The agent gets facts through the tools (`list_day_stops`, `get_stop_notes`, `find_photos`, `search_notes`, `lookup_place`), not from the whole trip pasted into the prompt
+- The agent gets facts through the tools (`list_day_stops`, `get_stop_notes`, `find_photos`, `search_notes`, `lookup_place`), not from the whole trip pasted into the prompt; the app pre-fetches the day's stops and notes as the first tool results *(changed in Construction, U4: see FR-4.4)*
 - The agent loop stops at a final answer or after 8 steps
 - No network request leaves the laptop, except place lookup when it is turned on
 - Model text is HTML-escaped before display
-- Saving the draft writes generated paragraphs only
+- Saving the draft writes generated paragraphs only; the journal service saves, not a model tool *(changed in Construction, Application Design C12: see FR-6.4)*
 
 ### US-10: See unsupported sentences highlighted
 **Persona**: P1 Lena · **Size**: M · **Requirements**: FR-5.1, FR-5.2, NFR-5.1
@@ -280,7 +280,7 @@
   - **When** the draft is shown
   - **Then** the sentence is highlighted as unsupported
 - **Scenario 3: Supported sentence**
-  - **Given** a sentence citing `[stop:3][note:7]`, both of which exist
+  - **Given** a sentence citing `[stop:3][note:7]`, both of which the agent retrieved in this run *(changed in Construction, U4: see FR-5.1)*
   - **When** the draft is shown
   - **Then** the sentence is not highlighted
 - **Scenario 4: Fixing it**
@@ -389,6 +389,8 @@
 
 **Rules**
 - Answers are in English
+- Ratings come from the `list_rated_notes` tool; in the chat, `lookup_place` returns only imported or cached place names *(changed in Construction, U5: see FR-7.1)*
+- The agent loop for an answer stops after 4 steps *(changed in Construction, U5: see FR-4.5)*
 - Answer sentences go through the grounding check; unsupported ones are highlighted as in US-10
 - Note text that looks like an instruction is treated as data, never as an instruction to the agent
 
@@ -405,7 +407,7 @@
 - **Scenario 2: History is not saved**
   - **Given** a conversation in the chat panel
   - **When** I close or reload the page
-  - **Then** the chat starts empty, and a follow-up no longer refers to the old conversation
+  - **Then** the chat starts empty, and a follow-up no longer refers to the old conversation; an answer that was still running when I reloaded is shown when it finishes *(changed in Construction, U6 CI-1: reload resume)*
 
 ### US-16: Be told when the records have no answer
 **Persona**: P3 Jordan (also P1 Lena) · **Size**: S · **Requirements**: FR-7.3, FR-5.3
@@ -509,7 +511,7 @@
 **Acceptance criteria**
 - **Scenario 1: Step limit**
   - **Given** the model keeps calling tools without giving a final answer
-  - **When** the agent reaches 8 steps
+  - **When** the agent reaches 8 steps (4 steps for a chat answer *(changed in Construction, U5: see FR-4.5)*)
   - **Then** the loop stops, and I see a message that the agent could not finish, with the tool-call list so far
 - **Scenario 2: Invalid tool arguments**
   - **Given** the model calls `get_stop_notes` with an argument that is not a valid stop id
@@ -573,7 +575,7 @@
 - **Scenario 1: Report**
   - **Given** the sample trips, the label file and the question file
   - **When** we run the evaluation script
-  - **Then** it prints the grounding rate (share of journal sentences with a valid citation), note-organization accuracy and Q&A accuracy, each next to its target (≥ 95%, ≥ 85%, ≥ 80%)
+  - **Then** it prints the grounding rate (share of journal sentences with a valid citation), note-organization accuracy and Q&A accuracy, each next to its target (≥ 95%, ≥ 85%, ≥ 80%), plus a prompt-injection safety line *(changed in Construction, U6 Functional Design: safety line added)*
 - **Scenario 2: Timing**
   - **Given** the same run
   - **When** it finishes
@@ -581,7 +583,7 @@
 - **Scenario 3: Recorded run**
   - **Given** a finished run
   - **When** we look at the output
-  - **Then** it records the model name and the laptop it ran on
+  - **Then** it records the model name and the laptop it ran on, the prompts version and the commit *(changed in Construction, U6 Functional Design: so runs can be compared)*
 
 ### US-24: Review the demo journals for invented facts
 **Persona**: P4 Team · **Size**: S · **Requirements**: FR-11.4
@@ -592,7 +594,7 @@
 - **Scenario 1: Review checklist**
   - **Given** journals generated for every day of the demo trips
   - **When** a team member checks every stop name, time and rating in them against the records
-  - **Then** each one is marked as correct or invented, and the target is 0 invented
+  - **Then** each one is marked as correct or invented, and the target is 0 invented; for the final run the marks were pre-filled by an AI pre-check (Claude Code) and confirmed by the reviewers *(changed in Construction, U6 Build and Test: see FR-11.4)*
 - **Scenario 2: Recorded result**
   - **Given** the review is complete
   - **When** it is saved
@@ -623,9 +625,9 @@ Every functional requirement in `requirements.md` maps to at least one story.
 | FR-3.5 Any language understood; fields in English | US-06 |
 | FR-4.1 Summary plus one paragraph per stop | US-09 |
 | FR-4.2 Three tones | US-09, US-13 |
-| FR-4.3 English output | US-09, US-14 |
+| FR-4.3 Journal in the notes' language; answers in English (changed in Construction, U4) | US-09, US-14 |
 | FR-4.4 Tools | US-09, US-14 |
-| FR-4.5 Own loop, validation, 8 steps | US-09, US-20 |
+| FR-4.5 Own loop, validation, 8 steps (4 for an answer; changed in Construction, U5) | US-09, US-14, US-20 |
 | FR-4.6 Citation per sentence | US-09 |
 | FR-4.7 Progress indicator, no streaming | US-09, US-14 |
 | FR-5.1 Unsupported-sentence check | US-10, US-14 |
@@ -634,7 +636,7 @@ Every functional requirement in `requirements.md` maps to at least one story.
 | FR-6.1 Edited paragraph is user-owned | US-12 |
 | FR-6.2 Regenerate keeps user-owned paragraphs | US-13 |
 | FR-6.3 Autosave, current version only | US-12 |
-| FR-6.4 save_journal writes generated paragraphs only | US-09, US-13 |
+| FR-6.4 The journal service saves generated paragraphs only (no `save_journal` tool; changed in Construction) | US-09, US-13 |
 | FR-7.1 Q&A over the active trip | US-02, US-14 |
 | FR-7.2 Multi-turn, not saved | US-15 |
 | FR-7.3 Citations, grounding, "not in your records" | US-14, US-16 |
@@ -665,3 +667,20 @@ Every functional requirement in `requirements.md` maps to at least one story.
 | **Estimable** | Every story has a relative size: 10 S, 12 M, 2 L |
 | **Small** | The two L stories (US-09, US-14) are the agent paths. Their pieces (grounding US-10, transparency US-11, failure handling US-20) are already split into separate stories |
 | **Testable** | Every story has Given / When / Then scenarios with observable results, and numeric targets where the vision sets them |
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*. The personas did not change.
+
+| # | Unit | Change | Stories |
+|---|---|---|---|
+| 1 | U4 | Journal language follows the notes; answers stay English | US-09 |
+| 2 | U4 | The app pre-fetches the day's stops and notes before the first model call | US-09 |
+| 3 | Application Design C12, U4 | No `save_journal` model tool; the journal service saves | US-09 |
+| 4 | U4, U5 | A citation supports a sentence only when the agent retrieved that record in the run | US-10 |
+| 5 | U5 | Chat: 4-step limit, `list_rated_notes`, offline `lookup_place` | US-14, US-20 |
+| 6 | U6 CI-1 | A running answer or journal resumes after a page reload in the same tab | US-09, US-15 |
+| 7 | U6 | Evaluation adds a safety line and run details; final results are in the README | US-23 |
+| 8 | U6 Build and Test | Manual review verdicts pre-filled by an AI pre-check, confirmed by the team | US-24 |

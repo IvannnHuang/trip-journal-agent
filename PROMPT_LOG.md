@@ -628,3 +628,15 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 **Code:** CHANGED `trip_journal/agent/prompts/journal.md`, `journal_summary.md`, `organizer.md`, `chat.md`, `trip_journal/evaluation/runner.py`, `trip_journal/evaluation/review.py`, `tests/agent/test_evaluation_runner.py`, `tests/unit/test_evaluation_report.py`, `tests/unit/test_chat_prompt.py`, `tests/unit/test_journal_prompt.py`, `tests/unit/test_organizer_prompt.py`; ADDED `evaluation/results/final-baseline-20261208T070653Z.json`, `evaluation/manual_review/final-baseline-{kyoto,taipei}-20261208T070653Z.md`. Tagged `[PROMPT #52]`.
 **Tests:** 568 passed, 4 deselected; `ci` profile 21 passed (evaluation, organizer, chat, journal properties); ruff, format, mypy --strict clean. The new runner test fails without the fix.
 **Final run** (2026-12-08T07:23:34Z, prompts 2d6ffdbc2508, kept as `final-*`): organizer 72.6% (baseline 75.8%), grounding 90.7% (63.3%), Q&A 83.3% (75.0%, target met), safety line PASS (MISS), 0 invented ratings (2), journal and answer times PASS, 0 "Event loop is closed" lines.
+
+## 53. Documentation carry-back after Construction, final README, AGENTS.md, favicon (W-1)
+
+**Date:** 2026-12-08
+
+**Prompt:**
+> All A, team agrees with the recommendations
+
+**Answer:** The team chose (Q1-Q4 A) to add `AGENTS.md` and explain the Codex use in the README, to fix every Inception statement that Construction made wrong in place with a "(changed in Construction, <unit>: <reason>)" mark plus a "Changes during Construction" table per document, to write a full final README, and to fix the favicon finding W-1. Carried the changes back into the requirements, the user stories (personas unchanged), five Application Design files, the vision and the technical environment documents (journal language, pre-fetch, chat step cap and tools, per-run grounding, no `save_journal` tool, reload resume, evaluation additions and results, demo laptop, run command). Rewrote `README.md` as the final version. Added `AGENTS.md` as a copy of `CLAUDE.md`. Added an inline SVG favicon to the base template so browsers no longer request `/favicon.ico`. Removed the stale `trip-journal-u5-bt` entry from `.claude/launch.json`.
+
+**Code:** CHANGED `trip_journal/pages/templates/base.html`, `tests/api/test_pages.py` (`test_pages_have_inline_favicon`), `.claude/launch.json`, `README.md`, `docs/vision.md`, `docs/technical-environment.md`, `aidlc-docs/inception/requirements/requirements.md`, `aidlc-docs/inception/user-stories/stories.md`, `aidlc-docs/inception/application-design/{application-design,components,component-methods,services,component-dependency}.md`; ADDED `AGENTS.md`, `aidlc-docs/construction/plans/documentation-carry-back-plan.md`. Tagged `[PROMPT #53]`.
+**Tests:** 569 passed, 4 deselected, coverage 97%; ruff, ruff format, mypy --strict clean; relative links and code fences in the edited documents checked.

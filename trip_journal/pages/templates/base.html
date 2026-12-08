@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Trip Journal{% endblock %} · Trip Journal</title>
   <link rel="stylesheet" href="/static/app.css">
+  {# ADDED [PROMPT #53]: inline favicon, so browsers do not request /favicon.ico and log a 404 (W-1). #}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M4 4h8v1H4zm0 3h8v1H4zm0 3h5v1H4z' fill='%23fff'/%3E%3C/svg%3E">
   <script src="/static/htmx.min.js" defer></script>
 </head>
 <body>

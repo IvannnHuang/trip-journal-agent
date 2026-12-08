@@ -90,6 +90,7 @@ sequenceDiagram
   JR->>JS: generate_now(trip, day, tone, on_step)
   JS->>R: load saved paragraphs and slot order
   JS->>JA: write_day(context, day, tone, slots to write)
+  JA->>JA: step 0: pre-fetch list_day_stops and get_stop_notes
   JA->>AL: run(prompt, messages, context, on_step)
   loop at most 8 steps
     AL->>L: chat(messages, tool schemas)
@@ -111,7 +112,7 @@ sequenceDiagram
 **Text alternative**
 1. The page asks JournalService to start; JournalService checks the model, then starts a job, and the page polls for the current step.
 2. In the job, JournalService loads the saved journal. Only slots that are missing or generated are sent to JournalAgent (`slots_to_write`). If no slot is left, the service returns "nothing to regenerate" without calling the model (US-13, scenario 3).
-3. JournalAgent runs the shared AgentLoop (at most 8 steps). The tools return records with ids, and the model returns a draft keyed by slot.
+3. JournalAgent first pre-fetches the day's stops and their notes and adds them as tool results (step 0); a long day is split into chunks, each its own loop run, plus a summary call *(changed in Construction, U4: saves model steps on a slow local model)*. JournalAgent runs the shared AgentLoop (at most 8 steps). The tools return records with ids, and the model returns a draft keyed by slot.
 4. JournalService merges the draft with the user-owned paragraphs, runs the grounding check on every paragraph, and performs the **save_journal step**, which writes only generated paragraphs, with the tone, the trace and the prompt version.
 5. If the loop hits the step limit, the job fails with `AgentStepLimitError` and the trace so far; nothing is saved.
 
@@ -147,7 +148,7 @@ sequenceDiagram
   end
   JR->>CS: answer_now(trip, history, question, on_step)
   CS->>CA: answer(context, history, question)
-  CA->>AL: run with the five tools, at most 8 steps
+  CA->>AL: run with the chat tools, at most 4 steps
   AL-->>CA: final text and trace
   CA-->>CS: ChatAnswer
   CS->>D: check_text with the not-in-records exemption
@@ -157,9 +158,9 @@ sequenceDiagram
 ```
 
 **Text alternative**
-1. The page sends the question with the conversation it holds (the last 10 turns at most). The server stores no chat history (FR-7.2).
+1. The page sends the question with the conversation it holds (at most 20 messages; the prompt uses the last 6 *(changed in Construction, U5: keeps prompts small)*). The server stores no chat history (FR-7.2).
 2. ChatService checks the model and starts a job; the page polls for the current step.
-3. ChatAgent runs the shared AgentLoop with the five tools.
+3. ChatAgent runs the shared AgentLoop with the chat tools (the five tools with an offline `lookup_place`, plus `list_rated_notes`), at most 4 steps; if a new question gets a reply with no tool call and no valid citation, it is re-asked once *(changed in Construction, U5: see FR-4.5, FR-7.1; F-1 fix)*.
 4. ChatService runs the grounding check, treating the exact sentence "That is not in your records." as valid (FR-5.3), and returns the answer, its sentence checks and its trace. The page appends them to the conversation, and they are not saved.
 
 ## Flow 7: Place Lookup inside a Tool (US-17)
@@ -192,3 +193,18 @@ uv run python scripts/evaluate.py
   ChatService.answer_now per question          -> answer accuracy and timings
   print the report: metric, value, target, model name, prompt version, machine
 ```
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*.
+
+| # | Unit | Change | Flow |
+|---|---|---|---|
+| 1 | U4 | Step-0 pre-fetch and chunked days in the journal flow | Flow 4 |
+| 2 | U4 | The grounding check of generated paragraphs uses the ids in the run's trace | Flow 4 |
+| 3 | U5 | Chat tools, 4-step cap, one re-ask, bounded history | Flow 6 |
+| 4 | U5 | In the chat, `lookup_place` returns import or cache only | Flow 7 |
+| 5 | U6 CI-1 | A page reload resumes polling the running job (same tab, 30 minutes) | Flows 4, 6 |
+| 6 | U5 | Job cancel deferred; the chat job is capped at 600 s | Flow 6 |

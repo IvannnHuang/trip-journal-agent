@@ -107,12 +107,12 @@ tests/                unit/, agent/, api/, property/ (property-based tests kept 
 
 ### C11 AgentLoop
 - **Purpose**: The project's own tool-calling loop, shared by both agents (design Q1 A).
-- **Responsibilities**: send messages and tool schemas; validate each tool call's arguments with the tool's Pydantic model before running it; return validation errors and unknown-tool errors to the model as tool results (US-20); report each step to a progress callback; stop at a final reply or after **8 steps**; return the final text and the full trace.
+- **Responsibilities**: send messages and tool schemas; validate each tool call's arguments with the tool's Pydantic model before running it; return validation errors and unknown-tool errors to the model as tool results (US-20); report each step to a progress callback; stop at a final reply or after **8 steps** (journal; the chat uses **4** *(changed in Construction, U5: see FR-4.5)*); return the final text and the full trace.
 - **Stories**: US-09, US-14, US-20
 
 ### C12 Tool Registry and Tools
 - **Purpose**: The read-only tools the agents may call.
-- **Responsibilities**: register `list_day_stops`, `get_stop_notes`, `find_photos`, `search_notes` and `lookup_place`, each with a Pydantic argument model and a JSON schema; scope every call to the active trip through a tool context, so the model never passes a trip id (FR-7.1); return results as delimited JSON data with record ids (NFR-3.5); call repositories and PlaceLookup only, never raw SQL (NFR-6.3).
+- **Responsibilities**: register `list_day_stops`, `get_stop_notes`, `find_photos`, `search_notes` and `lookup_place` (the chat registry adds `list_rated_notes` and an offline `lookup_place` *(changed in Construction, U5: see FR-7.1)*), each with a Pydantic argument model and a JSON schema; scope every call to the active trip through a tool context, so the model never passes a trip id (FR-7.1); return results as delimited JSON data with record ids (NFR-3.5); call repositories and PlaceLookup only, never raw SQL (NFR-6.3).
 - **Note**: `save_journal` is **not** offered to the model. It is the save step inside JournalService (C06), so the model has no way to write data (FR-6.4, NFR-3.6).
 - **Stories**: US-09, US-14, US-17
 
@@ -123,7 +123,7 @@ tests/                unit/, agent/, api/, property/ (property-based tests kept 
 
 ### C14 ChatAgent
 - **Purpose**: Answers one question in context.
-- **Responsibilities**: build the chat prompt from the conversation so far and the new question; run AgentLoop with all five tools; require citations, and require the exact sentence "That is not in your records." when the data has no answer.
+- **Responsibilities**: build the chat prompt from the conversation so far and the new question; run AgentLoop with the chat tools (the five tools plus `list_rated_notes`, at most 4 steps) *(changed in Construction, U5: see FR-4.5, FR-7.1)*; require citations, and require the exact sentence "That is not in your records." when the data has no answer.
 - **Stories**: US-14, US-15, US-16
 
 ### C15 NoteOrganizer
@@ -189,3 +189,15 @@ tests/                unit/, agent/, api/, property/ (property-based tests kept 
 ### C25 Sample Data (`sample_data/`)
 - **Purpose**: Two synthetic trips that cover every story's edge cases (FR-11.1).
 - **Stories**: US-21
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*.
+
+| # | Unit | Change | Component |
+|---|---|---|---|
+| 1 | U5 | Chat step cap 4; chat tool registry with `list_rated_notes` and offline `lookup_place` | C11, C12 |
+| 2 | U4 | JournalAgent pre-fetches the day's stops and notes and splits long days into chunks plus a summary call | C13 |
+| 3 | U6 CI-1 | Pages resume polling a running job after a reload (sessionStorage, 30 minutes) | Pages |

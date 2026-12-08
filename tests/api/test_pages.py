@@ -62,3 +62,9 @@ def test_post_invalid_keeps_typed_values(client: TestClient) -> None:
 def test_static_htmx_served(client: TestClient) -> None:
     reply = client.get("/static/htmx.min.js")
     assert reply.status_code == 200 and "htmx" in reply.text[:2000]
+
+
+# ADDED [PROMPT #53]: final Build and Test finding W-1, an inline favicon on every page.
+def test_pages_have_inline_favicon(client: TestClient) -> None:
+    html = client.get("/settings").text
+    assert '<link rel="icon" href="data:image/svg+xml,' in html

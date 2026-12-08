@@ -45,6 +45,8 @@ journey
 | Speed on a laptop | A day journal draft in ≤ 90 s and a Q&A answer in ≤ 30 s with the local model |
 | User edits respected | 100% of user-edited journal text survives a regenerate |
 
+Final results (2026-12-08, `qwen3:8b` on the demo laptop): grounding 90.7% and 11 invented facts in 64 checked (both missed); note organization 72.6% (missed); Q&A 83.3% with 6/6 "not in your records" (met); journal median 25.9 s, answer median 4.0 s (met); user edits kept in every merge test (met). Details: [`aidlc-docs/construction/build-and-test/build-and-test-summary.md`](../aidlc-docs/construction/build-and-test/build-and-test-summary.md).
+
 ## Full Scope Vision
 
 | Feature area | At maturity |
@@ -140,14 +142,27 @@ flowchart TB
 |---|---|---|
 | Local 8B model calls tools unreliably | Agent loops or skips tools | Cap steps per request, validate tool arguments with schemas, test a second model early |
 | LLM invents details | Wrong journal facts | Citation per sentence + grounding check; flag unsupported text |
-| Slow generation on laptops without a GPU | Demo feels slow | Stream output; keep prompts small by fetching only needed records through tools |
+| Slow generation on laptops without a GPU | Demo feels slow | Show the agent's current step instead of streaming *(decided in Requirements, Q20 B)*; keep prompts small by fetching only needed records through tools; pre-fetch the day's records and cap the chat at 4 steps *(changed in Construction, U4, U5: speed on a local model)* |
 | Public geocoding service rate limits or is unreachable | Missing place names | Local cache, 1 request per second limit, offline fallback to imported names |
 
 ### Open Questions
 
-- Which local model gives the most reliable tool calling on our laptops (`qwen3:8b` vs. alternatives), and do all teammates' laptops have enough memory?
-- Should the journal be one paragraph per stop, or a free-form narrative of the day with citations inline?
-- How should mixed-language notes (e.g., Chinese and English in one note) be handled — keep the original language, or write the journal in one language?
-- Should the note organizer run automatically on import, or only when the user asks?
-- What exact JSON import format should we support, and should we also accept GPX for the route?
-- How do we measure grounding automatically — exact record citation only, or also an LLM-as-judge check?
+- Which local model gives the most reliable tool calling on our laptops (`qwen3:8b` vs. alternatives), and do all teammates' laptops have enough memory? → `qwen3:8b` (U1 model spike); about 6 GB of free memory is needed
+- Should the journal be one paragraph per stop, or a free-form narrative of the day with citations inline? → a short day summary plus one paragraph per stop (requirements FR-4.1)
+- How should mixed-language notes (e.g., Chinese and English in one note) be handled — keep the original language, or write the journal in one language? → the journal uses the language most of the day's notes use; short original phrases may be quoted; Q&A answers are in English *(changed in Construction, U4: requirements FR-4.3)*
+- Should the note organizer run automatically on import, or only when the user asks? → only when the user asks (FR-3.1)
+- What exact JSON import format should we support, and should we also accept GPX for the route? → [`docs/import-format.md`](import-format.md); no GPX (FR-1.2)
+- How do we measure grounding automatically — exact record citation only, or also an LLM-as-judge check? → exact citation check only, plus a team manual review for invented facts (FR-11.3, FR-11.4)
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)* or *(decided in ...)*.
+
+| # | Unit | Change |
+|---|---|---|
+| 1 | U4 | The journal is written in the language of the notes, not always one language |
+| 2 | U4, U5 | Speed: pre-fetched journal records; 4-step chat cap |
+| 3 | U6 | Final success-metric results added under Success Metrics |
+| 4 | All | Open questions answered with the decision that was built |

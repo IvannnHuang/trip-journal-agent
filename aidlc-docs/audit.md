@@ -2102,3 +2102,35 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: Final whole-product Build and Test complete; awaiting approval
 
 ---
+
+## Final Build and Test (Whole Product) - Approval
+**Timestamp**: 2026-12-08T07:48:20Z
+**User Input**: "Approve & Continue, team approves"
+**AI Response**: "Recorded the team's approval of the final whole-product Build and Test. Construction phase complete; Operations is a placeholder in AI-DLC v1.0.1. Next: documentation (carry Construction changes back to the Inception documents, README, Codex rule file gap)."
+**Context**: Construction complete; workflow stages done
+
+---
+
+## Documentation Carry-back - Plan and Questions
+**Timestamp**: 2026-12-08T07:49:14Z
+**User Input**: (none new; continuing "Approve & Continue, team approves")
+**AI Response**: "Created aidlc-docs/construction/plans/documentation-carry-back-plan.md: 9 steps and 4 questions (Q1 Codex rule file, Q2 depth of the Inception carry-back, Q3 final README, Q4 favicon W-1). Checked the audit: Codex was used for a read-only review of the U4 question plan and for implementing the approved U4 and U5 backend and frontend code steps in worktrees, dispatched and reviewed by Claude Code; no AGENTS.md was ever committed. Waiting for the team's answers."
+**Context**: Documentation carry-back; waiting for answers
+
+---
+
+## Documentation Carry-back - Team Answers
+**Timestamp**: 2026-12-08T07:49:37Z
+**User Input**: "All A, team agrees with the recommendations"
+**AI Response**: "Recorded Q1-Q4 = A in documentation-carry-back-plan.md (AGENTS.md added and explained; in-place carry-back with change tables; full final README; inline favicon). Starting step 1 (collect Construction changes)."
+**Context**: Documentation carry-back started
+
+---
+
+## Documentation Carry-back - Work Done
+**Timestamp**: 2026-12-08T07:58:53Z
+**User Input**: (none new; continuing "All A, team agrees with the recommendations")
+**AI Response**: "Carried the Construction changes back per Q2 A: requirements.md (13 in-place marks: FR-4.3 journal language, FR-4.4 pre-fetch, FR-4.5 / NFR-1.3 chat 4 steps, FR-5.1 per-run grounding, FR-6.4 / NFR-3.6 no save_journal tool, FR-7.1 list_rated_notes and offline lookup_place, FR-7.2 bounded history and reload resume, FR-11.3 times and safety line, FR-11.4 AI pre-check confirmed by reviewers, NFR-1.2 demo laptop; assumptions resolved; success metrics with final results; change table of 13 rows); stories.md (US-09, US-10, US-14, US-15, US-20, US-23, US-24 and the traceability table; change table); personas unchanged; application-design.md, components.md, component-methods.md, services.md, component-dependency.md (chat tools and step cap, pre-fetch and chunks, error classes, evaluation through TestClient; change tables); docs/vision.md (results, risk mitigation, open questions answered) and docs/technical-environment.md (run command, database file, scripts, tools, grounding, Hypothesis, evaluation command). Wrote the final README.md per Q3 A (team and NetIDs with unit owners, Claude Code and Codex use, AGENTS.md added after the Codex work, features, install and run, tests, evaluation, results against targets, known limits, collaboration plan and what was done, timeline, repository layout checked against the tree). AGENTS.md (copy of CLAUDE.md), favicon W-1 with test_pages_have_inline_favicon, launch.json cleanup. Checks: relative links and code fences in every edited document OK; ruff, ruff format (195 files), mypy --strict (139 files) clean; 569 passed, 4 deselected, coverage 97%. Plan 9/9 ticked; aidlc-state.md updated; PROMPT_LOG #53 written. Waiting for the team's review."
+**Context**: Documentation carry-back done; team review requested
+
+---

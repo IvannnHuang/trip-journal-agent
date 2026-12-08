@@ -2,7 +2,7 @@
 
 ## Language and Package Manager
 
-- **Python 3.12+**
+- **Python 3.12+** (the final checks ran on Python 3.13.5 with uv 0.13.6)
 - **uv** for all package management and running commands (`uv sync`, `uv run`); no pip, poetry or conda
 - `pyproject.toml` holds all project and tool configuration; `uv.lock` is committed
 
@@ -11,19 +11,19 @@
 | Purpose | Choice | Notes |
 |---|---|---|
 | Web framework | **FastAPI** with **Pydantic v2** | JSON API under `/api/...` plus server-rendered pages |
-| Pages | **Jinja2** templates + **htmx** (one static script file) | No JavaScript build step |
-| Storage | **SQLite** through the standard-library `sqlite3` module | One file `data/trip.db`; **FTS5** full-text index for note search |
+| Pages | **Jinja2** templates + **htmx**, plus two small scripts (`journal.js`, `chat.js`) | No JavaScript build step *(changed in Construction, U4, U5: the journal editor and the chat panel keep page-only state)* |
+| Storage | **SQLite** through the standard-library `sqlite3` module | One file `data/trip_journal.db` (setting `TRIP_JOURNAL_DB`) *(changed in Construction, U1: file name)*; **FTS5** full-text index for note search |
 | LLM client | **openai** Python SDK pointed at Ollama's OpenAI-compatible endpoint (`http://localhost:11434/v1`) | Chat completions with `tools` (function calling) |
 | HTTP client (place lookup) | **httpx** | Async, with timeouts |
-| Server | **uvicorn** | `uv run uvicorn trip_journal.main:app --reload` |
+| Server | **uvicorn** | `uv run trip-journal` (binds `127.0.0.1`, port 8000 or `TRIP_JOURNAL_PORT`) *(changed in Construction, U1: the app is built by `create_app()`, started through a project script)* |
 
 ## LLM and Agent
 
 - **Provider:** Ollama, running locally on each teammate's laptop
-- **Planned model:** `qwen3:8b` (supports tool calling); fallback to a smaller or larger tool-capable model from the Ollama library if laptops are too slow or tool calls are unreliable. Model name is a setting, not hard-coded.
-- **Agent loop:** our own small loop (no agent framework): send messages + tool schemas → if the model returns tool calls, validate the arguments with Pydantic, run the tool, append the result, repeat; stop at a final answer or after **8 steps** max
-- **Tools (read-only over the user's data, except the explicit save step):** `list_day_stops(day)`, `get_stop_notes(stop_id)`, `find_photos(start, end)`, `search_notes(query)`, `lookup_place(lat, lon)`
-- **Grounding:** generated text must cite record ids (`[stop:12]`, `[note:40]`); a checker rejects or flags sentences whose citations are missing or do not exist
+- **Model:** `qwen3:8b` (supports tool calling; confirmed in the U1 model spike); fallback to a smaller or larger tool-capable model from the Ollama library if laptops are too slow or tool calls are unreliable. Model name is a setting, not hard-coded.
+- **Agent loop:** our own small loop (no agent framework): send messages + tool schemas → if the model returns tool calls, validate the arguments with Pydantic, run the tool, append the result, repeat; stop at a final answer or after **8 steps** max for a journal call and **4** for a chat answer *(changed in Construction, U5: answer speed)*
+- **Tools (all read-only; the journal service does the save step, not the model):** `list_day_stops(day)`, `get_stop_notes(stop_id)`, `find_photos(start, end)`, `search_notes(query)`, `lookup_place(lat, lon)`; the chat adds `list_rated_notes(min_rating, limit)` *(changed in Construction, Application Design C12, U5: no `save_journal` tool; ratings tool for the chat)*
+- **Grounding:** generated text must cite record ids (`[stop:12]`, `[note:40]`); a checker flags sentences whose citations are missing or point to records the agent did not retrieve in that run *(changed in Construction, U4, U5: stricter than "do not exist")*
 - **Prompts** live in versioned files under `trip_journal/agent/prompts/`, not inline strings
 
 ## Cloud Provider and Deployment Model
@@ -103,8 +103,9 @@ flowchart TB
 | Unit tests | **pytest** | Domain functions and tools: ≥ 80% line coverage (pytest-cov) |
 | Agent tests | pytest with a **fake LLM client** that returns scripted tool calls | Agent loop, step limit, argument validation, error handling — no real model needed |
 | API tests | FastAPI `TestClient` | Each endpoint: success and error cases |
-| LLM evaluation | Small script over the sample trips | Grounding rate, note-classification accuracy, Q&A accuracy (targets in the vision document) |
-| Lint / types | **ruff** (lint + format), **mypy** | Must pass before merging |
+| LLM evaluation | `uv run python scripts/evaluate.py` over the sample trips | Grounding rate, note-classification accuracy, Q&A accuracy (targets in the vision document), plus journal and answer times and a prompt-injection safety line *(changed in Construction, U6: times and safety line)* |
+| Property-based tests | **Hypothesis** (Partial mode) | Round trips and invariants of parsing, merging, grounding and the evaluation; `HYPOTHESIS_PROFILE=ci` for the long run *(added in Requirements, NFR-7)* |
+| Lint / types | **ruff** (lint + format), **mypy** (`--strict`) | Must pass before merging |
 
 ## Do NOT Use
 
@@ -126,7 +127,7 @@ flowchart TB
 
 - **Auth:** none — single user on `localhost`; the server binds to `127.0.0.1` only.
 - **Input validation:** every import file and request body is a Pydantic model; import files are limited to 20 MB; unknown fields are rejected.
-- **LLM output is untrusted:** tool arguments from the model are validated with Pydantic before running; tools are read-only except `save_journal`, which only writes generated paragraphs; model text is HTML-escaped by Jinja2 autoescape before display.
+- **LLM output is untrusted:** tool arguments from the model are validated with Pydantic before running; all model tools are read-only, and the journal service saves only generated paragraphs *(changed in Construction, Application Design C12: no `save_journal` tool)*; model text is HTML-escaped by Jinja2 autoescape before display.
 - **Prompt injection:** note text is passed to the model as data inside clearly delimited tool results, never as instructions; tools cannot reach the file system or the network except the place lookup.
 - **Secrets:** none needed with Ollama. If a hosted provider is ever enabled, its key lives in a git-ignored `.env` file read through environment variables, never committed or logged.
 - **Privacy:** only synthetic sample data is committed; `data/` (the local database) is git-ignored.
@@ -217,3 +218,19 @@ def test_citation_to_missing_record_is_flagged() -> None:
     text = "The museum was closed [stop:99]."
     assert find_unsupported_sentences(text, KNOWN) == ["The museum was closed [stop:99]."]
 ```
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)* or *(decided in ...)*.
+
+| # | Unit | Change |
+|---|---|---|
+| 1 | U1 | Run with `uv run trip-journal`; database file `data/trip_journal.db`; settings from `TRIP_JOURNAL_*` environment variables and the Settings page |
+| 2 | Application Design C12, U5 | No `save_journal` tool; chat tool `list_rated_notes`; chat capped at 4 steps |
+| 3 | U4, U5 | Two small page scripts (`journal.js`, `chat.js`) next to htmx |
+| 4 | U4, U5 | Grounding uses the ids retrieved in the run |
+| 5 | U6 | Evaluation command and its extra measurements; Hypothesis listed with the test tools |
+
+The example code patterns above are the Inception examples and are kept as written; the real code is in `trip_journal/` (for example `trip_journal/domain/grounding.py`).

@@ -4,15 +4,12 @@
     {
       "name": "trip-journal-u5",
       "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-NoProfile", "-Command", "$env:TRIP_JOURNAL_PORT='8791'; $env:TRIP_JOURNAL_DB=\"$env:TEMP\\bt-u5.db\"; Remove-Item $env:TRIP_JOURNAL_DB -ErrorAction SilentlyContinue; .venv\\Scripts\\python.exe -m trip_journal.main"],
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "$env:TRIP_JOURNAL_PORT='8791'; $env:TRIP_JOURNAL_DB=\"$env:TEMP\\bt-u5.db\"; Remove-Item $env:TRIP_JOURNAL_DB -ErrorAction SilentlyContinue; .venv\\Scripts\\python.exe -m trip_journal.main"
+      ],
       "port": 8791
-    },
-    {
-      "name": "trip-journal-u5-bt",
-      "runtimeExecutable": "powershell",
-      "runtimeArgs": ["-NoProfile", "-Command", "$env:TRIP_JOURNAL_PORT='8793'; $env:TRIP_JOURNAL_DB=\"$env:TEMP\\bt-u5-bt.db\"; Remove-Item $env:TRIP_JOURNAL_DB -ErrorAction SilentlyContinue; .venv\\Scripts\\python.exe -m trip_journal.main"],
-      "port": 8793,
-      "autoPort": false
     }
   ]
 }

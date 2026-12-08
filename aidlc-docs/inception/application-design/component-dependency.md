@@ -73,8 +73,8 @@ flowchart TB
     JOB["JobRunner"]
   end
   subgraph AGT["agent/"]
-    LOOP["AgentLoop<br/>max 8 steps"]
-    TOOLS["Tool registry<br/>5 read-only tools"]
+    LOOP["AgentLoop<br/>max 8 steps, 4 for chat"]
+    TOOLS["Tool registry<br/>6 read-only tools"]
     JA["JournalAgent"]
     CA["ChatAgent"]
     NO["NoteOrganizer"]
@@ -194,3 +194,15 @@ flowchart LR
 ```
 
 Text alternative: an import file is stored in SQLite. The tools read records, with their ids, for the agent. The agent's draft goes through the grounding check and then the journal merge, which keeps user paragraphs. The save step writes only generated paragraphs back to SQLite. Chat answers follow the same path up to the grounding check and are then returned without being saved.
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*.
+
+| # | Unit | Change |
+|---|---|---|
+| 1 | U5 | Diagram: chat step cap 4; the chat adds a sixth read-only tool, `list_rated_notes` |
+
+The dependencies between components did not change.

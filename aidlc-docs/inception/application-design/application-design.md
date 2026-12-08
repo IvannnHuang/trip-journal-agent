@@ -26,9 +26,9 @@ This document consolidates the application design. The details are in:
 | Q10 | Journal traces saved; chat traces not | "How this was made" is shown again for a saved journal; chat traces stay in the page |
 | Q11 | Environment defaults, overridden by a SQLite settings table | A Settings page changes the model, the URL and place lookup without a restart |
 | Q12 | `LLMClient` protocol | `OllamaClient` (openai SDK) and `FakeLLMClient` (tests) injected through `Depends` |
-| Q13 | In-process evaluation script | `scripts/evaluate.py` calls the service coroutines against a temporary database |
+| Q13 | In-process evaluation script | `scripts/evaluate.py` drives the app in process (FastAPI `TestClient`) against in-memory databases: one app runs the organizer on the raw notes, a second one is seeded with the team's labels for journals and Q&A *(changed in Construction, U6: going through the app's own routes and job limits measures what the user sees)* |
 
-Additional design decision: **`save_journal` is a service step, not a tool.** The model is offered only the five read-only tools, so it has no way to write data. JournalService performs the save, which writes generated paragraphs only (FR-6.4, NFR-3.6).
+Additional design decision: **`save_journal` is a service step, not a tool.** The model is offered only read-only tools (five for the journal; the chat adds `list_rated_notes` *(changed in Construction, U5: ratings live on accepted suggestions)*), so it has no way to write data. JournalService performs the save, which writes generated paragraphs only (FR-6.4, NFR-3.6).
 
 ---
 
@@ -49,7 +49,7 @@ flowchart TB
   end
   subgraph LOGIC["🧠 Agent and domain"]
     direction LR
-    AGT["🤖 agent/<br/>AgentLoop, max 8 steps<br/>JournalAgent · ChatAgent<br/>NoteOrganizer · LLMClient<br/>5 read-only tools"]
+    AGT["🤖 agent/<br/>AgentLoop, max 8 steps, 4 for chat<br/>JournalAgent · ChatAgent<br/>NoteOrganizer · LLMClient<br/>6 read-only tools"]
     DOM["✅ domain/, pure<br/>import schema · days<br/>grounding · journal merge"]
   end
   subgraph STORE["💾 Data and places"]
@@ -136,7 +136,8 @@ Text alternative: there are five layers. The pages and the JSON API call the ser
 | `get_stop_notes` | `stop_id: int` | Notes with id, text, local time and organized fields if accepted |
 | `find_photos` | `start_local, end_local: datetime` | Photo ids with local time and location |
 | `search_notes` | `query: str (1–100 chars), limit ≤ 20` | Note hits (id, stop id, snippet) from FTS5 |
-| `lookup_place` | `lat (−90..90), lon (−180..180)` | Place name plus source (import, cache, nominatim or none) |
+| `lookup_place` | `lat (−90..90), lon (−180..180)` | Place name plus source (import, cache, nominatim or none); in the chat only import or cache, never a network request *(changed in Construction, U5: no outbound call during a chat)* |
+| `list_rated_notes` (chat only) | `min_rating: 1..5 (default 1)`, `limit ≤ 20` | Accepted suggestions with a rating, with note and stop ids *(changed in Construction, U5: added for rating questions)* |
 
 ### Main service methods
 
@@ -207,3 +208,19 @@ Text alternative: there are five layers. The pages and the JSON API call the ser
 - The prompt texts and the JSON reply format for journal slots and organizer suggestions
 - Final API paths, request and response models, and htmx fragment names
 - Rounding of the place-cache key (coordinate precision)
+
+---
+
+## Changes during Construction
+
+Statements above that changed are marked *(changed in Construction, ...)*.
+
+| # | Unit | Change | Where |
+|---|---|---|---|
+| 1 | U5 | Chat tool `list_rated_notes`; offline `lookup_place` in the chat; chat loop capped at 4 steps, 512 output tokens, thinking off | §1, §2, §4 |
+| 2 | U4 | Journal: the app pre-fetches the day's stops and notes as step 0; long days are written in chunks plus a summary call; trace rows carry a `group` (`prefetch`, `part n`, `summary`) | services.md Flow 4 |
+| 3 | U4, U5 | Grounding checks ids the run retrieved (stored trace), not every id of the trip | services.md Flows 4, 6 |
+| 4 | U3, U4, U5 | Error classes added: `JobTimeoutError`, `JobCancelledError`, `ModelCallError`, `ChatIncompleteError`, `AgentOutputCutError`, `BadQuestionError`, `BadHistoryError`, `SuggestionStateError` (409), `SuggestionEditError` (422), `NoRecordsError`, `ParagraphTooLongError`, `JobRunningError`; busy stays HTTP 429 | component-methods.md |
+| 5 | U3, U4 | `AgentLoop` and `LLMClient.chat` gain optional `reasoning_effort`, request timeout and `max_tokens`; each job has a time limit | component-methods.md C11 |
+| 6 | U6 | The evaluation drives the app with `TestClient` over in-memory databases | §1 Q13 |
+| 7 | U5 | Job cancel deferred: a chat job is capped at 600 s and Ask is disabled while it runs | services.md |

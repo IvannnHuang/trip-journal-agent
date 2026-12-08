@@ -4,16 +4,16 @@
 - **Project Name**: Trip Journal Agent
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
-- **Current Phase**: CONSTRUCTION
-- **Current Stage**: Final whole-product Build and Test - DONE, awaiting approval (2026-12-08)
-- **Session Scope**: U5 Trip Q&A, one stage per session started by the main chat (FD and NFR Requirements done 2026-11-28; next Code Generation). Earlier: Inception complete; U1-U4 complete.
+- **Current Phase**: CONSTRUCTION (complete)
+- **Current Stage**: Construction complete (final Build and Test approved 2026-12-08); documentation carry-back done, waiting for the team's review
+- **Session Scope**: Documentation carry-back after Construction (plan aidlc-docs/construction/plans/documentation-carry-back-plan.md). Earlier: Inception complete; U1-U6 complete; final Build and Test approved.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
 ## Workspace State
-- **Existing Code**: No
-- **Programming Languages**: None yet (planned: Python 3.12+, per docs/technical-environment.md)
-- **Build System**: None yet (planned: uv + pyproject.toml)
-- **Project Structure**: Empty (documentation only)
+- **Existing Code**: No at Inception; after Construction: package `trip_journal/`, tests in `tests/`, scripts in `scripts/`
+- **Programming Languages**: Python 3.12+ (final checks on 3.13.5)
+- **Build System**: uv + pyproject.toml (uv.lock committed)
+- **Project Structure**: Empty at Inception (documentation only); see the README "Repository layout" for the final tree
 - **Reverse Engineering Needed**: No
 - **Workspace Root**: /Users/zarifkarim/info/trip-journal-agent (Inception); D:\documents\web\classes\INFO5940\trip-journal-agent (U1 Construction session, Windows 11)
 
@@ -46,7 +46,7 @@
 - [x] Units Generation - EXECUTE (approved 2026-11-23: 6 units, U1-U6)
 
 ### 🟢 CONSTRUCTION PHASE
-#### U1 Foundation (in progress; owner Zarif Karim, reviewer Ivan Huang)
+#### U1 Foundation (complete; owner Zarif Karim, reviewer Ivan Huang)
 - [x] Model spike (plan Q8 A) - COMPLETED (box ticked 2026-12-08: the results were recorded 2026-11-26 but the box was left unchecked): script written; qwen3:8b smoke test passed on the Windows laptop (6/6); first full run interrupted 2026-11-26T02:01Z (Ollama stopped, no JSON saved); script fixed to save after every run; rerun done on this laptop 2026-11-26T03:36Z (qwen3:8b 18/18, llama3.1:8b 12/18, qwen3:4b stopped after 3 runs); summary in aidlc-docs/construction/u1-foundation/model-spike-results.md; other laptops skipped by team decision (2026-11-26)
 - [x] Functional Design - COMPLETED (approved 2026-11-26T04:06:04Z; 26 answers all A; assumptions A-1..A-3 accepted; 4 artifacts in aidlc-docs/construction/u1-foundation/functional-design/)
 - [x] NFR Requirements - COMPLETED (approved 2026-11-26T05:05:00Z; 9 answers all A: default qwen3:8b thinking on; FD Q3 A rule kept, speed fail recorded as known limitation; NFR-1.1 kept as targets; job 5 min; per-call 120 s; Nominatim 5 s (A-3 confirmed); Hypothesis + ci profile; console logging; lower bounds + uv.lock); 2 artifacts in aidlc-docs/construction/u1-foundation/nfr-requirements/
@@ -79,7 +79,7 @@
 - [x] Code Generation - COMPLETED (approved by owner 2026-11-28T12:28:31Z "Continue to Next Stage"; Codex allowed as implementer by owner, 2026-11-27T22:28:36Z; Part 1 plan written 2026-11-28T00:16:31Z, aidlc-docs/construction/plans/u4-daily-journal-code-generation-plan.md, 22 steps, D-1..D-14; plan approved 2026-11-28T00:18:55Z "Approve, start Part 2"; Part 2 in progress: step 7 prompts + D-14 organizer.md done in main checkout; Codex C1 done 2026-11-28T00:45:58Z in worktree ../trip-journal-agent-wt/u4-backend (branch codex/u4-backend, uncommitted), Codex reports 413 passed, cov 98%, ruff + mypy clean; D-15 added (>50 stops/day known limit); C1 reviewed (Codex read-only review of save step, D-16 fixes) and applied to main working tree after owner OK; C2 frontend by Codex in ../trip-journal-agent-wt/u4-frontend, reviewed by Claude (R1 fresh read, R2 escaping verified; 3 fixes, 2 tests), applied to main 2026-11-28T03:37:31Z on owner "应用到 main"; 2026-11-28: 427 passed, 4 deselected, cov 98%, ci property 42 passed, ruff/format/mypy clean, browser checks pass; Part 2 done, 22/22 steps ticked, code summary in aidlc-docs/construction/u4-daily-journal/code/code-summary.md; nothing committed)
 - [x] Build and Test - COMPLETED (approved by owner 2026-11-28T13:32:37Z "批准，继续"; 2026-11-28T13:19:35Z: build OK; 427 passed, 1 test-only ResourceWarning traced to tests/api/test_jobs_api.py:29 (app built without lifespan); ci property 42 passed; browser integration 10/11 PASS, J10 reload during a job accepted by owner as known limitation; P.7 pass warm (first page request 422 ms); P.4 over target on CPU-bound laptop: 171.2 s / 142.0 s minimal day, 709.8 s 14-stop day, chunk 2 283 s near the 300 s per-call limit; G.3 minimal 6 unsupported, 06-14 17 unsupported, about 13 invented details, stop:302 empty; JR-CI1 category 89% stop 89% same as U3; nothing fixed, nothing committed; 5 files in aidlc-docs/construction/build-and-test/u4-daily-journal/)
 
-#### U5 Trip Q&A (in progress; owner Ivan Huang, reviewer Zarif Karim)
+#### U5 Trip Q&A (complete; owner Ivan Huang, reviewer Zarif Karim)
 - [x] Functional Design - COMPLETED (approved by owner 2026-11-28T14:03:26Z "批准，进入 NFR"; plan aidlc-docs/construction/plans/u5-trip-qa-functional-design-plan.md, all 23 answers A at 2026-11-28T14:00:48Z; 4 artifacts written 2026-11-28T14:02:21Z in aidlc-docs/construction/u5-trip-qa/functional-design/; interface changes IC-1..IC-6)
 - [x] NFR Requirements - COMPLETED (approved by owner 2026-11-28T14:40:48Z "批准，继续"; plan aidlc-docs/construction/plans/u5-trip-qa-nfr-requirements-plan.md, all 12 answers A at 2026-11-28T14:38:48Z: chat per-call 240 s, job 600 s; target <=180 s one-tool / <=300 s any, US-14 30 s stretch (known limit on CPU); thinking off; max_tokens 512 (IC-7); tool results capped 3,000 chars, WARNING over 12,000 prompt chars; elapsed seconds in progress; chat.end count-only log line; manual smoke check; U1 PBT profiles P-1..P-5; no new dependency; 2 artifacts written 2026-11-28T14:40:03Z in aidlc-docs/construction/u5-trip-qa/nfr-requirements/)
 - [-] NFR Design - SKIP (owner Q12 A, 2026-11-28T14:38:48Z; implementation notes N-1..N-8 in nfr-requirements.md §9)
@@ -104,14 +104,17 @@
 - [ ] Build and Test - EXECUTE
 
 #### Final whole-product Build and Test (all units)
-- [ ] Build and Test - DONE, AWAITING APPROVAL (2026-12-08; U1 files moved to aidlc-docs/construction/build-and-test/u1-foundation/, whole-product files at aidlc-docs/construction/build-and-test/; build OK; 568 + 4 slow passed, coverage 97%; ci properties 55 passed; integration: evaluation flow all jobs done, 13 pages in headless Chrome 200 with no JS errors (favicon 404 nit W-1), CI-1 6/6; speed pass; quality: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety pass, 11 invented facts)
+- [x] Build and Test - COMPLETED (approved 2026-12-08T07:48:20Z "Approve & Continue, team approves"; U1 files moved to aidlc-docs/construction/build-and-test/u1-foundation/, whole-product files at aidlc-docs/construction/build-and-test/; build OK; 568 + 4 slow passed, coverage 97%; ci properties 55 passed; integration: evaluation flow all jobs done, 13 pages in headless Chrome 200 with no JS errors (favicon 404 nit W-1), CI-1 6/6; speed pass; quality: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety pass, 11 invented facts)
+
+#### Documentation carry-back (after Construction)
+- [x] Documentation carry-back - DONE, waiting for the team's review (plan aidlc-docs/construction/plans/documentation-carry-back-plan.md, Q1-Q4 A at 2026-12-08T07:49:37Z, 9/9 steps ticked 2026-12-08T07:58:53Z; requirements.md, stories.md, application-design/ (5 files), docs/vision.md, docs/technical-environment.md with in-place marks and change tables; personas unchanged; final README.md; AGENTS.md; favicon W-1 with page test; launch.json cleanup; PROMPT_LOG #53)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
 
 ## Current Status
-- **Lifecycle Phase**: CONSTRUCTION
-- **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
-- **Current Stage**: Final whole-product Build and Test - DONE, awaiting approval (2026-12-08)
-- **Next Step**: Team approval of the final Build and Test; then documentation (Inception carry-back, README); Operations is a placeholder
-- **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z
+- **Lifecycle Phase**: CONSTRUCTION (complete)
+- **Current Unit**: none (all six units complete)
+- **Current Stage**: Documentation carry-back done (9/9 plan steps), waiting for the team's review
+- **Next Step**: Team review of the carried-back documents and the final README; then the demo video and peer evaluation (team tasks outside AI-DLC). Operations is a placeholder in AI-DLC v1.0.1
+- **Status**: Inception documents, docs/vision.md and docs/technical-environment.md carry the Construction changes (in-place marks plus a change table each); final README; AGENTS.md added; favicon W-1 fixed with a page test; 569 passed, 4 deselected, coverage 97%, ruff / format / mypy clean
