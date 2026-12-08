@@ -1870,3 +1870,11 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Functional Design, Step 3-4 (plan stored); waiting for answers
 
 ---
+
+## Session Working Rule - Pushing
+**Timestamp**: 2026-12-08T06:15:44Z
+**User Input**: "no, i will push updates myself"
+**AI Response**: "Understood: the AI commits locally after each step and never pushes; the driver pushes. Commit c678b1a stays local."
+**Context**: U6 Functional Design, waiting for answers; working rule for this session
+
+---
