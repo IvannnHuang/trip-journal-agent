@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION
-- **Current Stage**: U6 Functional Design - AWAITING APPROVAL (artifacts written 2026-12-08)
+- **Current Stage**: U6 NFR Requirements - IN PROGRESS (2026-12-08)
 - **Session Scope**: U5 Trip Q&A, one stage per session started by the main chat (FD and NFR Requirements done 2026-11-28; next Code Generation). Earlier: Inception complete; U1-U4 complete.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
@@ -88,8 +88,8 @@
 - [x] Build and Test - COMPLETED (approved by owner 2026-12-01T19:53:46Z "接受，批准"; fix rounds #46 (findings 1, 3, 4) and #47 (finding 2): 496 passed, smoke check 6/6 correct, 0 unsupported; museum follow-up embellishment accepted as known limit; reload during a job (finding 5) left for U6; first run 2026-12-01T19:29:18Z: build OK; 493 passed, 0 warnings, cov 98%; ci property 47 passed (not repeated); real-model smoke check 6/6 done, 0 unsupported, 0 invented, 2 under-answers (cafe search + follow-up); P.3 pass 3.4-78.2 s; browser on port 8793 (8791 held by another app process): reload during a job = known limitation like U4 J10, museum follow-up notes NOT empty, model invented a rating (grounding id-based, marked supported); P.7 pass warm, first requests 469 / 294 ms, 503 not measured; nothing fixed, nothing committed; 5 files in aidlc-docs/construction/build-and-test/u5-trip-qa/)
 
 #### U6 Sample Data and Evaluation (in progress; owner Edwin Chen, reviewer Ivan Huang; driver this session Zarif Karim)
-- [ ] Functional Design - AWAITING APPROVAL (plan with 20 questions created 2026-12-08T06:14:30Z: aidlc-docs/construction/plans/u6-sample-data-and-evaluation-functional-design-plan.md; all 20 answers A at 2026-12-08T06:20:12Z (team took the AI's recommendations); 5 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/; carry-in CI-1 reload resume; CI-1 pointer added to U4 and U5 frontend-components.md)
-- [ ] NFR Requirements - EXECUTE
+- [x] Functional Design - COMPLETED (approved 2026-12-08T06:24:30Z "Continue to Next Stage"; plan with 20 questions created 2026-12-08T06:14:30Z: aidlc-docs/construction/plans/u6-sample-data-and-evaluation-functional-design-plan.md; all 20 answers A at 2026-12-08T06:20:12Z (team took the AI's recommendations); 5 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/; carry-in CI-1 reload resume; CI-1 pointer added to U4 and U5 frontend-components.md)
+- [ ] NFR Requirements - IN PROGRESS (plan aidlc-docs/construction/plans/u6-sample-data-and-evaluation-nfr-requirements-plan.md)
 - [-] NFR Design - EXPECTED SKIP (confirm at NFR Requirements)
 - [-] Infrastructure Design - SKIP
 - [ ] Code Generation - EXECUTE
@@ -109,6 +109,6 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
-- **Current Stage**: U6 Functional Design - AWAITING APPROVAL (artifacts written 2026-12-08)
-- **Next Step**: team approves U6 Functional Design, then U6 NFR Requirements (carry: museum embellishment known limit, finding 5 reload resume)
+- **Current Stage**: U6 NFR Requirements - IN PROGRESS (2026-12-08)
+- **Next Step**: team answers the U6 NFR Requirements questions (carry: museum embellishment known limit, finding 5 reload resume)
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

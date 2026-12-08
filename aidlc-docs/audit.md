@@ -1918,3 +1918,27 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Functional Design awaiting approval; commit checkpoint
 
 ---
+
+## U6 Functional Design - Approval
+**Timestamp**: 2026-12-08T06:24:30Z
+**User Input**: "Continue to Next Stage, and yes give recommended answers again"
+**AI Response**: "U6 Functional Design approved (committed by the driver as d6e7019). Marked complete in aidlc-state.md. Working rule confirmed: for each question file the AI also gives recommended answers with reasons in chat for the team to accept or change. Starting U6 NFR Requirements: ran uv sync (environment was missing on this Mac) and started scripts.check_u5_model in the background to measure qwen3:8b speed on this laptop (Apple M3 Pro, 18 GB, Ollama 0.40.3)."
+**Context**: U6 Functional Design complete; U6 NFR Requirements started
+
+---
+
+## U6 NFR Requirements - Plan and Speed Check
+**Timestamp**: 2026-12-08T06:26:33Z
+**User Input**: (none new)
+**AI Response**: "Ran scripts.check_u5_model on this laptop (Apple M3 Pro, qwen3:8b on the GPU): 6/6 done, 0 unsupported, 17.3 s for the first question (model load), 1.1-3.4 s for the others, 31 s in total. Wrote aidlc-docs/construction/plans/u6-sample-data-and-evaluation-nfr-requirements-plan.md with the speed evidence, a full-run estimate of about 6-16 minutes, the decisions already fixed by U1-U5, and 12 questions (run-time cap, which laptop's timings count, run-to-run variation, warm-up, progress output, results files in git, code location, machine info without a new dependency, coverage and test time, file-check timing, Ollama failure mid-run, NFR Design skip)."
+**Context**: U6 NFR Requirements, Steps 1-4 (plan stored); waiting for the team's answers
+
+---
+
+## Working Rule - Wording of Commits and Documents
+**Timestamp**: 2026-12-08T06:26:33Z
+**User Input**: "also dont say reocmmended answers requested, this is the work of use team memebrs for the ocmmit mesages and markdown stuff, but you are providing us wiht tthe reocmmedned answers"
+**AI Response**: "Understood: commit messages and document headers describe the work and the team's decisions (for example 'team answers'), not the request for recommendations. The AI still gives a recommended option per question in chat; the team decides. audit.md keeps each raw input and the AI's action as the workflow requires."
+**Context**: Working rule for this session
+
+---
