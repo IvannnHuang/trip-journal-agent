@@ -110,5 +110,5 @@
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang)
 - **Current Stage**: U6 Code Generation Part 2 - IN PROGRESS (2026-12-08)
-- **Next Step**: team review gate (step 5): Edwin and Ivan review reports/u6-sample-data-review.md; then steps 6-22 (carry: museum embellishment known limit, finding 5 reload resume)
+- **Next Step**: U6 Code Generation steps 14-22 (CI-1 frontend, tests, prompt log, code summary, checks); steps 1-13 done (carry: museum embellishment known limit, finding 5 reload resume)
 - **Status**: U4 committed (3be6d74); test-only ResourceWarning fixed (427 passed, no warnings); Codex worktrees and branches removed 2026-11-28T13:56:44Z

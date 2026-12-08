@@ -1990,3 +1990,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Code Generation Part 2, steps 1-4 complete; step 5 review gate (waiting for the team)
 
 ---
+
+## U6 Code Generation - Step 5 Team Review Gate (Sample Data Agreed)
+**Timestamp**: 2026-12-08T06:39:39Z
+**User Input**: "agreed, reviewed by Edwin and Ivan"
+**AI Response**: "Recorded the team's agreement: Edwin Chen and Ivan Huang reviewed the two sample trips, the 62 labels and the 24 questions (reports/u6-sample-data-review.md), including the five judgment calls raised (k-n10 logistics, truffle-dumpling note food, oolong tea food, t-q09 wrong-stop cash note, k-q07 two temples at 500 yen), and agreed with no changes. The 'agreed' field of evaluation/note_labels.json and evaluation/questions.json now names them (US-22 rule). Step 5 ticked. Continuing with steps 6-13."
+**Context**: U6 Code Generation Part 2, step 5 complete
+
+---
+
+## U6 Code Generation - Steps 6-13 (Evaluation Package) Check-in
+**Timestamp**: 2026-12-08T06:45:53Z
+**User Input**: (none new; continuing "agreed, reviewed by Edwin and Ivan")
+**AI Response**: "Steps 6-13 done: trip_journal/evaluation/ (files, scoring, machine, report, review, runner), scripts/evaluate.py, evaluation/README.md, .gitignore rule for results and review sheets (only final-* committed). ruff, format and mypy --strict clean. File checks pass on the committed data (62 labels, 24 questions). A quick real-model run of --part qa --trip kyoto worked end to end: 11/12 correct (91.7%), not-in-records 3/3, 0 unsupported sentences, answer time median 4.8 s, max 10.9 s, warm-up 4.2 s; k-q07 'How much did the temple entrance tickets cost?' got 'That is not in your records.' (a real model miss, not a script fault; no prompt change, per Q20 it is decided at Build and Test). PROMPT_LOG #50. Check-in after section B (Q1 A); next steps 14-22."
+**Context**: U6 Code Generation Part 2, steps 6-13 complete; check-in
+
+---

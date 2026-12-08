@@ -18,3 +18,10 @@ __pycache__/
 .coverage
 htmlcov/
 .hypothesis/
+# ADDED [PROMPT #50]: U6 evaluation outputs; only the final run is committed (N-8, U6-NFR-M.4).
+/evaluation/results/*
+!/evaluation/results/.gitkeep
+!/evaluation/results/final-*.json
+/evaluation/manual_review/*
+!/evaluation/manual_review/.gitkeep
+!/evaluation/manual_review/final-*.md

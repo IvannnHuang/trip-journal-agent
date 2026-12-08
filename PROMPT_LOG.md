@@ -591,3 +591,15 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** ADDED `sample_data/trip_kyoto.json`, `sample_data/trip_taipei.json`, `evaluation/note_labels.json`, `evaluation/questions.json`, `reports/u6-sample-data-review.md` (JSON has no comment syntax, so no ADDED tags inside).
 **Tests:** import check through `POST /api/trips` on `:memory:`: both 201, 3 and 4 days.
+
+## 50. U6 Sample Data and Evaluation: evaluation package and command (steps 5-13)
+
+**Date:** 2026-12-08
+
+**Prompt:**
+> agreed, reviewed by Edwin and Ivan
+
+**Answer:** Recorded the team's agreement in the label and question files (US-22 rule). Wrote `trip_journal/evaluation/`: `files.py` (strict Pydantic models for labels and questions, BR-F1..F8 checks, note day per DD-3), `scoring.py` (normalization, term-group matching, strict organizer scoring, safety line, grounding, Q&A keyword scoring, timing summaries), `machine.py` (OS, CPU, cores, memory; no host or user name), `report.py` (metrics next to targets, console report, results JSON), `review.py` (review sheets with candidate stop names, times and ratings; reviewer split BR-M2), `runner.py` (app A organizer on raw data, app B with the labels seeded as accepted for journals and Q&A, warm-up, follow-up history, early stop after 5 model_unavailable in a row), plus `scripts/evaluate.py` (`--part`, `--trip`, `--verbose`; exit 0 / 1 / 2 / 130), `evaluation/README.md` and the `.gitignore` rule for results. Quick real-model check `--part qa --trip kyoto`: 11/12 correct, 3/3 not in records, 0 unsupported, answers 2.9-10.9 s (median 4.8 s); k-q07 (temple tickets) answered "That is not in your records." although both temple notes say 500 yen.
+
+**Code:** ADDED `trip_journal/evaluation/__init__.py`, `files.py`, `scoring.py`, `machine.py`, `report.py`, `review.py`, `runner.py`, `scripts/evaluate.py`, `evaluation/README.md`, `evaluation/results/.gitkeep`, `evaluation/manual_review/.gitkeep`; CHANGED `.gitignore`. Tagged `[PROMPT #50]`.
+**Tests:** ruff, ruff format, mypy --strict clean on the new files; file checks 0 issues in 0.004 s; tests come in steps 16-20.
