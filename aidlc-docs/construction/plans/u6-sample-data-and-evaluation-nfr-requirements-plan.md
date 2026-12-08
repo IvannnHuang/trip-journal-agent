@@ -10,10 +10,10 @@
 - [x] 1. Analyze the U6 Functional Design and the U1-U5 NFR decisions and measurements (Step 1)
 - [x] 2. Measure the model on this laptop with the existing U5 check (`scripts.check_u5_model`) so the run-time estimate is based on this machine, not the CPU-only laptops
 - [x] 3. Write this plan with questions (Steps 2-4)
-- [ ] 4. Collect the team's answers and check them for ambiguity (Step 5)
-- [ ] 5. Write `nfr-requirements.md`: run time, reliability of the run, reproducibility, privacy, maintainability, testability incl. PBT settings, CI-1 (Step 6)
-- [ ] 6. Write `tech-stack-decisions.md`: code location, machine info, no new dependency, git rules for results (Step 6)
-- [ ] 7. Record the NFR Design execute / skip decision (Question 12)
+- [x] 4. Collect the team's answers and check them for ambiguity (Step 5)
+- [x] 5. Write `nfr-requirements.md`: run time, reliability of the run, reproducibility, privacy, maintainability, testability incl. PBT settings, CI-1 (Step 6)
+- [x] 6. Write `tech-stack-decisions.md`: code location, machine info, no new dependency, git rules for results (Step 6)
+- [x] 7. Record the NFR Design execute / skip decision (Question 12): skip; implementation notes N-1..N-8 in `nfr-requirements.md` §9
 - [ ] 8. Present the completion message and wait for approval (Steps 7-8)
 
 ## Already decided (no question)
@@ -57,6 +57,8 @@ Estimate for one full run on this laptop (a guess from the numbers above, scaled
 
 ## Questions
 
+Team answers (2026-12-08): all 12 A, "All A, team agrees with the recommendations". No vague or conflicting answer, so no clarification file.
+
 Answer each question by writing the letter after `[Answer]:`. Option A is the recommendation each time. "Other" is always allowed; describe it after the tag.
 
 ## Question 1
@@ -68,7 +70,7 @@ B) A global cap (for example 60 minutes); stop and report what finished
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - every job already has a limit; the run is about 6-16 min here
 
 ## Question 2
 Which machine's timings count for the 90 s / 30 s targets (US-23: "on the slowest demo laptop")?
@@ -79,7 +81,7 @@ B) Also run `--part qa --trip kyoto` on the slowest teammate laptop and report b
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - this Mac is the demo laptop; a full run on a CPU-only laptop would take hours
 
 ## Question 3
 The app does not set a temperature, so the model's answers vary from run to run. How do we report that?
@@ -92,7 +94,7 @@ C) Run three full runs and report the mean (about three times longer)
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - measure the product as users get it
 
 ## Question 4
 Should the model be warmed up before timing?
@@ -103,7 +105,7 @@ B) No warm-up; the first item includes the load time
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - loading the model is not the first item's cost
 
 ## Question 5
 What does the console show during the run?
@@ -114,7 +116,7 @@ B) Only the final report
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - a long run must show it is moving
 
 ## Question 6
 How are results files kept in git (BR-R3: only the final full run is committed)?
@@ -125,7 +127,7 @@ B) Commit every results file
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - keeps trial runs out of the repo
 
 ## Question 7
 Where does the evaluation code live?
@@ -136,7 +138,7 @@ B) Everything in `scripts/evaluate.py` (one file, outside the coverage and mypy 
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - same tests, mypy and coverage as the rest of the code
 
 ## Question 8
 How is the machine description collected (OS, CPU, cores, memory)?
@@ -147,7 +149,7 @@ B) Add `psutil` as a dependency
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - good enough, nothing new to install
 
 ## Question 9
 What coverage and test-time limits apply to U6?
@@ -158,7 +160,7 @@ B) No coverage target for evaluation code
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - same bar as the other units
 
 ## Question 10
 How fast must the file checks be, and when do they run?
@@ -169,7 +171,7 @@ B) Only in `pytest`
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - a bad label is caught before any model time is spent
 
 ## Question 11
 What if Ollama stops or the model crashes in the middle of a run?
@@ -182,7 +184,7 @@ C) Stop at the first failure
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - no 15-minute run of useless failures
 
 ## Question 12
 Is NFR Design needed for U6?
@@ -193,4 +195,4 @@ B) Run NFR Design
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - no new speed, reliability or security mechanism

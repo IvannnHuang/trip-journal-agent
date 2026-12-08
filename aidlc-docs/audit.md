@@ -1942,3 +1942,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: Working rule for this session
 
 ---
+
+## U6 NFR Requirements - Answers
+**Timestamp**: 2026-12-08T06:31:19Z
+**User Input**: "All A, team agrees with the recommendations"
+**AI Response**: "Recorded all 12 answers as A with their reasons in the NFR plan. No vague or conflicting answers, so no clarification file."
+**Context**: U6 NFR Requirements, Step 5
+
+---
+
+## U6 NFR Requirements - Artifacts Generated
+**Timestamp**: 2026-12-08T06:32:07Z
+**User Input**: (none new)
+**AI Response**: "Wrote nfr-requirements.md (performance P.1-P.7 incl. 6-16 min full run, demo-laptop timings, warm-up; reliability R.1-R.4 incl. stop after 5 consecutive model_unavailable failures; reproducibility RP.1-RP.4; privacy S.1-S.5; usability U.1-U.4; maintainability M.1-M.4; testability T.1-T.5 with PBT-02/03/07/08/09; implementation notes N-1..N-8) and tech-stack-decisions.md (trip_journal/evaluation/ package plus scripts/evaluate.py, no new dependency, git rule for final results). NFR Design skipped (Q12 A). PBT compliance: PBT-02, 03, 07, 08, 09 addressed as requirements for Code Generation; no blocking finding."
+**Context**: U6 NFR Requirements, Steps 6-7; approval prompt presented
+
+---
