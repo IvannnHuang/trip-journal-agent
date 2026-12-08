@@ -1,0 +1,566 @@
+{
+  "trip": {
+    "trip_id": "kyoto-2026-04",
+    "title": "Three days in Kyoto",
+    "home_timezone": "Asia/Tokyo"
+  },
+  "stops": [
+    {
+      "id": "k-s01",
+      "name": "Kyoto Station",
+      "start_utc": "2026-04-07T01:30:00Z",
+      "end_utc": "2026-04-07T02:00:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9858,
+      "lon": 135.7588
+    },
+    {
+      "id": "k-s02",
+      "start_utc": "2026-04-07T02:30:00Z",
+      "end_utc": "2026-04-07T03:10:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0029,
+      "lon": 135.7751
+    },
+    {
+      "id": "k-s03",
+      "name": "Nishiki Market",
+      "start_utc": "2026-04-07T03:30:00Z",
+      "end_utc": "2026-04-07T05:10:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.005,
+      "lon": 135.7649
+    },
+    {
+      "id": "k-s04",
+      "name": "Yasaka Shrine",
+      "start_utc": "2026-04-07T08:30:00Z",
+      "end_utc": "2026-04-07T09:30:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0037,
+      "lon": 135.7785
+    },
+    {
+      "id": "k-s05",
+      "name": "Izakaya Tsukimi, Pontocho",
+      "start_utc": "2026-04-07T12:30:00Z",
+      "end_utc": "2026-04-07T15:40:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0047,
+      "lon": 135.7712
+    },
+    {
+      "id": "k-s06",
+      "name": "Fushimi Inari Taisha",
+      "start_utc": "2026-04-07T23:00:00Z",
+      "end_utc": "2026-04-08T01:30:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9671,
+      "lon": 135.7727
+    },
+    {
+      "id": "k-s07",
+      "start_utc": "2026-04-08T02:15:00Z",
+      "end_utc": "2026-04-08T03:00:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.969,
+      "lon": 135.77
+    },
+    {
+      "id": "k-s08",
+      "name": "Kiyomizu-dera",
+      "start_utc": "2026-04-08T04:30:00Z",
+      "end_utc": "2026-04-08T06:30:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9949,
+      "lon": 135.785
+    },
+    {
+      "id": "k-s09",
+      "name": "Sannenzaka",
+      "start_utc": "2026-04-08T06:40:00Z",
+      "end_utc": "2026-04-08T07:40:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9965,
+      "lon": 135.7811
+    },
+    {
+      "id": "k-s10",
+      "name": "Menya Hanabi",
+      "start_utc": "2026-04-08T10:00:00Z",
+      "end_utc": "2026-04-08T11:00:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.003,
+      "lon": 135.759
+    },
+    {
+      "id": "k-s11",
+      "name": "Arashiyama Bamboo Grove",
+      "start_utc": "2026-04-08T23:30:00Z",
+      "end_utc": "2026-04-09T00:30:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.017,
+      "lon": 135.6713
+    },
+    {
+      "id": "k-s12",
+      "name": "Yudofu Sagano-an",
+      "start_utc": "2026-04-09T02:30:00Z",
+      "end_utc": "2026-04-09T03:30:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.015,
+      "lon": 135.678
+    },
+    {
+      "id": "k-s13",
+      "name": "Kinkaku-ji",
+      "start_utc": "2026-04-09T05:00:00Z",
+      "end_utc": "2026-04-09T06:00:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0394,
+      "lon": 135.7292
+    },
+    {
+      "id": "k-s14",
+      "name": "Kyoto Station",
+      "start_utc": "2026-04-09T08:00:00Z",
+      "end_utc": "2026-04-09T08:30:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9858,
+      "lon": 135.7588
+    }
+  ],
+  "notes": [
+    {
+      "id": "k-n01",
+      "stop_id": "k-s01",
+      "time_utc": "2026-04-07T01:40:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Took the Haruka express from Kansai airport, about 75 minutes. Bought ICOCA cards at the station: 2,000 yen each including the 500 yen deposit."
+    },
+    {
+      "id": "k-n02",
+      "stop_id": "k-s02",
+      "time_utc": "2026-04-07T02:50:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Hotel let us leave the bags early. Check-in only from 3 pm."
+    },
+    {
+      "id": "k-n03",
+      "stop_id": "k-s03",
+      "time_utc": "2026-04-07T03:45:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Tamagoyaki on a stick, sweet and still warm. 4/5"
+    },
+    {
+      "id": "k-n04",
+      "stop_id": "k-s03",
+      "time_utc": "2026-04-07T04:15:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Baby octopus with a quail egg inside, 500 yen. Too chewy for me, 2/5."
+    },
+    {
+      "id": "k-n05",
+      "stop_id": "k-s03",
+      "time_utc": "2026-04-07T04:40:00Z",
+      "utc_offset_minutes": 540,
+      "text": "抹茶冰淇淋 matcha soft serve, very bitter in a good way. 好吃!"
+    },
+    {
+      "id": "k-n06",
+      "time_utc": "2026-04-07T05:30:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Note for next time: Nishiki Market is shoulder to shoulder after 1 pm, go in the morning."
+    },
+    {
+      "id": "k-n07",
+      "stop_id": "k-s04",
+      "time_utc": "2026-04-07T08:55:00Z",
+      "utc_offset_minutes": 540,
+      "text": "The lanterns at Yasaka Shrine came on around 6 pm. Lots of people in rented kimono."
+    },
+    {
+      "id": "k-n08",
+      "stop_id": "k-s04",
+      "time_utc": "2026-04-07T09:20:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Back at Nishiki Market earlier we also had soy milk doughnuts, 300 yen for a bag of ten."
+    },
+    {
+      "id": "k-n09",
+      "stop_id": "k-s05",
+      "time_utc": "2026-04-07T12:50:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Izakaya dinner: yakitori set and a highball. Chicken skin skewers were the best thing today, 5/5."
+    },
+    {
+      "id": "k-n10",
+      "stop_id": "k-s05",
+      "time_utc": "2026-04-07T14:30:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Same dinner: the bill was 6,800 yen for two, cash only."
+    },
+    {
+      "id": "k-n11",
+      "stop_id": "k-s05",
+      "time_utc": "2026-04-07T15:25:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Walked back along the Kamo river after midnight, still people sitting by the water."
+    },
+    {
+      "id": "k-n12",
+      "stop_id": "k-s06",
+      "time_utc": "2026-04-07T23:20:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Started up the torii path at 8, almost empty. By 10 the lower gates were packed."
+    },
+    {
+      "id": "k-n13",
+      "stop_id": "k-s06",
+      "time_utc": "2026-04-08T00:40:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Took about 2 hours to the summit and back. Wear good shoes."
+    },
+    {
+      "id": "k-n14",
+      "stop_id": "k-s07",
+      "time_utc": "2026-04-08T02:30:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Kitsune udon with sweet fried tofu, 650 yen. Simple but very good. 4/5"
+    },
+    {
+      "id": "k-n15",
+      "stop_id": "k-s08",
+      "time_utc": "2026-04-08T04:50:00Z",
+      "utc_offset_minutes": 540,
+      "text": "The wooden stage at Kiyomizu-dera has a great view over the city, cherry blossoms just starting."
+    },
+    {
+      "id": "k-n16",
+      "stop_id": "k-s08",
+      "time_utc": "2026-04-08T06:00:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Entrance was 500 yen. 寺很美 but very crowded on the stage."
+    },
+    {
+      "id": "k-n17",
+      "stop_id": "k-s09",
+      "time_utc": "2026-04-08T07:00:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Sannenzaka is a steep stone slope lined with old wooden shops."
+    },
+    {
+      "id": "k-n18",
+      "stop_id": "k-s10",
+      "time_utc": "2026-04-08T10:20:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Ramen at Menya Hanabi: rich chicken broth, thin noodles, 8/10"
+    },
+    {
+      "id": "k-n19",
+      "stop_id": "k-s10",
+      "time_utc": "2026-04-08T10:50:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Forgot to note at lunch: the udon shop near Fushimi Inari only took cash and had a 15 minute queue."
+    },
+    {
+      "id": "k-n20",
+      "time_utc": "2026-04-08T12:30:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Packed too many socks, the suitcase is already full."
+    },
+    {
+      "id": "k-n21",
+      "stop_id": "k-s11",
+      "time_utc": "2026-04-08T23:40:00Z",
+      "utc_offset_minutes": 540,
+      "text": "The bamboo grove early in the morning is quiet and green, the wind makes a rustling sound."
+    },
+    {
+      "id": "k-n22",
+      "stop_id": "k-s12",
+      "time_utc": "2026-04-09T02:50:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Yudofu set lunch, hot tofu in kombu broth, 3,500 yen. Delicate but a bit plain, 3/5."
+    },
+    {
+      "id": "k-n23",
+      "time_utc": "2026-04-09T05:20:00Z",
+      "utc_offset_minutes": 540,
+      "text": "The golden pavilion really shines in the sun, and the reflection in the pond is perfect."
+    },
+    {
+      "id": "k-n24",
+      "time_utc": "2026-04-09T05:50:00Z",
+      "utc_offset_minutes": 540,
+      "text": "金閣寺 entrance 500 yen, the ticket is a paper charm."
+    },
+    {
+      "id": "k-n25",
+      "stop_id": "k-s14",
+      "time_utc": "2026-04-09T08:10:00Z",
+      "utc_offset_minutes": 540,
+      "text": "At Kinkaku-ji the path is one-way, you cannot go back for more photos."
+    },
+    {
+      "id": "k-n26",
+      "stop_id": "k-s14",
+      "time_utc": "2026-04-09T08:20:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Bought an ekiben for the train: grilled eel rice box, 1,800 yen."
+    },
+    {
+      "id": "k-n27",
+      "time_utc": "2026-04-09T08:25:00Z",
+      "utc_offset_minutes": 540,
+      "text": "Overall a great trip; three days felt too short, next time four."
+    }
+  ],
+  "photos": [
+    {
+      "id": "k-p01",
+      "time_utc": "2026-04-07T01:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.986,
+      "lon": 135.7588,
+      "file_name": "IMG_0001.jpg"
+    },
+    {
+      "id": "k-p02",
+      "time_utc": "2026-04-07T01:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9866,
+      "lon": 135.7588,
+      "file_name": "IMG_0002.jpg"
+    },
+    {
+      "id": "k-p03",
+      "time_utc": "2026-04-07T02:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0031,
+      "lon": 135.7751,
+      "file_name": "IMG_0003.jpg"
+    },
+    {
+      "id": "k-p04",
+      "time_utc": "2026-04-07T02:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0037,
+      "lon": 135.7751,
+      "file_name": "IMG_0004.jpg"
+    },
+    {
+      "id": "k-p05",
+      "time_utc": "2026-04-07T03:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0052,
+      "lon": 135.7649,
+      "file_name": "IMG_0005.jpg"
+    },
+    {
+      "id": "k-p06",
+      "time_utc": "2026-04-07T03:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0058,
+      "lon": 135.7649,
+      "file_name": "IMG_0006.jpg"
+    },
+    {
+      "id": "k-p29",
+      "time_utc": "2026-04-07T06:30:00Z",
+      "utc_offset_minutes": 540,
+      "file_name": "IMG_0029.jpg"
+    },
+    {
+      "id": "k-p07",
+      "time_utc": "2026-04-07T08:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0039,
+      "lon": 135.7785,
+      "file_name": "IMG_0007.jpg"
+    },
+    {
+      "id": "k-p08",
+      "time_utc": "2026-04-07T08:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0045,
+      "lon": 135.7785,
+      "file_name": "IMG_0008.jpg"
+    },
+    {
+      "id": "k-p09",
+      "time_utc": "2026-04-07T12:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0049,
+      "lon": 135.7712,
+      "file_name": "IMG_0009.jpg"
+    },
+    {
+      "id": "k-p10",
+      "time_utc": "2026-04-07T12:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0055,
+      "lon": 135.7712,
+      "file_name": "IMG_0010.jpg"
+    },
+    {
+      "id": "k-p11",
+      "time_utc": "2026-04-07T23:05:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9673,
+      "lon": 135.7727,
+      "file_name": "IMG_0011.jpg"
+    },
+    {
+      "id": "k-p12",
+      "time_utc": "2026-04-07T23:20:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9679,
+      "lon": 135.7727,
+      "file_name": "IMG_0012.jpg"
+    },
+    {
+      "id": "k-p13",
+      "time_utc": "2026-04-08T02:20:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9692,
+      "lon": 135.77,
+      "file_name": "IMG_0013.jpg"
+    },
+    {
+      "id": "k-p14",
+      "time_utc": "2026-04-08T02:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9698,
+      "lon": 135.77,
+      "file_name": "IMG_0014.jpg"
+    },
+    {
+      "id": "k-p30",
+      "time_utc": "2026-04-08T03:40:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.98,
+      "lon": 135.775,
+      "file_name": "IMG_0030.jpg"
+    },
+    {
+      "id": "k-p15",
+      "time_utc": "2026-04-08T04:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9951,
+      "lon": 135.785,
+      "file_name": "IMG_0015.jpg"
+    },
+    {
+      "id": "k-p16",
+      "time_utc": "2026-04-08T04:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9957,
+      "lon": 135.785,
+      "file_name": "IMG_0016.jpg"
+    },
+    {
+      "id": "k-p17",
+      "time_utc": "2026-04-08T06:45:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9967,
+      "lon": 135.7811,
+      "file_name": "IMG_0017.jpg"
+    },
+    {
+      "id": "k-p18",
+      "time_utc": "2026-04-08T07:00:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9973,
+      "lon": 135.7811,
+      "file_name": "IMG_0018.jpg"
+    },
+    {
+      "id": "k-p19",
+      "time_utc": "2026-04-08T10:05:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0032,
+      "lon": 135.759,
+      "file_name": "IMG_0019.jpg"
+    },
+    {
+      "id": "k-p20",
+      "time_utc": "2026-04-08T10:20:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0038,
+      "lon": 135.759,
+      "file_name": "IMG_0020.jpg"
+    },
+    {
+      "id": "k-p21",
+      "time_utc": "2026-04-08T23:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0172,
+      "lon": 135.6713,
+      "file_name": "IMG_0021.jpg"
+    },
+    {
+      "id": "k-p22",
+      "time_utc": "2026-04-08T23:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0178,
+      "lon": 135.6713,
+      "file_name": "IMG_0022.jpg"
+    },
+    {
+      "id": "k-p31",
+      "time_utc": "2026-04-09T01:30:00Z",
+      "utc_offset_minutes": 540,
+      "file_name": "IMG_0031.jpg"
+    },
+    {
+      "id": "k-p23",
+      "time_utc": "2026-04-09T02:35:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0152,
+      "lon": 135.678,
+      "file_name": "IMG_0023.jpg"
+    },
+    {
+      "id": "k-p24",
+      "time_utc": "2026-04-09T02:50:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0158,
+      "lon": 135.678,
+      "file_name": "IMG_0024.jpg"
+    },
+    {
+      "id": "k-p25",
+      "time_utc": "2026-04-09T05:05:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0396,
+      "lon": 135.7292,
+      "file_name": "IMG_0025.jpg"
+    },
+    {
+      "id": "k-p26",
+      "time_utc": "2026-04-09T05:20:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 35.0402,
+      "lon": 135.7292,
+      "file_name": "IMG_0026.jpg"
+    },
+    {
+      "id": "k-p27",
+      "time_utc": "2026-04-09T08:05:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.986,
+      "lon": 135.7588,
+      "file_name": "IMG_0027.jpg"
+    },
+    {
+      "id": "k-p28",
+      "time_utc": "2026-04-09T08:20:00Z",
+      "utc_offset_minutes": 540,
+      "lat": 34.9866,
+      "lon": 135.7588,
+      "file_name": "IMG_0028.jpg"
+    }
+  ],
+  "route_summary": "Kyoto Station, Gion and Nishiki Market, Fushimi Inari and Higashiyama, then Arashiyama and Kinkaku-ji."
+}

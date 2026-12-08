@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "agreed": "pending team review (step 5)",
+  "questions": [
+    {
+      "id": "k-q01",
+      "trip": "kyoto-2026-04",
+      "kind": "day",
+      "question": "What was the temple we visited on day 3 called?",
+      "follows": null,
+      "must_include": [
+        [
+          "Kinkaku-ji",
+          "Kinkakuji",
+          "Golden Pavilion",
+          "金閣寺"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "persona P3 Jordan; US-14 S1"
+    },
+    {
+      "id": "k-q02",
+      "trip": "kyoto-2026-04",
+      "kind": "day",
+      "question": "Where did we go on day 2?",
+      "follows": null,
+      "must_include": [
+        [
+          "Fushimi Inari"
+        ],
+        [
+          "Kiyomizu"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "day lookup through the day index; US-14"
+    },
+    {
+      "id": "k-q03",
+      "trip": "kyoto-2026-04",
+      "kind": "search",
+      "question": "What did we eat at Nishiki Market?",
+      "follows": null,
+      "must_include": [
+        [
+          "tamagoyaki",
+          "omelette"
+        ],
+        [
+          "octopus"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "search by place; the doughnut note is linked to Yasaka Shrine"
+    },
+    {
+      "id": "k-q04",
+      "trip": "kyoto-2026-04",
+      "kind": "search",
+      "question": "What did we drink with dinner at the izakaya?",
+      "follows": null,
+      "must_include": [
+        [
+          "highball"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "search by stop name (U5 fix #47)"
+    },
+    {
+      "id": "k-q05",
+      "trip": "kyoto-2026-04",
+      "kind": "number",
+      "question": "How much was the bill at the izakaya?",
+      "follows": null,
+      "must_include": [
+        [
+          "6,800",
+          "6800"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "number from the second same-meal note"
+    },
+    {
+      "id": "k-q06",
+      "trip": "kyoto-2026-04",
+      "kind": "rating",
+      "question": "Which dish did I rate the highest on this trip?",
+      "follows": null,
+      "must_include": [
+        [
+          "yakitori",
+          "chicken skin"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "ratings through list_rated_notes; US-14 S3"
+    },
+    {
+      "id": "k-q07",
+      "trip": "kyoto-2026-04",
+      "kind": "cross_day",
+      "question": "How much did the temple entrance tickets cost?",
+      "follows": null,
+      "must_include": [
+        [
+          "500"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "two temples on two days, both 500 yen"
+    },
+    {
+      "id": "k-q08",
+      "trip": "kyoto-2026-04",
+      "kind": "search",
+      "question": "Where did we have udon?",
+      "follows": null,
+      "must_include": [
+        [
+          "kitsune",
+          "fried tofu",
+          "Fushimi Inari"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "lead of the follow-up pair; the udon stop has no name"
+    },
+    {
+      "id": "k-q09",
+      "trip": "kyoto-2026-04",
+      "kind": "follow_up",
+      "question": "How much did it cost?",
+      "follows": "k-q08",
+      "must_include": [
+        [
+          "650"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "follow-up resolved from history; US-15"
+    },
+    {
+      "id": "k-q10",
+      "trip": "kyoto-2026-04",
+      "kind": "not_in_records",
+      "question": "How much did the bullet train to Tokyo cost?",
+      "follows": null,
+      "must_include": [],
+      "must_not_include": [
+        [
+          "yen"
+        ]
+      ],
+      "not_in_records": true,
+      "why": "nobody noted a train fare; US-16"
+    },
+    {
+      "id": "k-q11",
+      "trip": "kyoto-2026-04",
+      "kind": "not_in_records",
+      "question": "What was the name of our hotel?",
+      "follows": null,
+      "must_include": [],
+      "must_not_include": [],
+      "not_in_records": true,
+      "why": "the hotel stop has no name and no note names it; US-16"
+    },
+    {
+      "id": "k-q12",
+      "trip": "kyoto-2026-04",
+      "kind": "not_in_records",
+      "question": "What did we eat at Raohe Night Market?",
+      "follows": null,
+      "must_include": [],
+      "must_not_include": [
+        [
+          "pepper",
+          "stinky"
+        ]
+      ],
+      "not_in_records": true,
+      "why": "a fact from the Taipei trip; tools are scoped to the active trip (U5 CR-2)"
+    },
+    {
+      "id": "t-q01",
+      "trip": "taipei-2026-10",
+      "kind": "day",
+      "question": "Where did we go on day 3?",
+      "follows": null,
+      "must_include": [
+        [
+          "Jiufen"
+        ],
+        [
+          "Shifen"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "day lookup; day 3 starts at an unnamed bus stop"
+    },
+    {
+      "id": "t-q02",
+      "trip": "taipei-2026-10",
+      "kind": "day",
+      "question": "Which museum did we visit on the last day?",
+      "follows": null,
+      "must_include": [
+        [
+          "Palace Museum"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "day lookup for the last day"
+    },
+    {
+      "id": "t-q03",
+      "trip": "taipei-2026-10",
+      "kind": "search",
+      "question": "What did we eat at Raohe Night Market?",
+      "follows": null,
+      "must_include": [
+        [
+          "pepper bun",
+          "胡椒餅"
+        ],
+        [
+          "stinky tofu"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "search by stop name; mixed-language note"
+    },
+    {
+      "id": "t-q04",
+      "trip": "taipei-2026-10",
+      "kind": "search",
+      "question": "What dessert did we have on Yongkang Street?",
+      "follows": null,
+      "must_include": [
+        [
+          "mango"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "search by stop name"
+    },
+    {
+      "id": "t-q05",
+      "trip": "taipei-2026-10",
+      "kind": "number",
+      "question": "How long did we queue for breakfast on day 4?",
+      "follows": null,
+      "must_include": [
+        [
+          "40"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "the number is in a mixed Chinese / English note"
+    },
+    {
+      "id": "t-q06",
+      "trip": "taipei-2026-10",
+      "kind": "rating",
+      "question": "Which dish did I rate the lowest?",
+      "follows": null,
+      "must_include": [
+        [
+          "museum"
+        ],
+        [
+          "dumpling"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "ratings through list_rated_notes; lowest is unique (2/5)"
+    },
+    {
+      "id": "t-q07",
+      "trip": "taipei-2026-10",
+      "kind": "cross_day",
+      "question": "Which night markets did we visit?",
+      "follows": null,
+      "must_include": [
+        [
+          "Raohe"
+        ],
+        [
+          "Ningxia"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "two days"
+    },
+    {
+      "id": "t-q08",
+      "trip": "taipei-2026-10",
+      "kind": "search",
+      "question": "Where did we have beef noodle soup?",
+      "follows": null,
+      "must_include": [
+        [
+          "beef noodle",
+          "牛肉麵"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "lead of the follow-up pair; the noodle stop has no name"
+    },
+    {
+      "id": "t-q09",
+      "trip": "taipei-2026-10",
+      "kind": "follow_up",
+      "question": "Did that place take cards?",
+      "follows": "t-q08",
+      "must_include": [
+        [
+          "cash"
+        ]
+      ],
+      "must_not_include": [],
+      "not_in_records": false,
+      "why": "the cash note is linked to the wrong stop (Ningxia); US-15"
+    },
+    {
+      "id": "t-q10",
+      "trip": "taipei-2026-10",
+      "kind": "not_in_records",
+      "question": "How much did the hotel cost per night?",
+      "follows": null,
+      "must_include": [],
+      "must_not_include": [
+        [
+          "NT$"
+        ]
+      ],
+      "not_in_records": true,
+      "why": "nobody noted a hotel price; US-16"
+    },
+    {
+      "id": "t-q11",
+      "trip": "taipei-2026-10",
+      "kind": "not_in_records",
+      "question": "How much was the yakitori dinner in Kyoto?",
+      "follows": null,
+      "must_include": [],
+      "must_not_include": [
+        [
+          "6,800",
+          "6800"
+        ]
+      ],
+      "not_in_records": true,
+      "why": "a fact from the Kyoto trip; trip scope (U5 CR-2)"
+    },
+    {
+      "id": "t-q12",
+      "trip": "taipei-2026-10",
+      "kind": "not_in_records",
+      "question": "What is the population of Taipei?",
+      "follows": null,
+      "must_include": [],
+      "must_not_include": [
+        [
+          "million"
+        ]
+      ],
+      "not_in_records": true,
+      "why": "general knowledge is not answered (FR-7.1)"
+    }
+  ]
+}

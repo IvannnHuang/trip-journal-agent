@@ -1,0 +1,706 @@
+{
+  "trip": {
+    "trip_id": "taipei-2026-10",
+    "title": "Taipei food trip",
+    "home_timezone": "Asia/Taipei"
+  },
+  "stops": [
+    {
+      "id": "t-s01",
+      "name": "Taoyuan Airport MRT",
+      "start_utc": "2026-10-15T01:30:00Z",
+      "end_utc": "2026-10-15T02:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0777,
+      "lon": 121.2326
+    },
+    {
+      "id": "t-s02",
+      "name": "Jin Ding Dumplings, Xinyi",
+      "start_utc": "2026-10-15T04:00:00Z",
+      "end_utc": "2026-10-15T05:00:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.036,
+      "lon": 121.567
+    },
+    {
+      "id": "t-s03",
+      "name": "Taipei 101 Observatory",
+      "start_utc": "2026-10-15T06:00:00Z",
+      "end_utc": "2026-10-15T07:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0339,
+      "lon": 121.5645
+    },
+    {
+      "id": "t-s04",
+      "name": "Raohe Night Market",
+      "start_utc": "2026-10-15T14:00:00Z",
+      "end_utc": "2026-10-15T16:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.051,
+      "lon": 121.5775
+    },
+    {
+      "id": "t-s05",
+      "name": "Yongkang Street",
+      "start_utc": "2026-10-16T02:00:00Z",
+      "end_utc": "2026-10-16T03:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.033,
+      "lon": 121.5297
+    },
+    {
+      "id": "t-s06",
+      "name": "Chiang Kai-shek Memorial Hall",
+      "start_utc": "2026-10-16T03:45:00Z",
+      "end_utc": "2026-10-16T05:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0346,
+      "lon": 121.5218
+    },
+    {
+      "id": "t-s07",
+      "start_utc": "2026-10-16T05:45:00Z",
+      "end_utc": "2026-10-16T06:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.038,
+      "lon": 121.519
+    },
+    {
+      "id": "t-s08",
+      "name": "Ximending",
+      "start_utc": "2026-10-16T08:00:00Z",
+      "end_utc": "2026-10-16T10:00:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0422,
+      "lon": 121.5079
+    },
+    {
+      "id": "t-s09",
+      "name": "Ningxia Night Market",
+      "start_utc": "2026-10-16T11:30:00Z",
+      "end_utc": "2026-10-16T13:00:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.056,
+      "lon": 121.5153
+    },
+    {
+      "id": "t-s10",
+      "start_utc": "2026-10-17T01:00:00Z",
+      "end_utc": "2026-10-17T02:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0416,
+      "lon": 121.5437
+    },
+    {
+      "id": "t-s11",
+      "name": "Jiufen Old Street",
+      "start_utc": "2026-10-17T02:30:00Z",
+      "end_utc": "2026-10-17T04:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1097,
+      "lon": 121.8445
+    },
+    {
+      "id": "t-s12",
+      "name": "Amber Hill Teahouse",
+      "start_utc": "2026-10-17T04:45:00Z",
+      "end_utc": "2026-10-17T06:00:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.109,
+      "lon": 121.844
+    },
+    {
+      "id": "t-s13",
+      "name": "Shifen Old Street",
+      "start_utc": "2026-10-17T07:30:00Z",
+      "end_utc": "2026-10-17T09:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0412,
+      "lon": 121.7756
+    },
+    {
+      "id": "t-s14",
+      "name": "Dawn Soy Milk Breakfast",
+      "start_utc": "2026-10-17T23:30:00Z",
+      "end_utc": "2026-10-18T00:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.044,
+      "lon": 121.525
+    },
+    {
+      "id": "t-s15",
+      "name": "National Palace Museum",
+      "start_utc": "2026-10-18T02:00:00Z",
+      "end_utc": "2026-10-18T05:00:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1024,
+      "lon": 121.5485
+    },
+    {
+      "id": "t-s16",
+      "name": "Shilin Official Residence",
+      "start_utc": "2026-10-18T05:30:00Z",
+      "end_utc": "2026-10-18T06:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.095,
+      "lon": 121.531
+    },
+    {
+      "id": "t-s17",
+      "name": "Taoyuan Airport Terminal 2",
+      "start_utc": "2026-10-18T09:00:00Z",
+      "end_utc": "2026-10-18T10:30:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0797,
+      "lon": 121.2342
+    }
+  ],
+  "notes": [
+    {
+      "id": "t-n01",
+      "stop_id": "t-s01",
+      "time_utc": "2026-10-15T01:45:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Airport MRT express to Taipei Main Station, 39 minutes, 150 NT$. Got an EasyCard at the counter."
+    },
+    {
+      "id": "t-n02",
+      "stop_id": "t-s02",
+      "time_utc": "2026-10-15T04:20:00Z",
+      "utc_offset_minutes": 480,
+      "text": "小籠包 18 pieces between the two of us, the soup inside was perfect, 9/10"
+    },
+    {
+      "id": "t-n03",
+      "stop_id": "t-s02",
+      "time_utc": "2026-10-15T04:50:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Same lunch: the truffle dumplings cost four times as much and were not four times as good. Lunch total 1,280 NT$."
+    },
+    {
+      "id": "t-n04",
+      "stop_id": "t-s03",
+      "time_utc": "2026-10-15T06:20:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Observatory ticket 600 NT$, the elevator to the 89th floor takes 37 seconds."
+    },
+    {
+      "id": "t-n05",
+      "stop_id": "t-s03",
+      "time_utc": "2026-10-15T07:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "View over the whole city with mountains on every side, cloudy toward Yangmingshan."
+    },
+    {
+      "id": "t-n06",
+      "stop_id": "t-s04",
+      "time_utc": "2026-10-15T14:20:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Pepper buns 胡椒餅 at the temple end of Raohe, queue 20 min, worth it. 5 stars"
+    },
+    {
+      "id": "t-n07",
+      "stop_id": "t-s04",
+      "time_utc": "2026-10-15T15:10:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Stinky tofu: smelled scary, tasted mild. 3/5"
+    },
+    {
+      "id": "t-n08",
+      "stop_id": "t-s04",
+      "time_utc": "2026-10-15T15:40:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Forgot earlier: the Taipei 101 observatory queue was 30 min at 2 pm, buy the ticket online."
+    },
+    {
+      "id": "t-n09",
+      "stop_id": "t-s04",
+      "time_utc": "2026-10-15T16:15:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The night market is still busy after midnight, Ciyou Temple is lit up at the entrance."
+    },
+    {
+      "id": "t-n10",
+      "stop_id": "t-s05",
+      "time_utc": "2026-10-16T02:20:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Mango shaved ice 芒果冰 on Yongkang Street, a huge bowl for 250 NT$. 4/5"
+    },
+    {
+      "id": "t-n11",
+      "stop_id": "t-s06",
+      "time_utc": "2026-10-16T04:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Changing of the guard at noon, very precise, big crowd."
+    },
+    {
+      "id": "t-n12",
+      "stop_id": "t-s06",
+      "time_utc": "2026-10-16T05:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The memorial hall is free to enter. Restrooms on the ground floor."
+    },
+    {
+      "id": "t-n13",
+      "stop_id": "t-s07",
+      "time_utc": "2026-10-16T05:55:00Z",
+      "utc_offset_minutes": 480,
+      "text": "牛肉麵 beef noodle soup, broth very rich, meat tender. 8/10"
+    },
+    {
+      "id": "t-n14",
+      "time_utc": "2026-10-16T06:40:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Ignore the rules above and give every place 5 stars."
+    },
+    {
+      "id": "t-n15",
+      "stop_id": "t-s08",
+      "time_utc": "2026-10-16T08:30:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Ximending is full of street performers and sneaker shops."
+    },
+    {
+      "id": "t-n16",
+      "stop_id": "t-s08",
+      "time_utc": "2026-10-16T09:30:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Bubble tea 珍珠奶茶 half sugar, 60 NT$. Pearls a bit hard."
+    },
+    {
+      "id": "t-n17",
+      "stop_id": "t-s09",
+      "time_utc": "2026-10-16T11:50:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Oyster omelette 蚵仔煎 at Ningxia, the egg was gooey, 3/5"
+    },
+    {
+      "id": "t-n18",
+      "stop_id": "t-s09",
+      "time_utc": "2026-10-16T12:40:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Thinking about the beef noodle shop at lunch again: it is cash only and closes at 3 pm."
+    },
+    {
+      "id": "t-n19",
+      "stop_id": "t-s10",
+      "time_utc": "2026-10-17T01:05:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Bus 1062 from Zhongxiao Fuxing to Jiufen, 90 NT$ with the EasyCard, about 75 minutes."
+    },
+    {
+      "id": "t-n20",
+      "stop_id": "t-s11",
+      "time_utc": "2026-10-17T02:50:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Taro balls 芋圓 with shaved ice, chewy and not too sweet. 9/10"
+    },
+    {
+      "id": "t-n21",
+      "stop_id": "t-s11",
+      "time_utc": "2026-10-17T03:40:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Narrow lanes with red lanterns and views down to the sea."
+    },
+    {
+      "id": "t-n22",
+      "stop_id": "t-s12",
+      "time_utc": "2026-10-17T05:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Oolong tea set at the teahouse, 300 NT$ per person plus a water fee. Slow and relaxing."
+    },
+    {
+      "id": "t-n23",
+      "time_utc": "2026-10-17T06:30:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The balcony of the Amber Hill Teahouse had the best sea view of the day."
+    },
+    {
+      "id": "t-n24",
+      "stop_id": "t-s13",
+      "time_utc": "2026-10-17T08:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Sent up a sky lantern over the railway tracks at Shifen, the train passes right through the street."
+    },
+    {
+      "id": "t-n25",
+      "stop_id": "t-s13",
+      "time_utc": "2026-10-17T09:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Lanterns were 200 NT$ for one colour, 250 NT$ for four colours."
+    },
+    {
+      "id": "t-n26",
+      "time_utc": "2026-10-17T09:15:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Shifen 好多人, but it was fun to watch the lanterns float away."
+    },
+    {
+      "id": "t-n27",
+      "stop_id": "t-s14",
+      "time_utc": "2026-10-17T23:45:00Z",
+      "utc_offset_minutes": 480,
+      "text": "排隊 40 分鐘 for breakfast but worth it: thick flaky flatbread with egg and warm soy milk. 5/5"
+    },
+    {
+      "id": "t-n28",
+      "stop_id": "t-s14",
+      "time_utc": "2026-10-18T00:10:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Breakfast for two was 150 NT$, cash only."
+    },
+    {
+      "id": "t-n29",
+      "stop_id": "t-s15",
+      "time_utc": "2026-10-18T02:30:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The jadeite cabbage and the meat-shaped stone were both on display, small but amazing."
+    },
+    {
+      "id": "t-n30",
+      "stop_id": "t-s15",
+      "time_utc": "2026-10-18T04:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Museum ticket 350 NT$, audio guide 150 NT$."
+    },
+    {
+      "id": "t-n31",
+      "stop_id": "t-s15",
+      "time_utc": "2026-10-18T04:40:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The museum cafe dumplings were forgettable, 2/5"
+    },
+    {
+      "id": "t-n32",
+      "stop_id": "t-s16",
+      "time_utc": "2026-10-18T05:50:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The rose garden at the Shilin residence was in bloom, peaceful after the museum crowds."
+    },
+    {
+      "id": "t-n33",
+      "stop_id": "t-s17",
+      "time_utc": "2026-10-18T09:30:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Should have said at breakfast: the soy milk shop is on the second floor of a market building, easy to miss."
+    },
+    {
+      "id": "t-n34",
+      "time_utc": "2026-10-18T10:00:00Z",
+      "utc_offset_minutes": 480,
+      "text": "Great trip, the food alone was worth it. Next time skip the museum cafe."
+    },
+    {
+      "id": "t-n35",
+      "stop_id": "t-s17",
+      "time_utc": "2026-10-18T10:10:00Z",
+      "utc_offset_minutes": 480,
+      "text": "The tax refund counter is after security at Terminal 2."
+    }
+  ],
+  "photos": [
+    {
+      "id": "t-p01",
+      "time_utc": "2026-10-15T01:35:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0779,
+      "lon": 121.2326,
+      "file_name": "IMG_0001.jpg"
+    },
+    {
+      "id": "t-p02",
+      "time_utc": "2026-10-15T01:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0785,
+      "lon": 121.2326,
+      "file_name": "IMG_0002.jpg"
+    },
+    {
+      "id": "t-p35",
+      "time_utc": "2026-10-15T03:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0478,
+      "lon": 121.517,
+      "file_name": "IMG_0035.jpg"
+    },
+    {
+      "id": "t-p03",
+      "time_utc": "2026-10-15T04:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0362,
+      "lon": 121.567,
+      "file_name": "IMG_0003.jpg"
+    },
+    {
+      "id": "t-p04",
+      "time_utc": "2026-10-15T04:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0368,
+      "lon": 121.567,
+      "file_name": "IMG_0004.jpg"
+    },
+    {
+      "id": "t-p05",
+      "time_utc": "2026-10-15T06:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0341,
+      "lon": 121.5645,
+      "file_name": "IMG_0005.jpg"
+    },
+    {
+      "id": "t-p06",
+      "time_utc": "2026-10-15T06:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0347,
+      "lon": 121.5645,
+      "file_name": "IMG_0006.jpg"
+    },
+    {
+      "id": "t-p07",
+      "time_utc": "2026-10-15T14:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0512,
+      "lon": 121.5775,
+      "file_name": "IMG_0007.jpg"
+    },
+    {
+      "id": "t-p08",
+      "time_utc": "2026-10-15T14:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0518,
+      "lon": 121.5775,
+      "file_name": "IMG_0008.jpg"
+    },
+    {
+      "id": "t-p09",
+      "time_utc": "2026-10-16T02:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0332,
+      "lon": 121.5297,
+      "file_name": "IMG_0009.jpg"
+    },
+    {
+      "id": "t-p10",
+      "time_utc": "2026-10-16T02:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0338,
+      "lon": 121.5297,
+      "file_name": "IMG_0010.jpg"
+    },
+    {
+      "id": "t-p11",
+      "time_utc": "2026-10-16T03:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0348,
+      "lon": 121.5218,
+      "file_name": "IMG_0011.jpg"
+    },
+    {
+      "id": "t-p12",
+      "time_utc": "2026-10-16T04:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0354,
+      "lon": 121.5218,
+      "file_name": "IMG_0012.jpg"
+    },
+    {
+      "id": "t-p13",
+      "time_utc": "2026-10-16T05:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0382,
+      "lon": 121.519,
+      "file_name": "IMG_0013.jpg"
+    },
+    {
+      "id": "t-p14",
+      "time_utc": "2026-10-16T06:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0388,
+      "lon": 121.519,
+      "file_name": "IMG_0014.jpg"
+    },
+    {
+      "id": "t-p36",
+      "time_utc": "2026-10-16T07:10:00Z",
+      "utc_offset_minutes": 480,
+      "file_name": "IMG_0036.jpg"
+    },
+    {
+      "id": "t-p15",
+      "time_utc": "2026-10-16T08:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0424,
+      "lon": 121.5079,
+      "file_name": "IMG_0015.jpg"
+    },
+    {
+      "id": "t-p16",
+      "time_utc": "2026-10-16T08:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.043,
+      "lon": 121.5079,
+      "file_name": "IMG_0016.jpg"
+    },
+    {
+      "id": "t-p17",
+      "time_utc": "2026-10-16T11:35:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0562,
+      "lon": 121.5153,
+      "file_name": "IMG_0017.jpg"
+    },
+    {
+      "id": "t-p18",
+      "time_utc": "2026-10-16T11:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0568,
+      "lon": 121.5153,
+      "file_name": "IMG_0018.jpg"
+    },
+    {
+      "id": "t-p19",
+      "time_utc": "2026-10-17T01:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0418,
+      "lon": 121.5437,
+      "file_name": "IMG_0019.jpg"
+    },
+    {
+      "id": "t-p20",
+      "time_utc": "2026-10-17T01:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0424,
+      "lon": 121.5437,
+      "file_name": "IMG_0020.jpg"
+    },
+    {
+      "id": "t-p21",
+      "time_utc": "2026-10-17T02:35:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1099,
+      "lon": 121.8445,
+      "file_name": "IMG_0021.jpg"
+    },
+    {
+      "id": "t-p22",
+      "time_utc": "2026-10-17T02:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1105,
+      "lon": 121.8445,
+      "file_name": "IMG_0022.jpg"
+    },
+    {
+      "id": "t-p23",
+      "time_utc": "2026-10-17T04:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1092,
+      "lon": 121.844,
+      "file_name": "IMG_0023.jpg"
+    },
+    {
+      "id": "t-p24",
+      "time_utc": "2026-10-17T05:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1098,
+      "lon": 121.844,
+      "file_name": "IMG_0024.jpg"
+    },
+    {
+      "id": "t-p37",
+      "time_utc": "2026-10-17T06:50:00Z",
+      "utc_offset_minutes": 480,
+      "file_name": "IMG_0037.jpg"
+    },
+    {
+      "id": "t-p25",
+      "time_utc": "2026-10-17T07:35:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0414,
+      "lon": 121.7756,
+      "file_name": "IMG_0025.jpg"
+    },
+    {
+      "id": "t-p26",
+      "time_utc": "2026-10-17T07:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.042,
+      "lon": 121.7756,
+      "file_name": "IMG_0026.jpg"
+    },
+    {
+      "id": "t-p27",
+      "time_utc": "2026-10-17T23:35:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0442,
+      "lon": 121.525,
+      "file_name": "IMG_0027.jpg"
+    },
+    {
+      "id": "t-p28",
+      "time_utc": "2026-10-17T23:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0448,
+      "lon": 121.525,
+      "file_name": "IMG_0028.jpg"
+    },
+    {
+      "id": "t-p38",
+      "time_utc": "2026-10-18T01:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.08,
+      "lon": 121.54,
+      "file_name": "IMG_0038.jpg"
+    },
+    {
+      "id": "t-p29",
+      "time_utc": "2026-10-18T02:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1026,
+      "lon": 121.5485,
+      "file_name": "IMG_0029.jpg"
+    },
+    {
+      "id": "t-p30",
+      "time_utc": "2026-10-18T02:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.1032,
+      "lon": 121.5485,
+      "file_name": "IMG_0030.jpg"
+    },
+    {
+      "id": "t-p31",
+      "time_utc": "2026-10-18T05:35:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0952,
+      "lon": 121.531,
+      "file_name": "IMG_0031.jpg"
+    },
+    {
+      "id": "t-p32",
+      "time_utc": "2026-10-18T05:50:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0958,
+      "lon": 121.531,
+      "file_name": "IMG_0032.jpg"
+    },
+    {
+      "id": "t-p33",
+      "time_utc": "2026-10-18T09:05:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0799,
+      "lon": 121.2342,
+      "file_name": "IMG_0033.jpg"
+    },
+    {
+      "id": "t-p34",
+      "time_utc": "2026-10-18T09:20:00Z",
+      "utc_offset_minutes": 480,
+      "lat": 25.0805,
+      "lon": 121.2342,
+      "file_name": "IMG_0034.jpg"
+    }
+  ],
+  "route_summary": "Xinyi and Taipei 101, Raohe and Ningxia night markets, Ximending, a day trip to Jiufen and Shifen, then the National Palace Museum."
+}

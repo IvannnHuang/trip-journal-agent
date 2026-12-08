@@ -579,3 +579,15 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** none (docs only). ADDED `docs/HANDOFF-U6.md`.
 **Tests:** not run (docs only).
+
+## 49. U6 Sample Data and Evaluation: sample trips, labels and questions (steps 1-4)
+
+**Date:** 2026-12-08
+
+**Prompt:**
+> All A, team approves the plan (U6 code generation plan, 22 steps).
+
+**Answer:** Wrote the two synthetic sample trips and the evaluation set from `sample-data-design.md`. Kyoto (3 days, 14 stops, 27 notes, 31 photos) and Taipei (4 days, 17 stops, 35 notes, 38 photos) both import with zero issues. 62 labels (category, stop, dish, rating, checks) and 24 questions (12 per trip: day, search, number, rating, cross-day, one follow-up pair, three not-in-records incl. one fact from the other trip). Edge cases: mixed English / Chinese notes, a stop past midnight in each trip, the instruction-like note (Taipei day 2), two same-meal pairs, four stops without a name, six notes linked to the wrong stop and nine unlinked notes. Generated a review sheet `reports/u6-sample-data-review.md` for the team review gate (step 5). Labels are marked "pending team review" until the team agrees.
+
+**Code:** ADDED `sample_data/trip_kyoto.json`, `sample_data/trip_taipei.json`, `evaluation/note_labels.json`, `evaluation/questions.json`, `reports/u6-sample-data-review.md` (JSON has no comment syntax, so no ADDED tags inside).
+**Tests:** import check through `POST /api/trips` on `:memory:`: both 201, 3 and 4 days.

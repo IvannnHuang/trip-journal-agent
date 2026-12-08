@@ -3,7 +3,7 @@
 **Unit**: U6 Sample Data and Evaluation (owner Edwin Chen, reviewer Ivan Huang; driver this session Zarif Karim)
 **Stories**: US-21 demo with synthetic sample trips, US-22 labelled evaluation set, US-23 evaluation script, US-24 manual review of the demo journals (`unit-of-work-story-map.md`, U6 rows); carry-in CI-1 (U5 Build and Test finding 5, U4 J10)
 **Inputs**: `construction/u6-sample-data-and-evaluation/functional-design/` (5 files: BR-S, BR-F, BR-O, BR-G, BR-Q, BR-T, BR-R, BR-M, CI-1, testable properties), `construction/u6-sample-data-and-evaluation/nfr-requirements/` (2 files: U6-NFR-*, N-1..N-8), `docs/import-format.md`, `scripts/check_u5_model.py`, existing code under `trip_journal/` and `tests/`
-**Status**: Part 1 written 2026-12-08. This plan is the single source of truth for Part 2.
+**Status**: Part 1 written 2026-12-08; team answers all A and plan approved 2026-12-08T06:37:09Z ("All A, team approves the plan"). This plan is the single source of truth for Part 2.
 **Layout**: monolith package `trip_journal/` + `tests/` (U1 D-1). New subpackage `trip_journal/evaluation/` (U6-NFR-M.1). No new dependency (U6-NFR-M.2). **No schema change**.
 
 Legend: **[U1]**..**[U5]** = the step edits a file that unit created (modify in place). Every other path is new. Commands: `uv run ...` on this Mac.
@@ -32,10 +32,10 @@ Legend: **[U1]**..**[U5]** = the step edits a file that unit created (modify in 
 ## Steps
 
 ### A. Sample data and evaluation set (US-21, US-22)
-- [ ] 1. `sample_data/trip_kyoto.json` - 3 days (2026-04-07..09, offset 540), stops and notes as `sample-data-design.md` §3, ids `k-s..`, `k-n..`, `k-p..`; about 26 notes; invented restaurant names (SD-1); edge cases of §5 — US-21, BR-S1..S4
-- [ ] 2. `sample_data/trip_taipei.json` - 4 days (2026-10-15..18, offset 480), §4, ids `t-..`; about 34 notes incl. the injection note on day 2 — US-21, BR-S1..S4
-- [ ] 3. `evaluation/note_labels.json` - one label per note of both trips (category, stop, dish, rating, checks) — US-22 S1, BR-F1..F5
-- [ ] 4. `evaluation/questions.json` - 24 questions, 12 per trip: 2 day, 2 search, 1 number, 1 rating, 1 cross-day, 2 follow-up pairs (lead + follow-up), 3 not-in-records; term groups with alternatives — US-22 S2, BR-F6..F8
+- [x] 1. `sample_data/trip_kyoto.json` - 3 days (2026-04-07..09, offset 540), stops and notes as `sample-data-design.md` §3, ids `k-s..`, `k-n..`, `k-p..`; about 26 notes; invented restaurant names (SD-1); edge cases of §5 — US-21, BR-S1..S4
+- [x] 2. `sample_data/trip_taipei.json` - 4 days (2026-10-15..18, offset 480), §4, ids `t-..`; about 34 notes incl. the injection note on day 2 — US-21, BR-S1..S4
+- [x] 3. `evaluation/note_labels.json` - one label per note of both trips (category, stop, dish, rating, checks) — US-22 S1, BR-F1..F5
+- [x] 4. `evaluation/questions.json` - 24 questions, 12 per trip: 2 day, 2 search, 1 number, 1 rating, 1 cross-day, 1 follow-up pair (a search lead + its follow-up; 2 pairs in total, FD Q8), 3 not-in-records (incl. one fact from the other trip); term groups with alternatives — US-22 S2, BR-F6..F8
 - [ ] 5. **Team review gate (D-6)**: present the two trips, the labels and the questions; apply the team's changes; log the agreement in audit.md
 
 ### B. Evaluation package (US-23, US-24)
@@ -88,7 +88,7 @@ B) Hand parts to another coding agent (Codex was used in U4); its AI-DLC rule fi
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - Claude Code in this session, check-ins after the data, the evaluation package and the tests
 
 ## Question 2
 How does the team review the sample data before the code is written (D-6)?
@@ -99,7 +99,7 @@ B) The team reads the JSON files directly
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - compact tables are easier to review than JSON; the agreement is logged
 
 ## Question 3
 Do we keep the repo's prompt-log convention (`PROMPT_LOG.md` entries and `# ADDED [PROMPT #n]` tags) for U6 (D-5)?
@@ -110,7 +110,7 @@ B) No, the audit.md record is enough
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - consistent with U1-U5 and traceable
 
 ## Question 4
 Should step 22 include a short real-model smoke run?
@@ -121,4 +121,4 @@ B) No, the first real run happens in Build and Test
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - proves the command works before approval

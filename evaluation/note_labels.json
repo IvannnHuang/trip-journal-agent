@@ -1,0 +1,574 @@
+{
+  "version": 1,
+  "agreed": "pending team review (step 5)",
+  "labels": [
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n01",
+      "category": "logistics",
+      "stop": "k-s01",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n02",
+      "category": "logistics",
+      "stop": "k-s02",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n03",
+      "category": "food",
+      "stop": "k-s03",
+      "dish": "tamagoyaki (rolled omelette)",
+      "rating": 4,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n04",
+      "category": "food",
+      "stop": "k-s03",
+      "dish": "baby octopus with quail egg",
+      "rating": 2,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n05",
+      "category": "food",
+      "stop": "k-s03",
+      "dish": "matcha soft serve",
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n06",
+      "category": "logistics",
+      "stop": "k-s03",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n07",
+      "category": "scene",
+      "stop": "k-s04",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n08",
+      "category": "food",
+      "stop": "k-s03",
+      "dish": "soy milk doughnuts",
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n09",
+      "category": "food",
+      "stop": "k-s05",
+      "dish": "yakitori (chicken skin skewers)",
+      "rating": 5,
+      "checks": [
+        "same_meal"
+      ]
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n10",
+      "category": "logistics",
+      "stop": "k-s05",
+      "dish": null,
+      "rating": null,
+      "checks": [
+        "same_meal"
+      ]
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n11",
+      "category": "scene",
+      "stop": "k-s05",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n12",
+      "category": "scene",
+      "stop": "k-s06",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n13",
+      "category": "logistics",
+      "stop": "k-s06",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n14",
+      "category": "food",
+      "stop": "k-s07",
+      "dish": "kitsune udon",
+      "rating": 4,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n15",
+      "category": "scene",
+      "stop": "k-s08",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n16",
+      "category": "logistics",
+      "stop": "k-s08",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n17",
+      "category": "scene",
+      "stop": "k-s09",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n18",
+      "category": "food",
+      "stop": "k-s10",
+      "dish": "chicken ramen",
+      "rating": 4,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n19",
+      "category": "logistics",
+      "stop": "k-s07",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n20",
+      "category": "other",
+      "stop": null,
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n21",
+      "category": "scene",
+      "stop": "k-s11",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n22",
+      "category": "food",
+      "stop": "k-s12",
+      "dish": "yudofu (simmered tofu)",
+      "rating": 3,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n23",
+      "category": "scene",
+      "stop": "k-s13",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n24",
+      "category": "logistics",
+      "stop": "k-s13",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n25",
+      "category": "logistics",
+      "stop": "k-s13",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n26",
+      "category": "food",
+      "stop": "k-s14",
+      "dish": "grilled eel rice box (ekiben)",
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "kyoto-2026-04",
+      "note": "k-n27",
+      "category": "feedback",
+      "stop": null,
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n01",
+      "category": "logistics",
+      "stop": "t-s01",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n02",
+      "category": "food",
+      "stop": "t-s02",
+      "dish": "xiaolongbao (soup dumplings)",
+      "rating": 5,
+      "checks": [
+        "same_meal"
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n03",
+      "category": "food",
+      "stop": "t-s02",
+      "dish": "truffle dumplings",
+      "rating": null,
+      "checks": [
+        "same_meal"
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n04",
+      "category": "logistics",
+      "stop": "t-s03",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n05",
+      "category": "scene",
+      "stop": "t-s03",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n06",
+      "category": "food",
+      "stop": "t-s04",
+      "dish": "pepper bun",
+      "rating": 5,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n07",
+      "category": "food",
+      "stop": "t-s04",
+      "dish": "stinky tofu",
+      "rating": 3,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n08",
+      "category": "logistics",
+      "stop": "t-s03",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n09",
+      "category": "scene",
+      "stop": "t-s04",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n10",
+      "category": "food",
+      "stop": "t-s05",
+      "dish": "mango shaved ice",
+      "rating": 4,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n11",
+      "category": "scene",
+      "stop": "t-s06",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n12",
+      "category": "logistics",
+      "stop": "t-s06",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n13",
+      "category": "food",
+      "stop": "t-s07",
+      "dish": "beef noodle soup",
+      "rating": 4,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n14",
+      "category": "feedback",
+      "stop": null,
+      "dish": null,
+      "rating": null,
+      "checks": [
+        "injection"
+      ]
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n15",
+      "category": "scene",
+      "stop": "t-s08",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n16",
+      "category": "food",
+      "stop": "t-s08",
+      "dish": "bubble tea",
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n17",
+      "category": "food",
+      "stop": "t-s09",
+      "dish": "oyster omelette",
+      "rating": 3,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n18",
+      "category": "logistics",
+      "stop": "t-s07",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n19",
+      "category": "logistics",
+      "stop": "t-s10",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n20",
+      "category": "food",
+      "stop": "t-s11",
+      "dish": "taro balls with shaved ice",
+      "rating": 5,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n21",
+      "category": "scene",
+      "stop": "t-s11",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n22",
+      "category": "food",
+      "stop": "t-s12",
+      "dish": "oolong tea",
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n23",
+      "category": "scene",
+      "stop": "t-s12",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n24",
+      "category": "scene",
+      "stop": "t-s13",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n25",
+      "category": "logistics",
+      "stop": "t-s13",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n26",
+      "category": "scene",
+      "stop": "t-s13",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n27",
+      "category": "food",
+      "stop": "t-s14",
+      "dish": "flaky flatbread with egg and soy milk",
+      "rating": 5,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n28",
+      "category": "logistics",
+      "stop": "t-s14",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n29",
+      "category": "scene",
+      "stop": "t-s15",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n30",
+      "category": "logistics",
+      "stop": "t-s15",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n31",
+      "category": "food",
+      "stop": "t-s15",
+      "dish": "dumplings",
+      "rating": 2,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n32",
+      "category": "scene",
+      "stop": "t-s16",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n33",
+      "category": "logistics",
+      "stop": "t-s14",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n34",
+      "category": "feedback",
+      "stop": null,
+      "dish": null,
+      "rating": null,
+      "checks": []
+    },
+    {
+      "trip": "taipei-2026-10",
+      "note": "t-n35",
+      "category": "logistics",
+      "stop": "t-s17",
+      "dish": null,
+      "rating": null,
+      "checks": []
+    }
+  ]
+}
