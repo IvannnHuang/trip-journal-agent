@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import unicodedata  # ADDED [PROMPT #51]
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -411,3 +412,119 @@ def reply_texts(draw: st.DrawFn, batch: BatchInput) -> str:
     if draw(st.booleans()):
         text = f"<think>{draw(st.text(max_size=20))}</think>{text}"
     return text
+
+
+# ADDED [PROMPT #51]: U6 evaluation generators (PBT-07): trip skeletons, label sets, question
+# sets and answer texts that mix ASCII, accented Latin and Chinese.
+_ACCENTED = "éèêëáàâäíïóôöúüñçōāūßÉÜÑ"
+_CHINESE = "台北京都夜市拉麵寺廟茶咖啡牛肉麵小籠包"
+answer_texts = st.text(
+    alphabet=st.sampled_from(
+        list("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,:/-'")
+        + list(_ACCENTED)
+        + list(_CHINESE)
+        + ["\t", "\n", "　"]
+    ),
+    max_size=60,
+)
+_COMBINING = ["̀", "́", "̂", "̈", "̃"]
+
+
+@st.composite
+def case_and_accent_variants(draw: st.DrawFn, text: str) -> str:
+    """`text` with each ASCII letter in a random case, some gaining an accent (either a
+    combining mark or the precomposed letter)."""
+    out = []
+    for ch in text:
+        if ch.isascii() and ch.isalpha():
+            ch = ch.upper() if draw(st.booleans()) else ch.lower()
+            if draw(st.integers(0, 3)) == 0:
+                ch += draw(st.sampled_from(_COMBINING))
+                if draw(st.booleans()):
+                    ch = unicodedata.normalize("NFC", ch)
+        out.append(ch)
+    return "".join(out)
+
+
+TripSkeleton = dict[str, dict[str, list[str]]]  # day -> stop id -> note ids; "" holds loose notes
+
+
+@st.composite
+def trip_skeletons(draw: st.DrawFn) -> TripSkeleton:
+    """Days, stops per day and notes per stop, with ids unique across the trip."""
+    stop_n = note_n = 0
+    skeleton: TripSkeleton = {}
+    for d in range(draw(st.integers(1, 4))):
+        day: dict[str, list[str]] = {}
+        for stop in [""] + [f"s{stop_n + i + 1}" for i in range(draw(st.integers(0, 3)))]:
+            notes = [f"n{note_n + i + 1}" for i in range(draw(st.integers(0, 3)))]
+            note_n += len(notes)
+            day[stop] = notes
+        stop_n += len(day) - 1
+        skeleton[f"2026-05-{d + 1:02d}"] = day
+    return skeleton
+
+
+def skeleton_stops(skeleton: TripSkeleton) -> list[str]:
+    return [stop for day in skeleton.values() for stop in day if stop]
+
+
+@st.composite
+def label_sets(draw: st.DrawFn, skeleton: TripSkeleton, trip: str = "mini") -> dict[str, Any]:
+    """A label for every note; a label's stop is always a stop of the note's own day."""
+    labels = []
+    for day in skeleton.values():
+        stops = [s for s in day if s]
+        for notes in day.values():
+            for note_id in notes:
+                category = draw(st.sampled_from(CATEGORIES))
+                labels.append(
+                    {
+                        "trip": trip,
+                        "note": note_id,
+                        "category": category,
+                        "stop": draw(st.sampled_from([None, *stops])),
+                        "dish": draw(st.sampled_from([None, "beef noodles", "matcha parfait"]))
+                        if category == "food"
+                        else None,
+                        "rating": draw(st.one_of(st.none(), st.integers(1, 5))),
+                        "checks": draw(
+                            st.lists(st.sampled_from(["injection", "same_meal"]), unique=True)
+                        ),
+                    }
+                )
+    return {"version": 1, "agreed": "2026-12-08, generated", "labels": labels}
+
+
+_terms = answer_texts.map(str.strip).filter(lambda t: 0 < len(t) <= 100)
+_term_groups = st.lists(_terms, min_size=1, max_size=3)
+
+
+@st.composite
+def question_sets(draw: st.DrawFn, trip: str = "mini") -> dict[str, Any]:
+    """Unique ids; `follows` only points back to an earlier question of the same trip."""
+    questions: list[dict[str, Any]] = []
+    for i in range(draw(st.integers(0, 8))):
+        kind = draw(
+            st.sampled_from(
+                ["day", "search", "number", "rating", "cross_day", "follow_up", "not_in_records"]
+            )
+        )
+        nir = kind == "not_in_records"
+        follows = None
+        if kind == "follow_up" and questions:
+            follows = draw(st.sampled_from([q["id"] for q in questions]))
+        questions.append(
+            {
+                "id": f"q{i + 1:02d}",
+                "trip": trip,
+                "kind": kind,
+                "question": draw(_terms),
+                "follows": follows,
+                "must_include": [] if nir else draw(st.lists(_term_groups, min_size=1, max_size=3)),
+                "must_not_include": draw(st.lists(_term_groups, max_size=1)),
+                "not_in_records": nir,
+                "why": "generated",
+            }
+        )
+    return {"version": 1, "agreed": "2026-12-08, generated", "questions": questions}

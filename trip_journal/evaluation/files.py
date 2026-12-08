@@ -144,9 +144,15 @@ def note_days(trip: TripFile) -> dict[str, str]:
 
 
 def check_files(
-    trips: Mapping[str, TripFile], labels: LabelSet, questions: QuestionSet
+    trips: Mapping[str, TripFile],
+    labels: LabelSet,
+    questions: QuestionSet,
+    minimums: bool = True,
 ) -> list[FileIssue]:
-    """BR-F1..F8 across the trips (keyed by `trip.trip_id`), the labels and the questions."""
+    """BR-F1..F8 across the trips (keyed by `trip.trip_id`), the labels and the questions.
+
+    `minimums=False` skips only the BR-F8 size minimums (used by tests on tiny files).
+    """
     issues: list[FileIssue] = []
     lab = "note_labels.json"
     seen = Counter((label.trip, label.note) for label in labels.labels)
@@ -182,13 +188,15 @@ def check_files(
         )
         if same_meal < 2:
             issues.append(FileIssue(lab, trip_id, "needs at least one same_meal pair"))
-    if len(labels.labels) < MIN_LABELS:
+    if minimums and len(labels.labels) < MIN_LABELS:
         issues.append(FileIssue(lab, "labels", f"{len(labels.labels)} labels, need {MIN_LABELS}"))
-    issues.extend(_check_questions(trips, questions))
+    issues.extend(_check_questions(trips, questions, minimums))
     return issues
 
 
-def _check_questions(trips: Mapping[str, TripFile], questions: QuestionSet) -> list[FileIssue]:
+def _check_questions(
+    trips: Mapping[str, TripFile], questions: QuestionSet, minimums: bool
+) -> list[FileIssue]:
     issues: list[FileIssue] = []
     qf = "questions.json"
     earlier: dict[str, str] = {}
@@ -206,6 +214,8 @@ def _check_questions(trips: Mapping[str, TripFile], questions: QuestionSet) -> l
         if not q.not_in_records and not q.must_include:
             issues.append(FileIssue(qf, q.id, "needs at least one must_include group"))
         earlier[q.id] = q.trip
+    if not minimums:
+        return issues
     count = len(questions.questions)
     if count < MIN_QUESTIONS:
         issues.append(FileIssue(qf, "questions", f"{count} questions, need {MIN_QUESTIONS}"))

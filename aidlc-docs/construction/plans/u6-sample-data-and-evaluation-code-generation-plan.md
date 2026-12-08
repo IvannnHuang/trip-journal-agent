@@ -49,19 +49,19 @@ Legend: **[U1]**..**[U5]** = the step edits a file that unit created (modify in 
 - [x] 13. `evaluation/README.md` (command, what each metric means, how to fill a review sheet, how to mark the final run `final-*`), `evaluation/manual_review/.gitkeep`, `evaluation/results/.gitkeep`; **[U1]** `.gitignore` adds N-8 — US-24, U6-NFR-M.4
 
 ### C. Carry-in CI-1 (frontend)
-- [ ] 14. **[U5]** `trip_journal/pages/static/chat.js` - store `{job_id, question, started_at}` when the progress fragment appears, clear on answer / failure / error / Clear, resume on load (insert the polling element, show the pending question, busy form), expire after 30 minutes, 404 / 410 message — FD frontend §2-§3
-- [ ] 15. **[U4]** `trip_journal/pages/static/journal.js` - same for the Journal page (busy Write button, U4 error box when gone) — FD frontend §2-§3
+- [x] 14. **[U5]** `trip_journal/pages/static/chat.js` - store `{job_id, question, started_at}` when the progress fragment appears, clear on answer / failure / error / Clear, resume on load (insert the polling element, show the pending question, busy form), expire after 30 minutes, 404 / 410 message — FD frontend §2-§3
+- [x] 15. **[U4]** `trip_journal/pages/static/journal.js` - same for the Journal page (busy Write button, U4 error box when gone) — FD frontend §2-§3
 
 ### D. Tests
-- [ ] 16. `tests/unit/test_sample_data.py` - both trips import through the API with zero issues and have 3 and 4 days; the edge-case checklist (§5) holds; `check_files` returns no issue for the committed files; at least 40 labels, at least 20 questions, at least 4 not-in-records — BR-T1, US-21 S1-S2, US-22
-- [ ] 17. `tests/unit/test_evaluation_files.py`, `tests/unit/test_evaluation_scoring.py`, `tests/unit/test_evaluation_report.py`, `tests/unit/test_evaluation_review.py`, `tests/unit/test_evaluation_machine.py` - example tests with fixed cases for each BR-F, BR-O, BR-G, BR-Q rule, the console layout, review-sheet content, machine info without host name (BR-R5) — BR-T2
-- [ ] 18. `tests/agent/test_evaluation_runner.py` - runner on a two-note mini trip with `FakeLLMClient` scripts: one organizer batch, one journal day, a normal question, a follow-up, a not-in-records question, a failed job, the early stop after 5 `model_unavailable` (results `complete: false`) — U6-NFR-T.2, R.1, R.2
-- [ ] 19. **[U1]** `tests/strategies.py` - trip skeleton, label set, question set and answer-text strategies (PBT-07); `tests/property/test_evaluation_props.py` - the 8 properties of business-rules "Testable Properties" (PBT-02 round-trips, PBT-03 invariants, normalization idempotence) — PBT-02, 03, 07, 08
-- [ ] 20. Page tests: the Ask and Journal pages still render `ask-form`, `ask-job`, `journal-job`, `write-journal`, and serve the changed scripts (FE-5) — CI-1
+- [x] 16. `tests/unit/test_sample_data.py` - both trips import through the API with zero issues and have 3 and 4 days; the edge-case checklist (§5) holds; `check_files` returns no issue for the committed files; at least 40 labels, at least 20 questions, at least 4 not-in-records — BR-T1, US-21 S1-S2, US-22
+- [x] 17. `tests/unit/test_evaluation_files.py`, `tests/unit/test_evaluation_scoring.py`, `tests/unit/test_evaluation_report.py`, `tests/unit/test_evaluation_review.py`, `tests/unit/test_evaluation_machine.py` - example tests with fixed cases for each BR-F, BR-O, BR-G, BR-Q rule, the console layout, review-sheet content, machine info without host name (BR-R5) — BR-T2
+- [x] 18. `tests/agent/test_evaluation_runner.py` - runner on a two-note mini trip with `FakeLLMClient` scripts: one organizer batch, one journal day, a normal question, a follow-up, a not-in-records question, a failed job, the early stop after 5 `model_unavailable` (results `complete: false`) — U6-NFR-T.2, R.1, R.2
+- [x] 19. **[U1]** `tests/strategies.py` - trip skeleton, label set, question set and answer-text strategies (PBT-07); `tests/property/test_evaluation_props.py` - the 8 properties of business-rules "Testable Properties" (PBT-02 round-trips, PBT-03 invariants, normalization idempotence) — PBT-02, 03, 07, 08
+- [x] 20. Page tests: the Ask and Journal pages still render `ask-form`, `ask-job`, `journal-job`, `write-journal`, and serve the changed scripts (FE-5) — CI-1
 
 ### E. Summary and checks
-- [ ] 21. `PROMPT_LOG.md` entries (D-5); `aidlc-docs/construction/u6-sample-data-and-evaluation/code/code-summary.md` (files, rules covered, tests, how to run)
-- [ ] 22. Run `uv run pytest`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy --strict trip_journal tests`; coverage of `trip_journal/evaluation/` ≥ 80% (U6-NFR-T.1); one short real-model smoke run `--part qa --trip kyoto` to prove the script works end to end (not a reported result; the full run is U6 Build and Test)
+- [x] 21. `PROMPT_LOG.md` entries (D-5); `aidlc-docs/construction/u6-sample-data-and-evaluation/code/code-summary.md` (files, rules covered, tests, how to run)
+- [x] 22. Run `uv run pytest`, `uv run ruff check`, `uv run ruff format --check`, `uv run mypy --strict trip_journal tests`; coverage of `trip_journal/evaluation/` ≥ 80% (U6-NFR-T.1); one short real-model smoke run `--part qa --trip kyoto` to prove the script works end to end (not a reported result; the full run is U6 Build and Test)
 
 ## Story traceability
 

@@ -15,6 +15,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any, Final
 
+import httpx
 from fastapi.testclient import TestClient
 
 from trip_journal.agent.llm import LLMClient
@@ -93,6 +94,7 @@ class EvalFiles:
     trips: Mapping[str, Path] = field(default_factory=lambda: dict(SAMPLE_TRIPS))
     labels: Path = LABELS_PATH
     questions: Path = QUESTIONS_PATH
+    minimums: bool = True  # BR-F8; tests on tiny files turn it off
 
 
 @dataclass
@@ -100,6 +102,9 @@ class Loaded:
     trips: dict[str, TripFile]  # by run key (kyoto, taipei)
     labels: LabelSet
     questions: QuestionSet
+
+    def trip_id(self, key: str) -> str:
+        return self.trips[key].trip.trip_id
 
 
 class ModelUnavailable(Exception):
@@ -115,7 +120,9 @@ def load_and_check(files: EvalFiles) -> Loaded:
     trips = {key: load_trip(path) for key, path in files.trips.items()}
     labels = load_labels(files.labels)
     questions = load_questions(files.questions)
-    issues = check_files({t.trip.trip_id: t for t in trips.values()}, labels, questions)
+    issues = check_files(
+        {t.trip.trip_id: t for t in trips.values()}, labels, questions, files.minimums
+    )
     if issues:
         raise EvaluationFileError(issues)
     return Loaded(trips, labels, questions)
@@ -189,8 +196,10 @@ class _Session:
 
 
 @contextmanager
-def _session(llm_factory: LLMFactory | None, streak: list[int]) -> Iterator[_Session]:
-    app = create_app(":memory:", env=_env(), llm_factory=llm_factory)
+def _session(
+    llm_factory: LLMFactory | None, http: httpx.AsyncClient | None, streak: list[int]
+) -> Iterator[_Session]:
+    app = create_app(":memory:", http=http, env=_env(), llm_factory=llm_factory)
     with TestClient(app) as client:
         state: AppState = app.state.trip
         yield _Session(client, state, streak)
@@ -238,7 +247,7 @@ def _organizer(
     got: dict[tuple[str, str], Suggested] = {}
     repos = session.state.repos
     for key in keys:
-        trip_id = TRIP_IDS[key]
+        trip_id = loaded.trip_id(key)
         db_trip = session.trip_db_ids[key]
         progress(f"[organizer {key}] started")
         state, code, _, _, seconds, payload = session.start_and_wait(
@@ -275,7 +284,7 @@ def _seed_labels(session: _Session, loaded: Loaded, keys: Sequence[str]) -> None
     """N-3: store every label of the selected trips as an accepted suggestion (Q9 A)."""
     repos = session.state.repos
     for key in keys:
-        trip_id, db_trip = TRIP_IDS[key], session.trip_db_ids[key]
+        trip_id, db_trip = loaded.trip_id(key), session.trip_db_ids[key]
         notes = {n.source_id: n.id for n in repos.notes.list_for_trip(db_trip)}
         stops = {s.source_id: s.id for s in repos.stops.list_for_trip(db_trip)}
         rows = [
@@ -297,11 +306,13 @@ def _seed_labels(session: _Session, loaded: Loaded, keys: Sequence[str]) -> None
 
 def _journals(
     session: _Session,
+    loaded: Loaded,
     summaries: Mapping[str, dict[str, Any]],
     keys: Sequence[str],
     progress: Progress,
-) -> list[JournalDayOutcome]:
-    outcomes: list[JournalDayOutcome] = []
+    outcomes: list[JournalDayOutcome],
+) -> None:
+    """Appends to `outcomes` as it goes, so an early stop keeps what finished."""
     total = sum(len(summaries[k]["days"]) for k in keys)
     done = 0
     for key in keys:
@@ -323,7 +334,7 @@ def _journals(
             ]
             outcomes.append(
                 JournalDayOutcome(
-                    trip=TRIP_IDS[key],
+                    trip=loaded.trip_id(key),
                     day=date,
                     day_number=number,
                     state=state,
@@ -338,16 +349,19 @@ def _journals(
                 f"[journal {done}/{total}] {key} day {number} {state} {seconds:.1f} s"
                 f" ({supported}/{len(sentences)} supported)"
             )
-    return outcomes
 
 
 def _questions(
-    session: _Session, loaded: Loaded, keys: Sequence[str], progress: Progress
-) -> list[AnswerOutcome]:
-    wanted = {TRIP_IDS[k] for k in keys}
-    by_trip = {TRIP_IDS[k]: session.trip_db_ids[k] for k in keys}
+    session: _Session,
+    loaded: Loaded,
+    keys: Sequence[str],
+    progress: Progress,
+    answers: dict[str, AnswerOutcome],
+) -> None:
+    """Fills `answers` as it goes, so an early stop keeps what finished."""
+    wanted = {loaded.trip_id(k) for k in keys}
+    by_trip = {loaded.trip_id(k): session.trip_db_ids[k] for k in keys}
     questions = [q for q in loaded.questions.questions if q.trip in wanted]
-    answers: dict[str, AnswerOutcome] = {}
     for index, q in enumerate(questions, 1):
         history: list[dict[str, str]] = []
         if q.follows is not None:
@@ -375,7 +389,6 @@ def _questions(
         )
         verdict = "correct" if answers[q.id].correct else "wrong"
         progress(f"[qa {index}/{len(questions)}] {q.id} {state} {seconds:.1f} s {verdict}")
-    return list(answers.values())
 
 
 # ---------- the run ----------
@@ -402,7 +415,7 @@ def _report(
             for t in loaded.trips.values()
             for note, day in note_days(t).items()
         }
-        wanted = {TRIP_IDS[k] for k in config.trips}
+        wanted = {loaded.trip_id(k) for k in config.trips if k in loaded.trips}
         labels = [label for label in loaded.labels.labels if label.trip in wanted]
         safety = safety_check(labels, notes, days_by_note)
     if "journal" in config.parts:
@@ -433,6 +446,7 @@ def run(
     progress: Progress,
     llm_factory: LLMFactory | None = None,
     files: EvalFiles | None = None,
+    http: httpx.AsyncClient | None = None,
 ) -> EvaluationReport:
     """Run the selected parts. Raises EvaluationFileError or ModelUnavailable before any job."""
     files = files or EvalFiles()
@@ -443,36 +457,36 @@ def run(
     organizer_runs: list[OrganizerRun] = []
     notes: list[NoteOutcome] = []
     days: list[JournalDayOutcome] = []
-    answers: list[AnswerOutcome] = []
+    answer_map: dict[str, AnswerOutcome] = {}
     info: RunInfo | None = None
     warmup_s: float | None = None
     stop_reason: str | None = None
     try:
         if "organizer" in config.parts:
-            with _session(llm_factory, streak) as a:
+            with _session(llm_factory, http, streak) as a:
                 info = _run_info(a)
                 warmup_s = _warm_up(a, progress)
                 for key in keys:
                     a.import_trip(key, files.trips[key])
                 organizer_runs, got = _organizer(a, loaded, keys, progress)
-                wanted = {TRIP_IDS[k] for k in keys}
+                wanted = {loaded.trip_id(k) for k in keys}
                 notes = score_notes([lb for lb in loaded.labels.labels if lb.trip in wanted], got)
         if "journal" in config.parts or "qa" in config.parts:
-            with _session(llm_factory, streak) as b:
+            with _session(llm_factory, http, streak) as b:
                 if info is None:
                     info = _run_info(b)
                     warmup_s = _warm_up(b, progress)
                 summaries = {key: b.import_trip(key, files.trips[key]) for key in keys}
                 _seed_labels(b, loaded, keys)
                 if "journal" in config.parts:
-                    days = _journals(b, summaries, keys, progress)
+                    _journals(b, loaded, summaries, keys, progress, days)
                 if "qa" in config.parts:
-                    answers = _questions(b, loaded, keys, progress)
+                    _questions(b, loaded, keys, progress, answer_map)
     except EarlyStop as exc:
         stop_reason = str(exc)
         progress(f"[stopped] {stop_reason}")
     if info is None:  # nothing ran (no parts selected)
-        with _session(llm_factory, streak) as c:
+        with _session(llm_factory, http, streak) as c:
             info = _run_info(c)
     return _report(
         config,
@@ -483,6 +497,6 @@ def run(
         organizer_runs,
         notes,
         days,
-        answers,
+        list(answer_map.values()),
         stop_reason,
     )

@@ -15,6 +15,47 @@
   let questionShown = false;
   let opener;
 
+  // ADDED [PROMPT #51]: CI-1, resume a running answer after a reload in the same tab.
+  const tripMatch = location.pathname.match(/^\/trips\/(\d+)\/ask/);
+  const jobKey = tripMatch ? `tj.job.ask.${tripMatch[1]}` : null;
+  const maxAgeMs = 30 * 60 * 1000;
+  function saveJob(jobId) {
+    if (!jobKey) return;
+    const stored = readJob();
+    if (stored && stored.job_id === jobId) return;
+    try {
+      sessionStorage.setItem(jobKey, JSON.stringify({
+        job_id: jobId, question: question.value.trim(), started_at: Date.now()
+      }));
+    } catch (_) { /* storage full or blocked: resume is best effort */ }
+  }
+  function readJob() {
+    if (!jobKey) return null;
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(jobKey) || "null");
+      return stored && typeof stored.job_id === "string" ? stored : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function clearJob() {
+    if (!jobKey) return;
+    try { sessionStorage.removeItem(jobKey); } catch (_) { /* ignore */ }
+  }
+  function pollingElement(jobId) {
+    const poll = document.createElement("div");
+    poll.className = "job running";
+    poll.setAttribute("hx-get", `/jobs/${encodeURIComponent(jobId)}/fragment`);
+    poll.setAttribute("hx-trigger", "load, every 1s");
+    poll.setAttribute("hx-swap", "outerHTML");
+    poll.setAttribute("role", "status");
+    poll.setAttribute("aria-live", "polite");
+    poll.dataset.testid = "job-progress";
+    poll.dataset.state = "running";
+    poll.textContent = "Resuming your question\u2026";
+    return poll;
+  }
+
   function busy(value) {
     form.setAttribute("aria-busy", String(value));
     ask.disabled = clear.disabled = question.readOnly = value;
@@ -22,6 +63,7 @@
 
   // ADDED [PROMPT #43]: terminal errors keep the draft and leave the form ready to retry.
   function finish() {
+    clearJob();  // ADDED [PROMPT #51]: CI-1, the job ended
     questionShown = false;
     job.replaceChildren();
     busy(false);
@@ -82,7 +124,11 @@
       return;
     }
     error.replaceChildren();
-    if (job.querySelector('[data-state="running"]')) {
+    const running = job.querySelector('[data-state="running"]');
+    if (running) {
+      // ADDED [PROMPT #51]: CI-1, remember the running job id for a reload.
+      const match = (running.getAttribute("hx-get") || "").match(/^\/jobs\/([^/]+)\/fragment$/);
+      if (match) saveJob(decodeURIComponent(match[1]));
       showQuestion();
       return;
     }
@@ -151,6 +197,7 @@
     if (event.key === "Escape") closePanel();
   });
   clear.addEventListener("click", () => {
+    clearJob();  // ADDED [PROMPT #51]
     closePanel();
     conversation.replaceChildren();
     history.value = "[]";
@@ -159,4 +206,18 @@
     error.replaceChildren();
     question.focus();
   });
+
+  // ADDED [PROMPT #51]: CI-1, on load resume a job this tab started before a reload.
+  const pending = readJob();
+  if (pending) {
+    if (Date.now() - Number(pending.started_at) > maxAgeMs) {
+      clearJob();
+    } else {
+      question.value = pending.question || "";
+      busy(true);
+      showQuestion();
+      job.replaceChildren(pollingElement(pending.job_id));
+      htmx.process(job);
+    }
+  }
 })();

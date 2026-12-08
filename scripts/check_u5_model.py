@@ -31,9 +31,18 @@ def seed(client: TestClient, state: AppState) -> int:
     ratings = state.repos.suggestions
     ratings.save_batch(
         trip,
-        [NoteSuggestion(note_id=dinner.id, category="food", suggested_stop_id=dinner.stop_id,
-                        dish="Bacalhau à Brás", rating=5, tip=None)],
-        "acceptance-fixture", "manual",
+        [
+            NoteSuggestion(
+                note_id=dinner.id,
+                category="food",
+                suggested_stop_id=dinner.stop_id,
+                dish="Bacalhau à Brás",
+                rating=5,
+                tip=None,
+            )
+        ],
+        "acceptance-fixture",
+        "manual",
     )
     ratings.set_status(ratings.list_for_trip(trip)[0].id, "accepted")
     other = state.repos.trips.add("qa-other-trip", "Kyoto trip")
@@ -68,14 +77,26 @@ def main() -> int:
             job = client.portal.call(state.jobs.wait, response.json()["job_id"])
             result = job.result or {}
             text = result.get("text", "")
-            print(json.dumps({
-                "case": case, "state": job.state, "seconds": round(perf_counter() - started, 1),
-                "tool_steps": [[step.step, step.name] for step in job.trace if step.step],
-                "unsupported_count": result.get("unsupported_count"), "answer": text,
-                "error": job.error.code if job.error else None,
-            }, ensure_ascii=True), flush=True)
+            print(
+                json.dumps(
+                    {
+                        "case": case,
+                        "state": job.state,
+                        "seconds": round(perf_counter() - started, 1),
+                        "tool_steps": [[step.step, step.name] for step in job.trace if step.step],
+                        "unsupported_count": result.get("unsupported_count"),
+                        "answer": text,
+                        "error": job.error.code if job.error else None,
+                    },
+                    ensure_ascii=True,
+                ),
+                flush=True,
+            )
             if case == "search" and job.state == "done":
-                history = [{"role": "user", "content": question}, {"role": "assistant", "content": text[:2000]}]
+                history = [
+                    {"role": "user", "content": question},
+                    {"role": "assistant", "content": text[:2000]},
+                ]
             failures += int(job.state != "done")
     return int(failures > 0)
 

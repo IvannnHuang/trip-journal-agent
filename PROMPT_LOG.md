@@ -603,3 +603,15 @@ Owner answers during the run: "可以，全部跑 (Recommended)" (real-model run
 
 **Code:** ADDED `trip_journal/evaluation/__init__.py`, `files.py`, `scoring.py`, `machine.py`, `report.py`, `review.py`, `runner.py`, `scripts/evaluate.py`, `evaluation/README.md`, `evaluation/results/.gitkeep`, `evaluation/manual_review/.gitkeep`; CHANGED `.gitignore`. Tagged `[PROMPT #50]`.
 **Tests:** ruff, ruff format, mypy --strict clean on the new files; file checks 0 issues in 0.004 s; tests come in steps 16-20.
+
+## 51. U6 Sample Data and Evaluation: reload resume (CI-1), tests and checks (steps 14-22)
+
+**Date:** 2026-12-08
+
+**Prompt:**
+> continue
+
+**Answer:** CI-1: the Ask and Journal pages now keep a running job's id in `sessionStorage` (`tj.job.ask.<trip>`, `tj.job.journal.<trip>.<day>`, D-4), resume polling `/jobs/<id>/fragment` after a reload in the same tab (ignored after 30 minutes) and clear the id when the job ends; no template change. Tests for the evaluation package: example tests for the sample data, file checks, scoring, report, review sheets and machine info; runner tests with a scripted fake model (full run, follow-up skip, early stop after the model goes down, model down before the run, bad files); the 8 properties of the "Testable Properties" table with new trip skeleton, label set, question set and mixed-script answer generators; CI-1 page tests (hooks, scripts, resumed poll, unknown job ends the poll). While testing, fixed the runner so answers already scored survive an early stop, and the `rated 4/5` pattern in the review fact finder. Repo-wide checks: formatted `scripts/check_u5_model.py` and excluded `aidlc-docs/` from ruff (ruff 0.17 formats Python blocks inside Markdown). Real-model smoke run `--part qa --trip kyoto`: 9/12 correct, 2/3 not in records, 0 unsupported, median 4.5 s, max 10.9 s (k-q07 temple tickets answered as not in records again; k-q09 follow-up invented two prices with citations; k-q12 Taipei question answered from Kyoto notes). Carried to U6 Build and Test.
+
+**Code:** CHANGED `trip_journal/pages/static/chat.js`, `trip_journal/pages/static/journal.js`, `trip_journal/evaluation/runner.py`, `trip_journal/evaluation/review.py`, `trip_journal/evaluation/files.py`, `tests/strategies.py`, `pyproject.toml`, `scripts/check_u5_model.py` (format only); ADDED `tests/unit/test_sample_data.py`, `tests/unit/test_evaluation_files.py`, `tests/unit/test_evaluation_scoring.py`, `tests/unit/test_evaluation_report.py`, `tests/agent/test_evaluation_runner.py`, `tests/property/test_evaluation_props.py`, `tests/api/test_resume_after_reload.py`. Tagged `[PROMPT #51]`.
+**Tests:** `uv run pytest` 563 passed, 4 deselected; `trip_journal/evaluation/` coverage 94%; U6 properties 8/8 under `default` and `ci`; ruff, ruff format, mypy --strict clean.

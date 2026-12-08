@@ -6,6 +6,30 @@
   const saves = new WeakMap();
   const openers = new WeakMap();
 
+  // ADDED [PROMPT #51]: CI-1, resume a running journal job after a reload in the same tab.
+  const pageMatch = location.pathname.match(/^\/trips\/(\d+)\/days\/([0-9-]+)\/journal/);
+  const jobKey = pageMatch ? `tj.job.journal.${pageMatch[1]}.${pageMatch[2]}` : null;
+  const maxAgeMs = 30 * 60 * 1000;
+  function readJob() {
+    if (!jobKey) return null;
+    try {
+      const stored = JSON.parse(sessionStorage.getItem(jobKey) || "null");
+      return stored && typeof stored.job_id === "string" ? stored : null;
+    } catch (_) {
+      return null;
+    }
+  }
+  function saveJob(jobId) {
+    if (!jobKey || readJob()?.job_id === jobId) return;
+    try {
+      sessionStorage.setItem(jobKey, JSON.stringify({job_id: jobId, started_at: Date.now()}));
+    } catch (_) { /* storage full or blocked: resume is best effort */ }
+  }
+  function clearJob() {
+    if (!jobKey) return;
+    try { sessionStorage.removeItem(jobKey); } catch (_) { /* ignore */ }
+  }
+
   function updateAnchor() {
     document.getElementById("first-unsupported")?.removeAttribute("id");
     const mark = document.querySelector("#journal-body mark.unsupported");
@@ -13,6 +37,7 @@
   }
 
   function showDraft(template) {
+    clearJob();  // ADDED [PROMPT #51]: CI-1, the job ended
     const body = document.getElementById("journal-body");
     const fresh = template.content.querySelector("#journal-body");
     // Insert refreshed siblings around the original editors so focus, selection,
@@ -83,6 +108,7 @@
   });
 
   function reportError(box) {
+    clearJob();  // ADDED [PROMPT #51]: CI-1, the job ended
     write.disabled = false;
     write.textContent = write.dataset.previous || write.textContent;
     live.textContent = box.querySelector("strong")?.textContent || box.textContent.trim();
@@ -152,12 +178,17 @@
   });
 
   document.addEventListener("htmx:afterSwap", event => {
+    // ADDED [PROMPT #51]: CI-1, remember the running job id for a reload.
+    const running = job.querySelector('[data-state="running"]');
+    const match = running && (running.getAttribute("hx-get") || "").match(/^\/jobs\/([^/]+)\/fragment$/);
+    if (match) saveJob(decodeURIComponent(match[1]));
     const template = job.querySelector("template[data-journal-result]");
     if (template) return showDraft(template);
     const error = job.querySelector("[role=alert]");
     if (error && job.contains(event.target)) return reportError(error);
     const notice = job.querySelector("[data-journal-notice]");
     if (notice) {
+      clearJob();  // ADDED [PROMPT #51]
       live.textContent = notice.textContent;
       job.replaceChildren();
       write.disabled = false;
@@ -180,4 +211,27 @@
     else if (panel.matches('section[id^="p-"]')) panel.querySelector('[data-testid^="edit-"]')?.focus();
     updateAnchor();
   });
+
+  // ADDED [PROMPT #51]: CI-1, on load resume a job this tab started before a reload.
+  const pending = readJob();
+  if (pending) {
+    if (Date.now() - Number(pending.started_at) > maxAgeMs) {
+      clearJob();
+    } else {
+      write.disabled = true;
+      write.dataset.previous = write.textContent;
+      write.textContent = "Generating\u2026 your edits are kept.";
+      const poll = document.createElement("div");
+      poll.className = "job running";
+      poll.setAttribute("hx-get", `/jobs/${encodeURIComponent(pending.job_id)}/fragment`);
+      poll.setAttribute("hx-trigger", "load, every 1s");
+      poll.setAttribute("hx-swap", "outerHTML");
+      poll.setAttribute("aria-live", "polite");
+      poll.dataset.testid = "job-progress";
+      poll.dataset.state = "running";
+      poll.textContent = "Resuming the journal\u2026";
+      job.replaceChildren(poll);
+      htmx.process(job);
+    }
+  }
 })();

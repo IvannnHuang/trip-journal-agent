@@ -30,7 +30,7 @@ _TIME_RE = re.compile(
 )
 _RATING_RE = re.compile(
     r"\b\d{1,2}(?:\.\d)?\s?/\s?(?:5|10)\b|\b\d\s?(?:out of|of)\s?(?:5|10)\b|\b\d\s?stars?\b"
-    r"|\brated\s\d\b|\d\s?分",
+    r"|\brated\s\d{1,2}\b(?!\s?/)|\d\s?分",
     re.IGNORECASE,
 )
 

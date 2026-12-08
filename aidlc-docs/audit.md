@@ -2006,3 +2006,19 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Code Generation Part 2, steps 6-13 complete; check-in
 
 ---
+
+## U6 Code Generation - Steps 14-22 (CI-1, Tests, Checks)
+**Timestamp**: 2026-12-08T06:59:38Z
+**User Input**: "continue"
+**AI Response**: "Steps 14-22 done. CI-1 in chat.js and journal.js (sessionStorage keys per D-4, resume polling after a reload in the same tab, 30-minute limit, cleared when the job ends). Tests: test_sample_data (7), test_evaluation_files (18), test_evaluation_scoring (17), test_evaluation_report (7), test_evaluation_runner (5), test_evaluation_props (8 properties; new generators in tests/strategies.py), test_resume_after_reload (5). Fixes found while testing: answers scored before an early stop are now kept (runner refactor; one leftover variable fixed), and the review fact finder now captures 'rated 4/5'. Repo-wide gate: formatted scripts/check_u5_model.py and excluded aidlc-docs/ from ruff (ruff 0.17 formats Python blocks inside Markdown). uv run pytest 563 passed, 4 deselected; trip_journal/evaluation coverage 94%; U6 properties 8 passed under the ci profile; ruff, ruff format --check, mypy --strict clean. Real-model smoke run --part qa --trip kyoto: 9/12 correct, not in records 2/3, 0 unsupported, median 4.5 s, max 10.9 s, warm-up 4.4 s; misses k-q07 (temple tickets answered as not in records again), k-q09 (follow-up invented two prices with citations; note says 650 yen), k-q12 (Taipei question answered from Kyoto notes); carried to U6 Build and Test. PROMPT_LOG #51; code summary aidlc-docs/construction/u6-sample-data-and-evaluation/code/code-summary.md; plan 22/22 ticked; aidlc-state.md updated."
+**Context**: U6 Code Generation Part 2, steps 14-22 complete
+
+---
+
+## U6 Code Generation - Completion Prompt
+**Timestamp**: 2026-12-08T06:59:38Z
+**User Input**: (none new)
+**AI Response**: "Presented the 2-option completion message: Request Changes / Continue to Next Stage (U6 Build and Test). Gave the commit command for the owner to run (the owner commits and pushes)."
+**Context**: U6 Code Generation Part 2 complete; awaiting approval
+
+---

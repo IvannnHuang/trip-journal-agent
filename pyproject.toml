@@ -27,6 +27,8 @@ packages = ["trip_journal"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# ADDED [PROMPT #51]: design docs are not code; ruff 0.17 formats Python blocks in Markdown.
+extend-exclude = ["aidlc-docs"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "ASYNC"]
