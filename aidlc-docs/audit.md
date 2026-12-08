@@ -1878,3 +1878,11 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Functional Design, waiting for answers; working rule for this session
 
 ---
+
+## U6 Functional Design - Request for Recommended Answers
+**Timestamp**: 2026-12-08T06:17:30Z
+**User Input**: "done pushing, provide me answer for the question themselves for whatever we need answer as a team"
+**AI Response**: "Gave a recommended answer with a one-line reason for each of the 20 questions in chat, flagged the ones that need the other teammates (Q2 label review, Q17 review split, Q18 change to Ivan's and Zarif's pages), and asked the driver to confirm or change them before they are written into the plan. Nothing written to the [Answer]: tags yet."
+**Context**: U6 Functional Design, Step 5 (collect answers); waiting for confirmation
+
+---
