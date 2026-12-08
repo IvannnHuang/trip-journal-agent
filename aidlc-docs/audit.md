@@ -1886,3 +1886,35 @@ Shared notes folder for this group of sessions (outside the repo; read siblings'
 **Context**: U6 Functional Design, Step 5 (collect answers); waiting for confirmation
 
 ---
+
+## U6 Functional Design - Answers
+**Timestamp**: 2026-12-08T06:20:12Z
+**User Input**: "yea the team takes your reocmmendation and agrees with your answer recommendation from here,"
+**AI Response**: "Recorded all 20 answers as A, each with the reason given in the recommendation, in the U6 functional design plan. Q17 review split as proposed: Kyoto days 1-3 Edwin Chen, Taipei days 1-2 Ivan Huang, Taipei days 3-4 Zarif Karim. No vague or conflicting answers found, so no clarification file was needed."
+**Context**: U6 Functional Design, Step 5 (answers collected and analyzed)
+
+---
+
+## U6 Functional Design - Artifacts Generated
+**Timestamp**: 2026-12-08T06:23:51Z
+**User Input**: (none new)
+**AI Response**: "Wrote 5 artifacts in aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/: domain-entities.md (label, question, report and review-sheet formats keyed by file ids), sample-data-design.md (Kyoto 3 days and Taipei 4 days, link mix, edge-case checklist, invented restaurant names), business-logic-model.md (two fresh in-process apps: organizer scored on raw data, journals and Q&A on data seeded with the team's labels; scoring, timing, report, review sheets, failure paths), business-rules.md (BR-S, BR-F, BR-O, BR-G, BR-Q, BR-T, BR-R, BR-M, CI-1, and the Testable Properties section for PBT-01), frontend-components.md (CI-1: Ask and Journal pages resume a running job after a reload via sessionStorage, no server change). Added a short CI-1 pointer to the U4 and U5 frontend-components.md. Checked against US-21..US-24 and the U6 Definition of Done; no change to requirements or stories needed. PBT (Partial): PBT-01 properties listed; PBT-02 round-trip and PBT-03 invariant properties named for Code Generation; PBT-07 generators described; PBT-08/09 use the U1 Hypothesis setup."
+**Context**: U6 Functional Design, Steps 6-7; approval prompt presented
+
+---
+
+## Working Rule - Commits
+**Timestamp**: 2026-12-08T06:23:51Z
+**User Input**: "or acutalyl let me commit these things and puhs you just let me know when to do commit add . for liek a commti all"
+**AI Response**: "Understood: from now on the AI does not commit; at each checkpoint it tells the driver to run git add . and commit, with a suggested message."
+**Context**: Working rule for this session (replaces the earlier commit-after-each-step rule)
+
+---
+
+## Commit Message Request
+**Timestamp**: 2026-12-08T06:24:34Z
+**User Input**: "i am baout to add but please also provide me with commmit messages to paste"
+**AI Response**: "Gave a ready-to-paste commit command for the U6 Functional Design changes (subject plus body listing the answers, the 5 artifacts, the CI-1 notes in U4/U5 and the state and audit updates)."
+**Context**: U6 Functional Design awaiting approval; commit checkpoint
+
+---

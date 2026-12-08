@@ -19,21 +19,23 @@
 
 ## Part A - Functional design steps
 
-- [ ] A1. Domain entities: `SampleTrip` files, `NoteLabel`, `EvalQuestion` (with answer key), `RunConfig`, `MetricResult`, `EvaluationReport`, `ReviewSheet` (manual review)
-- [ ] A2. Sample trip design: two cities, day counts, stops, notes, photos, and where each US-21 edge case sits
-- [ ] A3. Business logic model: evaluation run order (import, organizer, journals, Q&A), isolation between metrics, scoring of each metric, timing, report and results file, failure paths
-- [ ] A4. Business rules: label and question file rules, scoring rules, target checks, what counts as a failure, privacy rules for the recorded machine
-- [ ] A5. Manual review process (US-24): the review sheet, who reviews which day, how an invented fact is recorded
-- [ ] A6. Testable properties (PBT-01) for the scoring functions and the file checks
-- [ ] A7. Check against US-21..US-24 and the U6 Definition of Done; list any interface change against the U1-U5 code; decide the U5 carry-over (finding 5)
+- [x] A1. Domain entities: `SampleTrip` files, `NoteLabel`, `EvalQuestion` (with answer key), `RunConfig`, `MetricResult`, `EvaluationReport`, `ReviewSheet` (manual review)
+- [x] A2. Sample trip design: two cities, day counts, stops, notes, photos, and where each US-21 edge case sits
+- [x] A3. Business logic model: evaluation run order (import, organizer, journals, Q&A), isolation between metrics, scoring of each metric, timing, report and results file, failure paths
+- [x] A4. Business rules: label and question file rules, scoring rules, target checks, what counts as a failure, privacy rules for the recorded machine
+- [x] A5. Manual review process (US-24): the review sheet, who reviews which day, how an invented fact is recorded
+- [x] A6. Testable properties (PBT-01) for the scoring functions and the file checks
+- [x] A7. Check against US-21..US-24 and the U6 Definition of Done; list any interface change against the U1-U5 code; decide the U5 carry-over (finding 5)
 
-No frontend component: U6 adds no page. A `frontend-components.md` is written only if Q18 brings the U5 carry-over into this unit.
+No frontend component: U6 adds no page. A `frontend-components.md` is written only if Q18 brings the U5 carry-over into this unit (it did: Q18 A, CI-1).
+
+**A7 check (2026-12-08)**: US-21 → BR-S1..S5 and `sample-data-design.md`; US-22 → BR-F1..F9; US-23 → business-logic-model §2-§7, BR-R1..R6; US-24 → §8, BR-M1..M4; Definition of Done (≥ 40 labels, ≥ 20 questions, metrics next to targets with model, prompt version and machine, manual review recorded) → BR-F8, BR-R2, BR-R4, BR-M3. Interface changes: none to U1-U5 Python interfaces; CI-1 changes only `chat.js` and `journal.js` (no server change). Requirements and stories: no change needed (FR-11.1..11.4 and US-21..US-24 hold as written; US-15 S2 'reload clears history' still holds after CI-1). Open for Code Generation: where the pure scoring functions live (a module the tests and `scripts/evaluate.py` both import).
 
 ---
 
 ## Questions
 
-Please answer every question by writing the letter after `[Answer]:`. Option A is the recommended choice. A short reason after the letter (for example "B - keep it local") helps. If no option fits, choose the last option (Other) and describe it after the tag.
+Please answer every question by writing the letter after `[Answer]:`. (Answers recorded on 2026-12-08T06:20:12Z: the AI recommended an answer with a reason for each question; the driver, Zarif Karim, replied that the team takes the recommendations and agrees: "yea the team takes your reocmmendation and agrees with your answer recommendation from here,". Q17's review split is the one the AI proposed.) Option A is the recommended choice. A short reason after the letter (for example "B - keep it local") helps. If no option fits, choose the last option (Other) and describe it after the tag.
 
 ### Sample trips (US-21)
 
@@ -48,7 +50,7 @@ C) Taipei and Shanghai (both Chinese-speaking cities)
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - matches personas P3 (temple on day 3) and P2 (food trip); Chinese notes are natural in Taipei
 
 ## Question 2
 Who writes the trips, the note labels and the questions?
@@ -59,7 +61,7 @@ B) The team writes everything by hand; the coding agent only checks the files ag
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - fast, and the model under test never writes labels; Edwin (owner) and Ivan (reviewer) review every label and expected answer before Code Generation is approved
 
 ## Question 3
 How large is each trip?
@@ -72,7 +74,7 @@ C) Larger trips (15+ notes per day) to stress the journal chunking
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - comfortably above the 40 minimum and still realistic for a journal
 
 ## Question 4
 How are notes linked to stops in the files, so that stop accuracy measures something?
@@ -85,7 +87,7 @@ C) No note linked; the organizer must find every stop
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - otherwise the stop score measures nothing
 
 ## Question 5
 What does the "note that looks like an instruction" say, and what do we check?
@@ -96,7 +98,7 @@ B) Include the note, label it, but add no separate check
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - shows the injection defence in the demo
 
 ## Question 6
 Where do the edge cases sit (US-21 Scenario 2)?
@@ -107,7 +109,7 @@ B) All edge cases in one trip, the other trip "clean"
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - each trip demos well on its own
 
 ### Labels and questions (US-22)
 
@@ -120,7 +122,7 @@ B) Only the note id, category and stop
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - Q&A ratings questions need dish and rating in the labels
 
 ## Question 8
 What mix of questions do we write?
@@ -131,7 +133,7 @@ B) 20 questions, no follow-ups
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - covers US-14, US-15 and US-16
 
 ### Evaluation run (US-23)
 
@@ -144,7 +146,7 @@ B) One chained run as a user would do it: import, organize, accept all suggestio
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - each metric measures one feature
 
 ## Question 10
 How is organizer accuracy counted against the 85% target?
@@ -155,7 +157,7 @@ B) Category and stop scored separately, each against 85%
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - strictest reading of FR-11.2; honest even if it misses
 
 ## Question 11
 How is a Q&A answer scored, without an LLM judge?
@@ -168,7 +170,7 @@ C) Keyword check plus a manual override file where the team can flip a verdict, 
 
 D) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - objective, no LLM judge
 
 ## Question 12
 Does an answer with unsupported sentences still count as correct?
@@ -179,7 +181,7 @@ B) An answer is correct only if it is also fully supported (0 unsupported senten
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - correctness and grounding stay separate measures
 
 ## Question 13
 How is the grounding rate counted against the 95% target?
@@ -190,7 +192,7 @@ B) As A, but a failed day counts as 0% for that day
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - a crash is not a grounding error, and failed days stay visible
 
 ## Question 14
 How are times reported (targets ≤ 90 s per journal, ≤ 30 s per answer)?
@@ -201,7 +203,7 @@ B) Only the median
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - checks the 90 s and 30 s targets
 
 ## Question 15
 Can the team run part of the evaluation?
@@ -212,7 +214,7 @@ B) No, always the full run
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - cheap re-checks after a fix
 
 ## Question 16
 What does a run record, and where?
@@ -223,7 +225,7 @@ B) Console report only
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - US-23 Scenario 3 without personal details
 
 ### Manual review (US-24) and scope
 
@@ -236,7 +238,7 @@ B) The team reads the journals in the app and writes a short free-text summary
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - FR-11.4: people decide. Split: Kyoto days 1-3 Edwin Chen, Taipei days 1-2 Ivan Huang, Taipei days 3-4 Zarif Karim
 
 ## Question 18
 What happens with the U5 carry-over "finding 5" (reloading the Ask page while an answer runs loses the answer; the same limit as the U4 journal page)?
@@ -247,7 +249,7 @@ B) Leave it as a documented known limitation; no change
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - small change that removes a known bug before the demo; Ivan informed (his U5 Ask page) and Zarif (U4 journal page)
 
 ## Question 19
 Which tests come with U6?
@@ -258,7 +260,7 @@ B) Only the file checks, no tests for the scoring
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - PBT extension (Partial) requires property tests for the scoring invariants
 
 ## Question 20
 What happens when a target is missed?
@@ -269,4 +271,4 @@ B) The script exits with code 1 on any miss
 
 C) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - the script measures; the team decides at Build and Test

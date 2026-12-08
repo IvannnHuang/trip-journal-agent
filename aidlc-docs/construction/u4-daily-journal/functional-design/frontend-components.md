@@ -98,3 +98,6 @@ Keyboard: every control is a native button, link, select or textarea; no custom 
 ## 5. Test hooks
 
 Stable `data-testid` values: `write-journal`, `tone-picker`, `journal-paragraph-<slot-safe>`, `edit-<slot-safe>`, `autosave-status`, `unsupported-count`, `cite-<kind>-<id>`, `cite-panel`, `trace-details`. Browser checks in Build and Test: generate → draft swap and focus; edit during a job survives; citation open / Escape; trace content after a tool error.
+
+## 6. Update from U6 (carry-in CI-1, 2026-12-08)
+Build and Test J10 (a reload during a running journal job loses the draft) is fixed in U6: `journal.js` keeps the running job id in `sessionStorage` (`tj.job.journal.<trip id>.<day>`) and resumes polling `/jobs/{job_id}/fragment` after a reload. Design: `aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/frontend-components.md`.

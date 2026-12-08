@@ -62,3 +62,6 @@ AskPage
 
 ## 7. Test ids
 `ask-form`, `ask-question`, `ask-submit`, `ask-clear`, `conversation`, `answer`, `answer-unsupported`, `answer-trace`, `answer-failed`.
+
+## 8. Update from U6 (carry-in CI-1, 2026-12-08)
+Build and Test finding 5 (a reload during a running answer loses it) is fixed in U6, not here: `chat.js` keeps the running job id in `sessionStorage` (`tj.job.ask.<trip id>`) and resumes polling `/jobs/{job_id}/fragment` after a reload. History still lives in the page only and a reload still clears it (US-15 S2). Design: `aidlc-docs/construction/u6-sample-data-and-evaluation/functional-design/frontend-components.md`.
