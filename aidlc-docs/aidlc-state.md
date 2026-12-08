@@ -5,7 +5,7 @@
 - **Project Type**: Greenfield
 - **Start Date**: 2026-11-23T17:40:23Z
 - **Current Phase**: CONSTRUCTION (complete)
-- **Current Stage**: Construction complete (final Build and Test approved 2026-12-08); documentation carry-back done, waiting for the team's review
+- **Current Stage**: Construction complete (final Build and Test approved 2026-12-08); documentation carry-back complete
 - **Session Scope**: Documentation carry-back after Construction (plan aidlc-docs/construction/plans/documentation-carry-back-plan.md). Earlier: Inception complete; U1-U6 complete; final Build and Test approved.
 - **Input Documents**: docs/vision.md, docs/technical-environment.md
 
@@ -107,7 +107,7 @@
 - [x] Build and Test - COMPLETED (approved 2026-12-08T07:48:20Z "Approve & Continue, team approves"; U1 files moved to aidlc-docs/construction/build-and-test/u1-foundation/, whole-product files at aidlc-docs/construction/build-and-test/; build OK; 568 + 4 slow passed, coverage 97%; ci properties 55 passed; integration: evaluation flow all jobs done, 13 pages in headless Chrome 200 with no JS errors (favicon 404 nit W-1), CI-1 6/6; speed pass; quality: organizer 72.6%, grounding 90.7%, Q&A 83.3%, safety pass, 11 invented facts)
 
 #### Documentation carry-back (after Construction)
-- [x] Documentation carry-back - DONE, waiting for the team's review (plan aidlc-docs/construction/plans/documentation-carry-back-plan.md, Q1-Q4 A at 2026-12-08T07:49:37Z, 9/9 steps ticked 2026-12-08T07:58:53Z; requirements.md, stories.md, application-design/ (5 files), docs/vision.md, docs/technical-environment.md with in-place marks and change tables; personas unchanged; final README.md; AGENTS.md; favicon W-1 with page test; launch.json cleanup; PROMPT_LOG #53)
+- [x] Documentation carry-back - COMPLETED (reviewed by the team 2026-12-08T08:00:10Z "team reviewed, wording confirmed, committing now"; plan aidlc-docs/construction/plans/documentation-carry-back-plan.md, Q1-Q4 A at 2026-12-08T07:49:37Z, 9/9 steps ticked 2026-12-08T07:58:53Z; requirements.md, stories.md, application-design/ (5 files), docs/vision.md, docs/technical-environment.md with in-place marks and change tables; personas unchanged; final README.md; AGENTS.md; favicon W-1 with page test; launch.json cleanup; PROMPT_LOG #53)
 
 ### 🟡 OPERATIONS PHASE
 - [ ] Operations - PLACEHOLDER
@@ -115,6 +115,6 @@
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION (complete)
 - **Current Unit**: none (all six units complete)
-- **Current Stage**: Documentation carry-back done (9/9 plan steps), waiting for the team's review
-- **Next Step**: Team review of the carried-back documents and the final README; then the demo video and peer evaluation (team tasks outside AI-DLC). Operations is a placeholder in AI-DLC v1.0.1
+- **Current Stage**: Documentation carry-back complete (9/9 plan steps, reviewed by the team 2026-12-08T08:00:10Z)
+- **Next Step**: The demo video and peer evaluation (team tasks outside AI-DLC). Operations is a placeholder in AI-DLC v1.0.1
 - **Status**: Inception documents, docs/vision.md and docs/technical-environment.md carry the Construction changes (in-place marks plus a change table each); final README; AGENTS.md added; favicon W-1 fixed with a page test; 569 passed, 4 deselected, coverage 97%, ruff / format / mypy clean
