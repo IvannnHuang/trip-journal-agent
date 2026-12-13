@@ -6,6 +6,8 @@ INFO 5940, Fall 2026 — Final Project (AI-DLC Inception and Construction)
 
 Trip Journal Agent is a local web app that turns the raw records of a trip (stops, times, photo metadata and quick notes) into organized notes, a daily journal in which every sentence cites the record it came from, and a chat that answers questions about the trip. The model runs on the laptop through Ollama, so trip data never leaves it.
 
+**Want to run it?** Follow [Getting started](#getting-started-run-it-on-your-own-computer): six steps, about 15 minutes.
+
 ## Team
 
 | Full name | NetID | Inception role | Construction: units owned / reviewed |
@@ -162,20 +164,103 @@ sequenceDiagram
 
 ![Code map of Trip Journal Agent: web pages call the API routes; services run AI jobs through the job runner; the organizer, journal and Q&A agents use the tool-call loop, read-only tools and citation checks; repositories store trip data in SQLite; the Ollama client and the optional place lookup are the external integrations](docs/images/architecture-diagram.png)
 
-## Install and run
+## Getting started: run it on your own computer
 
-Requirements: [uv](https://docs.astral.sh/uv/) (Python 3.12 or newer; the final checks used Python 3.13.5 and uv 0.13.6) and [Ollama](https://ollama.com/) with about 6 GB of free memory for the model.
+These steps take a computer with nothing installed to a working app. They work on macOS, Linux and Windows. Plan on about 15 minutes; most of that is the one-time model download (about 5 GB).
+
+### What you need
+
+| Tool | Why | Check it is installed |
+|---|---|---|
+| [Git](https://git-scm.com/downloads) | downloads the code | `git --version` |
+| [uv](https://docs.astral.sh/uv/) | installs Python 3.12+ and the app's dependencies | `uv --version` |
+| [Ollama](https://ollama.com/download) | runs the AI model on your computer | `ollama --version` |
+
+Your computer also needs about 6 GB of free memory and 6 GB of free disk space for the `qwen3:8b` model. You do not need to install Python yourself: uv downloads a suitable version if your computer does not have one.
+
+### Step 1: Install uv and Ollama
+
+**uv**
+
+- macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (or `brew install uv` on macOS)
+- Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+
+**Ollama**
+
+- macOS or Windows: download the app from [ollama.com/download](https://ollama.com/download), install it and open it once. It then keeps running in the background.
+- Linux: `curl -fsSL https://ollama.com/install.sh | sh`
+
+Close and reopen your terminal after installing, so it finds the new commands.
+
+### Step 2: Download the code
 
 ```bash
-ollama pull qwen3:8b             # once
-ollama serve                     # if Ollama is not already running
-uv sync --frozen                 # install the locked dependencies
-uv run trip-journal              # open http://127.0.0.1:8000
+git clone https://github.com/IvannnHuang/trip-journal-agent.git
+cd trip-journal-agent
 ```
 
-Import `sample_data/trip_kyoto.json` or `sample_data/trip_taipei.json` on the Trips page to try the app. The app also runs without Ollama: the AI buttons are disabled and Settings shows the model status.
+Run every command below from inside this `trip-journal-agent` folder.
 
-Optional environment variables:
+### Step 3: Start Ollama and download the model
+
+Open [http://localhost:11434](http://localhost:11434) in your browser.
+
+- If it shows **Ollama is running**, go on.
+- If the page does not load, start Ollama: open the Ollama app, or run `ollama serve` in a second terminal window and leave that window open.
+
+Then download the model (once; about 5 GB):
+
+```bash
+ollama pull qwen3:8b
+```
+
+### Step 4: Install the app
+
+```bash
+uv sync --frozen
+```
+
+This creates a `.venv` folder inside the project with the exact package versions from `uv.lock`. Nothing is installed elsewhere on your computer.
+
+### Step 5: Start the app
+
+```bash
+uv run trip-journal
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. Keep the terminal open while you use the app. Press `Ctrl+C` in it to stop the app.
+
+### Step 6: Try it with a sample trip
+
+1. On the **My trips** page, under **Import a trip**, choose the file `sample_data/trip_kyoto.json` (or `trip_taipei.json`) from the project folder, and click **Import**.
+2. Click **Open trip →**, then open a day.
+3. Try **Organize notes for this day**, then **Write journal** on the day's Journal page, then **Ask about this trip**.
+
+To confirm the AI is connected, open **Settings**: under **Model status**, *Ollama reachable* should say **✔ Yes**.
+
+### Running it again later
+
+You only need Steps 3 and 5: make sure Ollama is running, then from the project folder run `uv run trip-journal`. Your trips are saved in `data/trip_journal.db` and are still there next time.
+
+To get the latest code from GitHub: `git pull`, then `uv sync --frozen`, then `uv run trip-journal`.
+
+### If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `uv: command not found` or `ollama: command not found` | Close and reopen the terminal. If it still fails, repeat Step 1. |
+| The AI buttons are greyed out, or Settings shows *Ollama reachable: ✖ No* | Ollama is not running. Open the Ollama app or run `ollama serve`, then click **Check again** on the Settings page. |
+| Settings says the model is not installed | Run `ollama pull qwen3:8b`. Check that **Model name** in Settings is `qwen3:8b`. |
+| `ollama serve` says `address already in use` | Ollama is already running. Nothing to do. |
+| `uv run trip-journal` fails with `address already in use` | Another program is using port 8000. Start on another port: `TRIP_JOURNAL_PORT=8001 uv run trip-journal` (Windows PowerShell: `$env:TRIP_JOURNAL_PORT=8001; uv run trip-journal`), then open http://127.0.0.1:8001. |
+| The first journal or answer takes a long time | The first request loads the model into memory, which can take a minute. Later requests are faster. On a computer with 8 GB of memory or less, you can try the smaller `qwen3:4b` (`ollama pull qwen3:4b`, then set **Model name** in Settings), with lower quality. |
+| You want to start over with no trips | Stop the app and delete `data/trip_journal.db`. |
+
+The app also runs without Ollama: you can import trips and browse the timeline, but the AI buttons are disabled.
+
+### Optional settings
+
+Set these environment variables before `uv run trip-journal` to change the defaults:
 
 | Variable | Default | Use |
 |---|---|---|
@@ -186,7 +271,7 @@ Optional environment variables:
 | `TRIP_JOURNAL_PLACE_LOOKUP` | off | `true` turns on the OpenStreetMap place lookup; off keeps everything local |
 | `TRIP_JOURNAL_LOG_LEVEL` | `INFO` | log level |
 
-The Settings page can change the model, the URL and the place lookup without a restart.
+The Settings page can change the model, the URL and the place lookup without a restart. The final checks used Python 3.13.5 and uv 0.13.6.
 
 ## Tests and checks
 
@@ -322,7 +407,7 @@ timeline
 | `sample_data/` | `trip_kyoto.json`, `trip_taipei.json` (synthetic demo trips), `minimal_trip.json` (test trip) |
 | `evaluation/` | `note_labels.json`, `questions.json`, `results/` and `manual_review/` (only the final runs are committed), `README.md` |
 | `reports/` | `u6-sample-data-review.md` (team review of the sample data) |
-| `docs/` | `vision.md`, `technical-environment.md` (AI-DLC inputs), `import-format.md` (trip file format), `HANDOFF-U6.md` (hand-off between sessions before U6), `images/` (banner, diagrams, code map), `media/` (explainer video, landscape and vertical) |
+| `docs/` | `vision.md`, `technical-environment.md` (AI-DLC inputs), `import-format.md` (trip file format), `HANDOFF-U6.md` (hand-off between sessions before U6), `images/` (banner, diagrams, code map) |
 | `aidlc-docs/` | AI-DLC artifacts: `inception/`, `construction/` (per-unit designs, plans, code summaries, `build-and-test/`), `aidlc-state.md`, `audit.md` |
 | `CLAUDE.md`, `AGENTS.md` | AI-DLC v1.0.1 core workflow for Claude Code and for Codex |
 | `.aidlc-rule-details/` | AI-DLC v1.0.1 rule details |
