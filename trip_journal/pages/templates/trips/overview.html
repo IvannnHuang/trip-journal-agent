@@ -3,15 +3,21 @@
 {% extends "base.html" %}
 {% block title %}{{ trip.title }}{% endblock %}
 {% block content %}
+<a class="back" href="/trips">All trips</a>
+<header class="overview">
+<div>
 <h1 data-testid="overview-title">{{ trip.title }}</h1>
 {# ADDED [PROMPT #42]: trip Q&A. #}
-<a href="/trips/{{ trip.trip_id }}/ask" data-testid="ask-link">Ask about this trip</a>
+<div class="actions"><a href="/trips/{{ trip.trip_id }}/ask" data-testid="ask-link">Ask about this trip</a></div>
 <p class="help" data-testid="overview-counts">
   {% if trip.first_date %}<time datetime="{{ trip.first_date }}">{{ trip.first_date }}</time> to <time datetime="{{ trip.last_date }}">{{ trip.last_date }}</time> · {% endif %}
   {{ trip.stop_count }} stops · {{ trip.note_count }} notes · {{ trip.photo_count }} photos
 </p>
 {% if trip.route_summary %}<p data-testid="overview-route">{{ trip.route_summary }}</p>{% endif %}
 
+</div>
+{% include "_partials/landscape.html" %}
+</header>
 <section class="panel organizer-bar" aria-label="Note organizer" data-testid="overview-organizer"
          hx-on::before-swap="var s=event.detail.xhr.status;if(s===404||s===409||s===429||s===503){event.detail.shouldSwap=true;event.detail.isError=false}">
   <form method="post" action="/trips/{{ trip.trip_id }}/organize"

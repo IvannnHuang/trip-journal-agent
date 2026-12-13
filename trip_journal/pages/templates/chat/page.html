@@ -2,7 +2,7 @@
 {% extends "base.html" %}
 {% block title %}Ask about this trip · {{ trip.title }}{% endblock %}
 {% block content %}
-<a href="/trips/{{ trip.trip_id }}">Back to {{ trip.title }}</a>
+<a class="back" href="/trips/{{ trip.trip_id }}">Back to {{ trip.title }}</a>
 <h1>Ask about this trip</h1>
 <div id="conversation" data-testid="conversation" aria-live="polite"></div>
 <div id="cite-panel-chat"></div>
@@ -11,7 +11,7 @@
       hx-target="#ask-job" aria-busy="false" autocomplete="off" novalidate>
   <div class="field"><label for="ask-question">Question</label>
     <textarea id="ask-question" name="question" data-testid="ask-question" maxlength="500"
-              rows="3" cols="40" aria-describedby="ask-error"></textarea>
+              placeholder="What did we do on our first day?" rows="3" cols="40" aria-describedby="ask-error"></textarea>
     <div id="ask-error" aria-live="polite"></div>
   </div>
   {# CHANGED [PROMPT #43]: derive browser history limits from the request contract. #}

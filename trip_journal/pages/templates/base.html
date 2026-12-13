@@ -7,18 +7,23 @@
   <title>{% block title %}Trip Journal{% endblock %} · Trip Journal</title>
   <link rel="stylesheet" href="/static/app.css">
   {# ADDED [PROMPT #53]: inline favicon, so browsers do not request /favicon.ico and log a 404 (W-1). #}
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f5f8b'/%3E%3Cpath d='M4 4h8v1H4zm0 3h8v1H4zm0 3h5v1H4z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23245b50'/%3E%3Cpath d='M4 4h8v1H4zm0 3h8v1H4zm0 3h5v1H4z' fill='%23fff'/%3E%3C/svg%3E">
   <script src="/static/htmx.min.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="nav" aria-label="Main">
-    <span class="brand">Trip Journal</span>
+    <a class="brand" href="/trips">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="var(--accent)"/>
+        <path d="M8 10q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM18 11v16" stroke="var(--paper)" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m10 21 3-5 3 5m4 0 3-5 3 5" stroke="var(--paper)" stroke-width="1.4"/>
+      </svg>Trip Journal</a>
     <a href="/trips" {% if active == "trips" %}aria-current="page"{% endif %} data-testid="nav-trips">Trips</a>
     <a href="/settings" {% if active == "settings" %}aria-current="page"{% endif %} data-testid="nav-settings">Settings</a>
     {# ADDED [PROMPT #17]: active-trip indicator (AT-3, D-8). #}
     <span class="active-trip" data-testid="nav-active-trip">
-      {% if active_trip %}<span class="help">Trip:</span> <a href="/trips/{{ active_trip.id }}" data-testid="nav-active-trip-link">{{ active_trip.title }}</a>
+      {% if active_trip %}<span class="help">Current trip</span> <a href="/trips/{{ active_trip.id }}" data-testid="nav-active-trip-link">{{ active_trip.title }}</a>
       {% else %}<a href="/trips" data-testid="nav-active-trip-none">No trip selected</a>{% endif %}
     </span>
   </nav>

@@ -118,3 +118,12 @@
 - **Current Stage**: Documentation carry-back complete (9/9 plan steps, reviewed by the team 2026-12-08T08:00:10Z)
 - **Next Step**: The demo video and peer evaluation (team tasks outside AI-DLC). Operations is a placeholder in AI-DLC v1.0.1
 - **Status**: Inception documents, docs/vision.md and docs/technical-environment.md carry the Construction changes (in-place marks plus a change table each); final README; AGENTS.md added; favicon W-1 fixed with a page test; 569 passed, 4 deselected, coverage 97%, ruff / format / mypy clean
+
+## UI refresh follow-up
+- [x] Resume U1–U5 presentation work using existing design and requirements.
+- [x] Inspect workspace and prepare UI refresh plan.
+- [x] Approve and execute UI refresh plan.
+- [x] Verify presentation and record results.
+- [x] Code generation planning approved. UI implementation started.
+- UI generation complete. Browser layout verified, application tests blocked by missing dependencies.
+- UI follow-up verification partial. 56 offline page tests passed with adapted dependencies. 22 sample pages rendered. Locked installation and full suite blocked by package DNS.

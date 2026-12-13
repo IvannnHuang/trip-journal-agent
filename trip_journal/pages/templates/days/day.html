@@ -3,13 +3,15 @@
 {% extends "base.html" %}
 {% block title %}{{ day.heading }} · {{ day.trip_title }}{% endblock %}
 {% block content %}
-<p class="help"><a href="/trips/{{ day.trip_id }}" data-testid="day-trip-link">{{ day.trip_title }}</a></p>
+<p class="back"><a href="/trips/{{ day.trip_id }}" data-testid="day-trip-link">{{ day.trip_title }}</a></p>
 <h1 data-testid="day-heading">{{ day.heading }}</h1>
 {# ADDED [PROMPT #42]: day entry point for trip Q&A. #}
+<div class="actions">
 <a href="/trips/{{ day.trip_id }}/ask" data-testid="ask-link">Ask about this trip</a>
 {# ADDED [PROMPT #36]: JR-UI4 journal entry and saved state. #}
 <a href="/trips/{{ day.trip_id }}/days/{{ day.local_date }}/journal" data-testid="journal-link">Journal <span class="tag">{{ "drafted" if day.journal_exists else "not written" }}</span></a>
 
+</div>
 <nav class="day-nav" aria-label="Days">
   {% if day.prev_date %}<a href="/trips/{{ day.trip_id }}/days/{{ day.prev_date }}" rel="prev" data-testid="day-prev">← Previous day</a>
   {% else %}<span aria-disabled="true" class="help" data-testid="day-prev">← Previous day</span>{% endif %}

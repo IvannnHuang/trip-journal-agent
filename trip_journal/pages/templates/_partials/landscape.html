@@ -1,0 +1,30 @@
+{# Decorative travel print. Inherit the palette of each cover. #}
+<svg class="landscape" viewBox="0 0 640 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path fill="var(--sky)" d="M0 0h640v250H0z"/>
+  <circle fill="var(--sun)" cx="423" cy="93" r="51"/>
+  <path fill="#fff9e5" opacity=".8" d="M47 67q20-9 47-7 26-25 63-6 31-2 44 7l55 6zm346 23q30-6 68-6 20-14 48-5l52 11z"/>
+  <path fill="var(--far)" d="M0 126 102 75l59 30 35-11 47 19 67-31 43 24 50 12 42-14 61 17 85-46 49 12v94H0Z"/>
+  {% if city_cover | default(false) %}
+  <path fill="var(--ridge)" d="M0 159V98h72v25h40V90h22v31h32V72h32v30h35V83h20v35h48V93h27v29h31V98h26v27h36V79h21v33h27V90h23v32h33V88h28v33h35V95h62v64z"/>
+  <g fill="var(--mid)">
+    <path d="M0 154v-42h97V87h23v50h23v-29h33v20h40V95h32v35h34V80h23v42h47V92h26v41h47v-19h47v-13h27v32h33v-30h60v-22h48v73z"/>
+    <path d="M228 141v-34h5V72l-3-10h7V45h4V22h3v23h5v17h7l-3 10v35h6v34z"/>
+  </g>
+  <path stroke="#ffe6ad" stroke-width="3" stroke-dasharray="7 5" d="M154 118h17m113-25h18m-18 8h18m53 7h22m-22 9h22m102-4h16m-264-36h23m-23 9h23m-23 9h23"/>
+  {% else %}
+  <path fill="var(--ridge)" d="m0 142 79-27 57 9 112-83 85 63 82 39 74-21 90 8 61-32v85H0Z"/>
+  <path fill="#fff6dc" d="m183 89 65-48 60 45-38-16 9 14-27-17-9 19-1-17-36 26 15-22z"/>
+  {% endif %}
+  <path fill="var(--water)" d="M0 149h640v101H0z"/>
+  <path fill="var(--mid)" d="M0 80q55 9 94 31l64 10 36 17 81 12-275 5zm640 13-88 15-70 32-108 12 266 7z"/>
+  <path fill="#fff2cd" opacity=".86" d="M383 157h75l-56 3zm18 8h53l-38 3zm-19 10h91l-48 3zm21 12h42l-26 3zm-162-14h68l-57 2zm-84 16h96l-47 3zm134 25h95l-71 3zm145-11h77l-60 3z"/>
+  <g fill="var(--near)">
+    <path d="M0 109q61 11 105 40l48 10 49 1 35 7H0zm640 22-94 24-62 9 156 4zM0 184q95 10 152 38l71 9 80 19H0zm640-17q-77 12-131 47l-59 17-87 19h277z"/>
+    {% for x,y,k in [(9,222,1.7),(45,214,1.26),(70,217,0.9),(95,225,1.12),(139,234,0.58),(490,232,0.44),(538,223,0.87),(568,214,1.25),(602,217,1.61),(633,206,1.22)] %}
+    <path transform="translate({{ x }} {{ y }}) scale({{ k }})" d="M0-88-11-54-6-56-17-32-10-35-24-8-2-12-2 3H2V-12L23-8 11-35 17-32 6-56 11-54Z"/>
+    {% endfor %}
+    <path d="M309 198h50l-9 7h-32zM334 154h2v43h-2z"/>
+  </g>
+  <path fill="#fff5da" d="m332 157-20 38h20zM339 166v29h15z"/>
+  <path stroke="var(--near)" stroke-width="2" fill="none" stroke-linecap="round" d="M488 49q7-1 11 5 3-7 11-8m9-14q6 0 9 4 2-5 8-6m-86 3q5 0 8 4 2-5 7-6"/>
+</svg>

@@ -14,6 +14,7 @@
 <p class="error-text" role="alert" data-testid="settings-invalid">Some settings are not valid. Nothing was saved.</p>
 {% endif %}
 
+<div class="settings-grid">
 <form method="post" action="/settings" class="panel" data-testid="settings-form" novalidate>
   <div class="field">
     <label for="model_name">Model name</label>
@@ -42,4 +43,5 @@
 </form>
 
 {% include "_partials/status_panel.html" %}
+</div>
 {% endblock %}

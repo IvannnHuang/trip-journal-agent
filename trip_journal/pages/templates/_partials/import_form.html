@@ -4,6 +4,9 @@
    beforeSwap on the hx-target (#import-panel), not on the form inside it. #}
 <section id="import-panel" class="panel" aria-labelledby="import-heading" data-testid="import-panel"
          hx-on::before-swap="if(event.detail.xhr.status===422||event.detail.xhr.status===409){event.detail.shouldSwap=true;event.detail.isError=false}">
+  <svg class="upload-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/>
+  </svg>
   <h2 id="import-heading">Import a trip</h2>
   {% if error and error.code == "trip_exists" %}
   <div class="error-box" role="alert" data-testid="import-exists">
@@ -20,7 +23,7 @@
       <label for="import-file">Trip file</label>
       <input id="import-file" name="file" type="file" accept=".json,application/json" required
              aria-describedby="import-file-help" data-testid="import-file">
-      <p id="import-file-help" class="help">JSON trip format, up to 20 MB (see docs/import-format.md).</p>
+      <p id="import-file-help" class="help">JSON trip file, up to 20 MB.</p>
     </div>
     <button type="submit" data-testid="import-submit">Import</button>
     <span id="import-busy" class="htmx-indicator" role="status" data-testid="import-busy"><span class="spinner" aria-hidden="true"></span> Importing…</span>

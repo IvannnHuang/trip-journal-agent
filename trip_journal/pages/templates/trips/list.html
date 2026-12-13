@@ -3,13 +3,19 @@
 {% extends "base.html" %}
 {% block title %}Trips{% endblock %}
 {% block content %}
-<h1>Trips</h1>
+<p class="eyebrow">Travel library</p>
+<h1>My trips</h1>
+<div class="library">
+<div>
 {% if deleted %}<p class="ok-text" role="status" data-testid="trips-deleted"><span aria-hidden="true">✔</span> Trip deleted.</p>{% endif %}
 
 {% if trips %}
 <ul class="trip-list" data-testid="trips-list">
   {% for trip in trips %}
   <li class="trip-row{% if trip.is_active %} is-active{% endif %}" data-testid="trips-row-{{ trip.trip_id }}">
+    {% set city_cover = loop.index % 3 == 2 %}
+    {% include "_partials/landscape.html" %}
+    <div class="card-body">
     <a href="/trips/{{ trip.trip_id }}" data-testid="trips-open-{{ trip.trip_id }}"><strong>{{ trip.title }}</strong></a>
     {% if trip.is_active %}<span class="badge" data-testid="trips-active-{{ trip.trip_id }}">Active</span>{% endif %}
     <p class="help">
@@ -17,19 +23,30 @@
       {{ trip.days | length }} {{ "day" if trip.days | length == 1 else "days" }} · {{ trip.stop_count }} stops · {{ trip.note_count }} notes · {{ trip.photo_count }} photos
     </p>
     <div class="row-actions">
-      {% if not trip.is_active %}
+      {% if trip.is_active %}
+      <a class="open-trip" href="/trips/{{ trip.trip_id }}">Open trip &rarr;</a>
+      {% else %}
       <form method="post" action="/trips/{{ trip.trip_id }}/activate">
         <button type="submit" class="secondary" data-testid="trips-activate-{{ trip.trip_id }}">Make active</button>
       </form>
       {% endif %}
       <a href="/trips/{{ trip.trip_id }}/delete" data-testid="trips-delete-{{ trip.trip_id }}">Delete</a>
     </div>
+    </div>
   </li>
   {% endfor %}
 </ul>
 {% else %}
-<p data-testid="trips-empty">No trips yet. Import a trip file to start.</p>
+<section class="empty">
+  {% include "_partials/landscape.html" %}
+  <div class="card-body" data-testid="trips-empty">
+    <h2>Your first trip starts here</h2>
+    <p>Import a trip to explore your stops, revisit your notes and write a journal for each day.</p>
+  </div>
+</section>
 {% endif %}
 
+</div>
 {% include "_partials/import_form.html" %}
+</div>
 {% endblock %}
