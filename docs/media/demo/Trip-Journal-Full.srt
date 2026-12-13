@@ -1,392 +1,392 @@
 1
-00:06:58,320 --> 00:07:03,210
+00:06:47,020 --> 00:06:51,910
 Hi, I'm Edwin. With Zarif and Ivan, we
 built Trip Journal.
 
 2
-00:07:03,210 --> 00:07:04,700
+00:06:51,910 --> 00:06:53,400
 We started with a question.
 
 3
-00:07:04,700 --> 00:07:08,660
+00:06:53,400 --> 00:06:57,360
 After a trip, how often do we actually sit
 down and write about it?
 
 4
-00:07:13,116 --> 00:07:15,186
+00:07:01,816 --> 00:07:03,886
 We remember the highlights.
 
 5
-00:07:15,186 --> 00:07:17,146
+00:07:03,886 --> 00:07:05,846
 The details are harder.
 
 6
-00:07:17,146 --> 00:07:20,026
+00:07:05,846 --> 00:07:08,726
 Which stall sold those doughnuts?
 
 7
-00:07:20,026 --> 00:07:21,726
+00:07:08,726 --> 00:07:10,426
 What did dinner cost?
 
 8
-00:07:21,726 --> 00:07:26,696
+00:07:10,426 --> 00:07:15,396
 We built our app to find those answers in
 the notes we already have.
 
 9
-00:07:31,323 --> 00:07:34,603
+00:07:20,023 --> 00:07:23,303
 I've selected a sample file from Kyoto.
 
 10
-00:07:34,603 --> 00:07:38,603
+00:07:23,303 --> 00:07:27,303
 It contains stops, notes, and photo
 details.
 
 11
-00:07:38,603 --> 00:07:41,243
+00:07:27,303 --> 00:07:29,943
 I'll import it now into our app.
 
 12
-00:07:45,869 --> 00:07:48,659
+00:07:34,569 --> 00:07:37,359
 Here's our trip. We spent three days in
 Kyoto,
 
 13
-00:07:48,659 --> 00:07:51,659
+00:07:37,359 --> 00:07:40,359
 with fourteen stops and twenty-seven
 notes.
 
 14
-00:07:51,659 --> 00:07:56,409
+00:07:40,359 --> 00:07:45,109
 I'll open the first day so we can follow
 one memory through the app.
 
 15
-00:08:01,036 --> 00:08:05,426
+00:07:49,736 --> 00:07:54,126
 We arrived at Kyoto Station that morning.
 
 16
-00:08:05,426 --> 00:08:08,656
+00:07:54,126 --> 00:07:57,356
 By lunchtime, we were at Nishiki Market.
 
 17
-00:08:08,656 --> 00:08:10,656
+00:07:57,356 --> 00:07:59,356
 One note caught my eye.
 
 18
-00:08:10,656 --> 00:08:15,606
+00:07:59,356 --> 00:08:04,306
 The tamagoyaki was sweet, still warm, and
 worth four out of five.
 
 19
-00:08:20,233 --> 00:08:22,083
+00:08:08,933 --> 00:08:10,783
 I'll organize this day.
 
 20
-00:08:22,083 --> 00:08:24,703
+00:08:10,783 --> 00:08:13,403
 Here's where our language model gets
 involved.
 
 21
-00:08:25,103 --> 00:08:29,103
+00:08:13,803 --> 00:08:17,803
 It reads each note and suggests what it
 describes
 
 22
-00:08:29,103 --> 00:08:30,633
+00:08:17,803 --> 00:08:19,333
 and where it should belong.
 
 23
-00:08:35,260 --> 00:08:40,000
+00:08:23,960 --> 00:08:28,700
 For a meal, we want the dish and rating to
 be put together.
 
 24
-00:08:40,000 --> 00:08:45,620
+00:08:28,700 --> 00:08:34,320
 For a train ride, we care more about the
 route and the travel time.
 
 25
-00:08:45,620 --> 00:08:48,220
+00:08:34,320 --> 00:08:36,920
 We keep the original wording in both
 cases.
 
 26
-00:08:52,847 --> 00:08:56,807
+00:08:41,547 --> 00:08:45,507
 Here's our market note again. Our model
 picked food,
 
 27
-00:08:56,807 --> 00:09:00,087
+00:08:45,507 --> 00:08:48,787
 Nishiki Market, and four out of five.
 
 28
-00:09:00,087 --> 00:09:03,767
+00:08:48,787 --> 00:08:52,467
 That matches what we wrote, so I'll accept
 it.
 
 29
-00:09:03,767 --> 00:09:07,027
+00:08:52,467 --> 00:08:55,727
 We can always undo that choice if we spot
 a mistake later on.
 
 30
-00:09:11,653 --> 00:09:16,683
+00:09:00,353 --> 00:09:05,383
 I'm Zarif. I'll show you how we turn these
 notes into a journal.
 
 31
-00:09:16,683 --> 00:09:18,863
+00:09:05,383 --> 00:09:07,563
 First, here's another market snack.
 
 32
-00:09:18,863 --> 00:09:22,053
+00:09:07,563 --> 00:09:10,753
 We gave the baby octopus two out of five.
 
 33
-00:09:25,668 --> 00:09:30,468
+00:09:14,368 --> 00:09:19,168
 I can change the dish, rating, or stop
 here.
 
 34
-00:09:30,468 --> 00:09:34,208
+00:09:19,168 --> 00:09:22,908
 The note says the octopus was too chewy.
 
 35
-00:09:34,208 --> 00:09:38,798
+00:09:22,908 --> 00:09:27,498
 That explains the low score, so I'll keep
 the original suggestion pending.
 
 36
-00:09:42,412 --> 00:09:44,892
+00:09:31,112 --> 00:09:33,592
 Now I'll open our journal
 
 37
-00:09:44,892 --> 00:09:48,042
+00:09:33,592 --> 00:09:36,742
 and choose the concise tone.
 
 38
-00:09:48,042 --> 00:09:51,542
+00:09:36,742 --> 00:09:40,242
 We can also pick casual or detailed,
 
 39
-00:09:51,542 --> 00:09:54,532
+00:09:40,242 --> 00:09:43,232
 but I just want a short account of our
 first day.
 
 40
-00:09:58,146 --> 00:10:02,206
+00:09:46,846 --> 00:09:50,906
 Our app gathers the stops and the notes
 for that date.
 
 41
-00:10:02,206 --> 00:10:08,176
+00:09:50,906 --> 00:09:56,876
 The model uses those records to write a
 summary and a paragraph for each stop.
 
 42
-00:10:11,790 --> 00:10:13,810
+00:10:00,490 --> 00:10:02,510
 Here's the first draft.
 
 43
-00:10:13,810 --> 00:10:18,150
+00:10:02,510 --> 00:10:06,850
 We can see four sentences flagged for
 review.
 
 44
-00:10:18,150 --> 00:10:22,530
+00:10:06,850 --> 00:10:11,230
 The yellow highlight means our app
 couldn't verify a citation for that
 sentence.
 
 45
-00:10:26,144 --> 00:10:30,184
+00:10:14,844 --> 00:10:18,884
 I'll open the note beside Kyoto Station.
 
 46
-00:10:30,184 --> 00:10:34,504
+00:10:18,884 --> 00:10:23,204
 We wrote that the airport train took about
 seventy-five minutes.
 
 47
-00:10:34,804 --> 00:10:37,394
+00:10:23,504 --> 00:10:26,094
 We also bought transit cards.
 
 48
-00:10:37,394 --> 00:10:40,134
+00:10:26,094 --> 00:10:28,834
 And so now we can compare the draft with
 our own words.
 
 49
-00:10:43,748 --> 00:10:46,078
+00:10:32,448 --> 00:10:34,778
 Under How this was made,
 
 50
-00:10:46,078 --> 00:10:49,328
+00:10:34,778 --> 00:10:38,028
 we can see which records went into the
 draft.
 
 51
-00:10:49,328 --> 00:10:55,108
+00:10:38,028 --> 00:10:43,808
 Our app loaded five stops. It then fetched
 the notes for each one.
 
 52
-00:10:55,108 --> 00:10:57,128
+00:10:43,808 --> 00:10:45,828
 Those numbers identify the source records.
 
 53
-00:10:57,528 --> 00:11:02,418
+00:10:46,228 --> 00:10:51,118
 We can trace a sentence back to the note
 that inspired it.
 
 54
-00:11:06,033 --> 00:11:11,613
+00:10:54,733 --> 00:11:00,313
 I'll add a personal opening to the summary
 and keep the citations.
 
 55
-00:11:11,613 --> 00:11:14,943
+00:11:00,313 --> 00:11:03,643
 The changes save automatically. So once
 I'm done,
 
 56
-00:11:14,943 --> 00:11:18,983
+00:11:03,643 --> 00:11:07,683
 our app marks the paragraph as mine
 
 57
-00:11:18,983 --> 00:11:21,373
+00:11:07,683 --> 00:11:10,073
 and keeps my edits when I regenerate.
 
 58
-00:11:24,987 --> 00:11:26,347
+00:11:13,687 --> 00:11:15,047
 I'm Ivan.
 
 59
-00:11:26,347 --> 00:11:30,667
+00:11:15,047 --> 00:11:19,367
 I will show how we use our agent to answer
 questions.
 
 60
-00:11:30,667 --> 00:11:35,407
+00:11:19,367 --> 00:11:24,107
 Imagine we are splitting expenses after
 the trip.
 
 61
-00:11:35,407 --> 00:11:38,347
+00:11:24,107 --> 00:11:27,047
 I remembered dinner, but I forgot the
 bill.
 
 62
-00:11:40,772 --> 00:11:45,492
+00:11:29,472 --> 00:11:34,192
 I will ask how much we paid at the
 izakaya.
 
 63
-00:11:45,492 --> 00:11:50,832
+00:11:34,192 --> 00:11:39,532
 We wrote about the food in one note and
 the bill in another.
 
 64
-00:11:50,832 --> 00:11:53,282
+00:11:39,532 --> 00:11:41,982
 Our agent needs to find the right one.
 
 65
-00:11:55,708 --> 00:11:58,518
+00:11:44,408 --> 00:11:47,218
 The answer starts with the correct amount,
 
 66
-00:11:58,518 --> 00:12:02,748
+00:11:47,218 --> 00:11:51,448
 six thousand eight hundred yen for two.
 
 67
-00:12:02,748 --> 00:12:08,068
+00:11:51,448 --> 00:11:56,768
 Then it contradicts itself and says the
 information is missing.
 
 68
-00:12:08,068 --> 00:12:09,138
+00:11:56,768 --> 00:11:57,838
 We can check that claim.
 
 69
-00:12:13,003 --> 00:12:18,843
+00:12:01,703 --> 00:12:07,543
 Our dinner note confirmed the price. It
 also says we paid cash.
 
 70
-00:12:18,843 --> 00:12:24,303
+00:12:07,543 --> 00:12:13,003
 A correct number can still come with a
 misleading explanation.
 
 71
-00:12:24,303 --> 00:12:26,993
+00:12:13,003 --> 00:12:15,693
 We want to catch both kinds of mistakes
 early.
 
 72
-00:12:27,393 --> 00:12:31,233
+00:12:16,093 --> 00:12:19,933
 This is why we put the source right beside
 the answer.
 
 73
-00:12:33,658 --> 00:12:38,468
+00:12:22,358 --> 00:12:27,168
 Here we can see the agent searched for
 izakaya.
 
 74
-00:12:38,468 --> 00:12:40,578
+00:12:27,168 --> 00:12:29,278
 It found three notes.
 
 75
-00:12:40,578 --> 00:12:44,529
+00:12:29,278 --> 00:12:33,229
 The answer cites note thirty-seven, which
 contains the bill.
 
 76
-00:12:48,124 --> 00:12:51,564
+00:12:36,824 --> 00:12:40,264
 Now I'll start a fresh conversation.
 
 77
-00:12:51,564 --> 00:12:54,934
+00:12:40,264 --> 00:12:43,634
 What was the name of our hotel?
 
 78
-00:12:54,934 --> 00:12:57,937
+00:12:43,634 --> 00:12:46,637
 We know we stayed here.
 
 79
-00:12:57,937 --> 00:12:59,497
+00:12:46,637 --> 00:12:48,197
 Did we actually write down the name?
 
 80
-00:13:02,539 --> 00:13:07,469
+00:12:51,239 --> 00:12:56,169
 Our note mentions leaving bags early and
 checking in at three.
 
 81
-00:13:07,469 --> 00:13:10,449
+00:12:56,169 --> 00:12:59,149
 It never names the hotel.
 
 82
-00:13:10,449 --> 00:13:14,869
+00:12:59,149 --> 00:13:03,569
 This time the agent correctly tells us
 that detail is missing.
 
 83
-00:13:17,295 --> 00:13:24,025
+00:13:05,995 --> 00:13:12,725
 We built Trip Journal so we could keep the
 small details that make a trip ours.
 
 84
-00:13:24,025 --> 00:13:26,545
+00:13:12,725 --> 00:13:15,245
 We can revisit a meal,
 
 85
-00:13:26,545 --> 00:13:31,785
+00:13:15,245 --> 00:13:20,485
 check a price, or rewrite a memory in our
 own voice.
 
 86
-00:13:31,785 --> 00:13:35,895
+00:13:20,485 --> 00:13:24,595
 Thanks for joining us in Kyoto.
 
