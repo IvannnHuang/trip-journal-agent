@@ -6,8 +6,6 @@ INFO 5940, Fall 2026 — Final Project (AI-DLC Inception and Construction)
 
 Trip Journal Agent is a local web app that turns the raw records of a trip (stops, times, photo metadata and quick notes) into organized notes, a daily journal in which every sentence cites the record it came from, and a chat that answers questions about the trip. The model runs on the laptop through Ollama, so trip data never leaves it.
 
-**Short explainer video (78 s):** [`docs/media/trip-journal-agent-explained.mp4`](docs/media/trip-journal-agent-explained.mp4) (vertical version: [`trip-journal-agent-explained-vertical.mp4`](docs/media/trip-journal-agent-explained-vertical.mp4)), made with [GitDiagram](https://gitdiagram.com/ivannnhuang/trip-journal-agent) from this repository.
-
 ## Team
 
 | Full name | NetID | Inception role | Construction: units owned / reviewed |

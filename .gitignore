@@ -25,3 +25,7 @@ htmlcov/
 /evaluation/manual_review/*
 !/evaluation/manual_review/.gitkeep
 !/evaluation/manual_review/final-*.md
+
+# Presentation and demo video material: kept locally, not in the repo
+/docs/media/
+/video_editting.md
